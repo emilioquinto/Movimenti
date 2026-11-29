@@ -1838,19 +1838,19 @@
     <div class="chips" id="codaAutoSel" style="margin:4px 0 8px"><button data-v="1">Registra da sola</button><button data-v="0">Chiedi sempre</button></div>
     <p id="codaAutoInfo" style="margin:0 0 10px"></p>
     <div><button class="btn" id="btnCodaSetup">Prepara la coda in Excel</button></div>
-    <div class="cqcopy"><button class="btn" id="btnCodaA">Copia pezzo 1</button><button class="btn" id="btnCodaB">Copia pezzo 2</button></div>
+    <div class="cqcopy"><button class="btn" id="btnCodaA">Copia pezzo 1 · indirizzo</button><button class="btn" id="btnCodaB">Copia pezzo 2 · fine testo</button></div>
     <details class="cqhow"><summary>Come creare i due comandi rapidi</summary>
       <span class="h">Apple Pay · parte da solo quando paghi</span>
       <ol>
         <li>App <b>Comandi</b> › <b>Automazione</b> › <b>+</b> › <b>Transazione</b>. Scegli le carte, poi <b>Esegui subito</b> › Avanti › <b>Nuovo comando rapido vuoto</b>.</li>
-        <li>Aggiungi l'azione <b>Testo</b>. Dentro metti, separati da <b>&nbsp;|&nbsp;</b>: <b>Esercente</b>, <b>Importo</b>, <b>Carta</b> (si prendono da <i>Input comando rapido</i>: lo inserisci, lo tocchi e scegli la voce) e <b>Data corrente</b>.</li>
-        <li>Aggiungi <b>Codifica URL</b>.</li>
-        <li>Aggiungi <b>Ottieni contenuti dell'URL</b> (cerca "URL"). Nel campo URL: incolla il <b>pezzo 1</b>, inserisci la variabile di <b>Codifica URL</b>, incolla il <b>pezzo 2</b>. Tocca la freccia dell'azione › Metodo <b>POST</b>.</li>
+        <li>Aggiungi l'azione <b>Testo</b>. Dentro metti, separati da <b>&nbsp;|&nbsp;</b>: <b>Esercente</b>, <b>Importo</b>, <b>Carta</b> (si prendono da <i>Input comando rapido</i>: lo inserisci, lo tocchi e scegli la voce) e <b>Data attuale</b>. In fondo al riquadro, dopo la data, incolla il <b>pezzo 2</b>.</li>
+        <li>Aggiungi <b>Codifica URL</b>: deve leggersi URL Codifica <b>Testo</b>.</li>
+        <li>Aggiungi <b>Ottieni contenuti dell'URL</b> (cerca "URL"). Nel campo URL incolla il <b>pezzo 1</b>, poi in fondo inserisci la variabile <b>Testo codificato URL</b>. Nient'altro dopo. Tocca la freccia dell'azione › Metodo <b>POST</b>.</li>
       </ol>
       <span class="h">Siri · "Ehi Siri, Movimento"</span>
       <ol>
         <li>App <b>Comandi</b> › <b>+</b> › chiamalo <b>Movimento</b>.</li>
-        <li>Aggiungi <b>Dettatura testo</b>, poi <b>Testo</b> con: <b>Testo dettato</b>&nbsp;|&nbsp;<b>Data corrente</b>.</li>
+        <li>Aggiungi <b>Dettatura testo</b>, poi <b>Testo</b> con: <b>Testo dettato</b>&nbsp;|&nbsp;<b>Data attuale</b> e in fondo il <b>pezzo 2</b>.</li>
         <li>Aggiungi <b>Codifica URL</b> e <b>Ottieni contenuti dell'URL</b> come sopra.</li>
       </ol>
       <p>Poi apri Movimenti: Nuovo è già compilato, premi Registra. Sul telefono di Ele si fa allo stesso modo.</p>
@@ -2807,7 +2807,9 @@ function codaWatch(){ if(!CQ||!S.share||!(S.cache&&S.cache.coda)) return; if(Dat
 function codaResume(){ if(Date.now()-(CQ.hid||0)>60000) CQ.snooze=false; CQ.tries=0; codaWatch(); }
 // ---------- impostazioni: prepara la coda e i pezzi per i comandi rapidi ----------
 function codaPrefix(){ return S.hook+(S.hook.includes("?")?"&":"?")+"Azione=coda&Metodo=POST&Percorso="+encodeURIComponent(xlBase()+"/tables/Coda/rows/add")+"&Corpo="+encodeURIComponent('{"values":[["'); }
-const CODA_FINE=encodeURIComponent('"]]}');
+// il pezzo 2 si incolla in fondo al riquadro Testo (non nell'indirizzo): Codifica URL lo trasforma insieme al resto,
+// così nell'indirizzo la variabile resta l'ultima cosa e non serve incollare niente dopo
+const CODA_FINE='"]]}';
 function codaSettings(){ const el=$("codaInfo"); if(!el) return; paintCodaAuto(); const c=S.cache&&S.cache.coda, ready=!!(c&&c.tab&&c.tab.name==="Coda"), n=ready?codaItems().length:0;
   el.innerHTML=!S.hook?"Serve prima l'indirizzo webhook di Make, qui sopra."
     :!S.share?"Serve il relay per leggere Excel (più sotto)."
@@ -2847,7 +2849,7 @@ function paintCodaAuto(){ const on=S.codaAuto!==false; $("codaAutoSel").querySel
   $("codaAutoInfo").textContent=on?`Un pagamento Apple Pay va in Excel da solo, appena apri l'app, se conosco già il negozio e la carta (finora ${nm} ${nm===1?"negozio":"negozi"}, ${nc} ${nc===1?"carta":"carte"}). Un negozio nuovo te lo propongo: lo confermi una volta, poi fa da sé. Lo trovi in Inviati, dove puoi correggerlo o eliminarlo.`:"Ogni pagamento Apple Pay ti viene proposto già compilato e lo confermi tu."; }
 $("codaAutoSel").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; haptic(); S.codaAuto=b.dataset.v==="1"; save(); paintCodaAuto(); if(S.codaAuto) codaCheck(); };
 $("btnCodaA").onclick=()=>{ if(!S.hook) return toast("Manca l'indirizzo webhook di Make",true); haptic(); copyText(codaPrefix(),"Pezzo 1 copiato: incollalo nel campo URL"); };
-$("btnCodaB").onclick=()=>{ haptic(); copyText(CODA_FINE,"Pezzo 2 copiato: incollalo dopo la variabile"); };
+$("btnCodaB").onclick=()=>{ haptic(); copyText(CODA_FINE,"Pezzo 2 copiato: incollalo in fondo al riquadro Testo"); };
 
 function renderSettings(){
   $("aiKey").value=S.aiKey||""; $("hook").value=S.hook; $("xlPath").value=S.xlPath||XL_PATH_DEF; xlInfo(); codaSettings(); $("share").value=S.share||""; $("pac").value=S.pac||""; $("wa").value=S.wa||"";
@@ -2953,7 +2955,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="124";
+const APP_VER="125";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
