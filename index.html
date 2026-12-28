@@ -2554,7 +2554,19 @@ function xlInfo(){ const el=$("xlInfo"); if(!el) return; const t=S.cache&&S.cach
   el.innerHTML=t?`Tabella trovata nel file: <b>${esc(t.name)}</b> · titoli in riga ${t.head}. Modifica ed eliminazione sono pronte.`:"Apri il Riepilogo per leggere il file: serve a trovare la tabella dei movimenti."; }
 function xlSend(azione,metodo,percorso,corpo){ const p=new URLSearchParams({Azione:azione,Metodo:metodo,Percorso:percorso,Corpo:corpo||""}); return fetch(S.hook+(S.hook.includes("?")?"&":"?")+p.toString(),{method:"POST",mode:"no-cors"}); }
 const keyOf=(d,desc,imp)=>d+"|"+norm(desc)+"|"+Number(imp).toFixed(2);
-function rowsLike(d,desc,imp){ const k=keyOf(d,desc,imp); return ((S.cache&&S.cache.rows)||[]).filter(r=>keyOf(r.d,r.desc,r.imp)===k); }
+function rowsLike(d,desc,imp){ const k=keyOf(d,desc,imp); return (R.raw||(S.cache&&S.cache.rows)||[]).filter(r=>keyOf(r.d,r.desc,r.imp)===k); }
+// ---------- modifiche in attesa: valgono subito nell'app (elenchi, ricerca, analisi) finché il file Excel non le mostra ----------
+// OneDrive può dare il file aggiornato con qualche minuto di ritardo. Ogni modifica resta qui finché il file non la contiene,
+// al massimo 3 giorni: poi, se nel file non è mai arrivata, torna a valere Excel e te lo dico.
+const pendKey=o=>keyOf(o.d,o.desc,o.imp)+"|"+o.conto;
+function applyPend(rows){ const P=S.xlPend||[]; if(!P.length) return rows; const out=rows.slice(), keep=[], now=Date.now(), lost=[];
+  for(const op of P){ const k=pendKey(op.orig), hits=[]; out.forEach((r,i)=>{ if(pendKey(r)===k) hits.push(i); });
+    if(hits.length<op.n) continue; // nel file c'è già: fatto
+    if(now-op.t>3*864e5){ lost.push(op); continue; }
+    const i=hits[hits.length-1]; if(op.op==="del") out.splice(i,1); else out[i]={...out[i],...op.nv}; keep.push(op); }
+  S.xlPend=keep; if(lost.length) setTimeout(()=>toast(`${lost.map(o=>o.orig.desc).join(", ")}: la ${lost[0].op==="del"?"eliminazione":"modifica"} non è mai arrivata in Excel, torno a mostrare il file. Riprova o controlla Make.`,true),1500);
+  return out; }
+function addPend(op){ S.xlPend=[...(S.xlPend||[]),{...op,t:Date.now()}]; if(S.cache) S.cache.rows=applyPend(R.raw||S.cache.rows); save(); }
 // la riga giusta deve avere anche lo stesso conto (e categoria): due movimenti uguali su conti diversi
 // (es. la stessa pizzeria pagata due volte, una in contanti) non vanno mai scambiati
 function logMatch(e){ const c=rowsLike(e.DataISO,e.Descrizione,e.Importo).filter(r=>r.conto===e.Conto);
@@ -2619,12 +2631,14 @@ async function runEdit(e,v){
   e.sync={st:"pend",op:"modifica"}; renderLog();
   try{ const {r}=await freshRow(e); const d=new Date(v.d+"T12:00:00");
     const corpo=JSON.stringify({values:[[dateSerial(d),v.desc,v.cat,v.conto,v.imp]]});
+    const orig={d:e.DataISO,desc:e.Descrizione,imp:e.Importo,conto:e.Conto}, n=sameCount(e);
     await xlSend("modifica","PATCH",xlBase()+`/worksheets/Movimenti/range(address='A${r.riga}:E${r.riga}')`,corpo);
+    addPend({op:"edit",orig,n,nv:{d:v.d,desc:v.desc,cat:v.cat,conto:v.conto,imp:v.imp}}); render(); afterXl();
+    const nv={Data:dateIT(d),DataISO:v.d,DataSeriale:dateSerial(d),Descrizione:v.desc,Categoria:v.cat,Conto:v.conto,Importo:v.imp,ImportoIT:fmtIT(v.imp)};
+    if(e.xl){ const o={...e}; S.log.forEach(x=>{ if(sameMov(x,o)) Object.assign(x,nv); }); } // stesso movimento anche negli Inviati
+    Object.assign(e,nv,{sync:{st:"ok"}});
     const done=await verify(()=>rowsLike(v.d,v.desc,v.imp).some(x=>x.riga===r.riga&&x.cat===v.cat&&x.conto===v.conto));
-    if(done){ const nv={Data:dateIT(d),DataISO:v.d,DataSeriale:dateSerial(d),Descrizione:v.desc,Categoria:v.cat,Conto:v.conto,Importo:v.imp,ImportoIT:fmtIT(v.imp)};
-      if(e.xl){ const o={...e}; S.log.forEach(x=>{ if(sameMov(x,o)) Object.assign(x,nv,{sync:{st:"ok"}}); }); } // stesso movimento anche negli Inviati
-      Object.assign(e,nv,{sync:{st:"ok"}}); haptic("ok"); toast("Modificato anche in Excel"); }
-    else { e.sync={st:"fail"}; toast("Make non ha applicato la modifica: guarda History in Make",true); }
+    haptic("ok"); toast(done?"Modificato anche in Excel":"Modificato nell'app. Excel lo mostra tra qualche minuto");
   }catch(x){ e.sync=null; toast(x.message||"Invio non riuscito",true); }
   save(); renderLog(); render(); afterXl(); }
 async function askDelete(i){ askDeleteE(S.log[i]); }
@@ -2670,12 +2684,12 @@ async function runDelete(e){
   e.sync={st:"pend",op:"elimina"}; renderLog();
   try{ const {r,t}=await freshRow(e); const before=sameCount(e);
     await xlSend("elimina","DELETE",xlBase()+`/tables/${encodeURIComponent(t.name)}/rows/$/ItemAt(index=${r.riga-t.head-1})`,"");
+    addPend({op:"del",orig:{d:e.DataISO,desc:e.Descrizione,imp:e.Importo,conto:e.Conto},n:before});
     const done=await verify(()=>sameCount(e)<before);
-    if(done){ toast("Eliminato anche da Excel");
+    { toast(done?"Eliminato anche da Excel":"Eliminato dall'app. Excel lo toglie tra qualche minuto");
       if(e.xl){ const sr=document.querySelector(`#srBody .srrow[data-k="${CSS.escape(keyOf(e.DataISO,e.Descrizione,e.Importo)+"|"+e.Conto)}"]`); if(sr) await vanishRow(sr);
         const k=S.log.findIndex(x=>sameMov(x,e)); if(k>=0) S.log.splice(k,1); }
       else { const li=document.querySelector(`#logList li[data-i="${S.log.indexOf(e)}"]`); if(li) await vanishRow(li); const k=S.log.indexOf(e); if(k>=0) S.log.splice(k,1); } }
-    else { e.sync={st:"fail"}; toast("Make non ha eliminato la riga: guarda History in Make",true); }
   }catch(x){ e.sync=null; toast(x.message||"Invio non riuscito",true); }
   save(); renderLog(); render(); afterXl(); }
 // elimina dal pannello: tasto da tenere premuto
@@ -2973,7 +2987,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="127";
+const APP_VER="128";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -2987,7 +3001,7 @@ async function refreshExcel(force){
   if(!S.share) throw new Error("Manca l'indirizzo del relay: aggiungilo in ⚙︎");
   if(!force&&Date.now()-lastRefresh<60000) return;
   await loadXLSX(); const [buf]=await Promise.all([fetchWorkbook(),fetchPrices()]); const data=parseWorkbook(buf);
-  if(!data.fileMod&&R.relayMod) data.fileMod=R.relayMod; S.cache=data; lastRefresh=Date.now(); save(); render();
+  if(!data.fileMod&&R.relayMod) data.fileMod=R.relayMod; R.raw=data.rows; data.rows=applyPend(data.rows); S.cache=data; lastRefresh=Date.now(); save(); render();
   if(CQ){ CQ.fresh=true; codaCheck(); }
   renderDay(true);
 }
