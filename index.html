@@ -2555,7 +2555,11 @@ function xlInfo(){ const el=$("xlInfo"); if(!el) return; const t=S.cache&&S.cach
 function xlSend(azione,metodo,percorso,corpo){ const p=new URLSearchParams({Azione:azione,Metodo:metodo,Percorso:percorso,Corpo:corpo||""}); return fetch(S.hook+(S.hook.includes("?")?"&":"?")+p.toString(),{method:"POST",mode:"no-cors"}); }
 const keyOf=(d,desc,imp)=>d+"|"+norm(desc)+"|"+Number(imp).toFixed(2);
 function rowsLike(d,desc,imp){ const k=keyOf(d,desc,imp); return ((S.cache&&S.cache.rows)||[]).filter(r=>keyOf(r.d,r.desc,r.imp)===k); }
-function logMatch(e){ return rowsLike(e.DataISO,e.Descrizione,e.Importo).slice(-1)[0]||null; }
+// la riga giusta deve avere anche lo stesso conto (e categoria): due movimenti uguali su conti diversi
+// (es. la stessa pizzeria pagata due volte, una in contanti) non vanno mai scambiati
+function logMatch(e){ const c=rowsLike(e.DataISO,e.Descrizione,e.Importo).filter(r=>r.conto===e.Conto);
+  return (c.filter(r=>!e.Categoria||r.cat===e.Categoria).slice(-1)[0])||c.slice(-1)[0]||null; }
+const sameCount=e=>rowsLike(e.DataISO,e.Descrizione,e.Importo).filter(r=>r.conto===e.Conto).length;
 async function freshRow(e){ if(!S.share) throw new Error("Serve il relay in ⚙︎ per leggere il file");
   await refreshExcel(true); const t=S.cache&&S.cache.tab; if(!t) throw new Error("Non trovo la tabella dei movimenti nel file Excel");
   const r=logMatch(e); if(!r) throw new Error("Questo movimento non è nel file Excel (forse è già stato cambiato o cancellato lì)");
@@ -2664,9 +2668,9 @@ async function vanishRow(li){ li.classList.add("dusting"); await dustAway(li,".l
   li.style.height=li.offsetHeight+"px"; requestAnimationFrame(()=>{ li.classList.add("gone"); li.style.height="0px"; }); await new Promise(r=>setTimeout(r,360)); }
 async function runDelete(e){
   e.sync={st:"pend",op:"elimina"}; renderLog();
-  try{ const {r,t}=await freshRow(e); const before=rowsLike(e.DataISO,e.Descrizione,e.Importo).length;
+  try{ const {r,t}=await freshRow(e); const before=sameCount(e);
     await xlSend("elimina","DELETE",xlBase()+`/tables/${encodeURIComponent(t.name)}/rows/$/ItemAt(index=${r.riga-t.head-1})`,"");
-    const done=await verify(()=>rowsLike(e.DataISO,e.Descrizione,e.Importo).length<before);
+    const done=await verify(()=>sameCount(e)<before);
     if(done){ toast("Eliminato anche da Excel");
       if(e.xl){ const sr=document.querySelector(`#srBody .srrow[data-k="${CSS.escape(keyOf(e.DataISO,e.Descrizione,e.Importo)+"|"+e.Conto)}"]`); if(sr) await vanishRow(sr);
         const k=S.log.findIndex(x=>sameMov(x,e)); if(k>=0) S.log.splice(k,1); }
@@ -2969,7 +2973,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="126";
+const APP_VER="127";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -3550,8 +3554,8 @@ async function recFix(kind,i,btn){ const R0=REC; if(!R0) return; if(!S.hook) ret
   try{ const {r,t}=await recRow(x);
     if(kind==="near"){ await xlSend("modifica","PATCH",xlBase()+`/worksheets/Movimenti/range(address='E${r.riga}')`,JSON.stringify({values:[[it.t.imp]]}));
       it.done=await verify(()=>rowsLike(x.d,x.desc,it.t.imp).some(q=>q.riga===r.riga)); }
-    else { const before=rowsLike(x.d,x.desc,x.imp).length; await xlSend("elimina","DELETE",xlBase()+`/tables/${encodeURIComponent(t.name)}/rows/$/ItemAt(index=${r.riga-t.head-1})`,"");
-      it.done=await verify(()=>rowsLike(x.d,x.desc,x.imp).length<before); }
+    else { const before=rowsLike(x.d,x.desc,x.imp).filter(q=>q.conto===x.conto).length; await xlSend("elimina","DELETE",xlBase()+`/tables/${encodeURIComponent(t.name)}/rows/$/ItemAt(index=${r.riga-t.head-1})`,"");
+      it.done=await verify(()=>rowsLike(x.d,x.desc,x.imp).filter(q=>q.conto===x.conto).length<before); }
     if(it.done){ haptic("ok"); toast(kind==="near"?"Importo corretto in Excel":"Riga eliminata da Excel"); }
     else toast("Make non ha confermato la modifica: guarda History in Make",true); }
   catch(e){ toast(e.message,true); }
