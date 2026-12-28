@@ -1504,6 +1504,9 @@
   .famhd{gap:8px} .famhd>span{white-space:nowrap} .famhd .dayp{white-space:nowrap;flex:0 0 auto}
   .famhd .srbtn{width:34px;height:34px;margin-left:2px} .famhd .srbtn svg{width:17px;height:17px}
   .famhd .srbtn.ripmini{margin-left:-2px;color:var(--go)}
+  .mv ul.list li.mvedit{cursor:pointer;transition:transform .15s} .mv ul.list li.mvedit:active{transform:scale(.985)}
+  .srrow.gone{opacity:0;margin-bottom:0;padding-top:0;padding-bottom:0;overflow:hidden;transition:height .35s,opacity .3s,padding .35s,margin .35s}
+  .srrow.sredit{width:100%;text-align:left;color:var(--ink);font:inherit} .srrow.sredit:active{transform:scale(.985)} .srchev{font-style:normal;color:var(--ink-2);font-size:18px;margin-left:-4px}
   .riprow{width:100%;text-align:left;color:var(--ink)} .srrow.riprow .txt small{white-space:normal;line-height:1.3} .riprow:active{transform:scale(.985)}
   .recquick{display:flex;align-items:center;gap:12px;width:100%;margin:2px 0 12px;padding:12px 14px;border-radius:18px;text-align:left;background:var(--surface,var(--paper));border:1px solid var(--hair);color:var(--ink);transition:transform .15s;animation:cardIn .5s .1s cubic-bezier(.22,1,.36,1) both}
   .recquick:active{transform:scale(.98)} .recquick i{width:38px;height:38px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,#0E9AB0 16%,transparent);color:#0E9AB0}
@@ -2561,9 +2564,14 @@ async function freshRow(e){ if(!S.share) throw new Error("Serve il relay in ⚙�
 async function verify(check,e){ for(const w of [2500,4000,6000,8000]){ await new Promise(res=>setTimeout(res,w)); try{ await refreshExcel(true); }catch(x){} if(check()) return true; } return false; }
 
 let ED=null;
-function openEditLog(i){ const e=S.log[i]; if(!e) return; if(e.sync&&e.sync.st==="pend") return toast("Sto ancora sincronizzando questo movimento");
+function openEditLog(i){ openEdit(S.log[i]); }
+// riga di Excel (dalla ricerca) → movimento modificabile con lo stesso pannello degli Inviati
+function rowEntry(r){ const d=fromISO(r.d); return {Data:dateIT(d),DataISO:r.d,DataSeriale:dateSerial(d),Descrizione:r.desc,Categoria:r.cat,Conto:r.conto,Importo:r.imp,ImportoIT:fmtIT(r.imp),xl:true}; }
+const sameMov=(a,b)=>keyOf(a.DataISO,a.Descrizione,a.Importo)===keyOf(b.DataISO,b.Descrizione,b.Importo)&&a.Conto===b.Conto;
+function afterXl(){ if($("srch").classList.contains("open")) renderSearch(); if($("sheetMv")&&$("sheetMv").classList.contains("open")&&typeof renderMv==="function") renderMv(); }
+function openEdit(e){ if(!e) return; if(e.sync&&e.sync.st==="pend") return toast("Sto ancora sincronizzando questo movimento");
   if(!S.hook) return toast("Manca l'indirizzo webhook in ⚙︎",true);
-  ED={i,orig:{...e},sign:e.Importo<0?-1:1,cat:e.Categoria,conto:e.Conto};
+  ED={e,orig:{...e},sign:e.Importo<0?-1:1,cat:e.Categoria,conto:e.Conto};
   $("edImp").value=fmtIT(Math.abs(e.Importo)); $("edDesc").value=e.Descrizione; $("edData").value=e.DataISO;
   paintEdit(); fitEdAmt(); haptic("pop"); $("edCard").scrollTop=0; $("edWrap").classList.add("open"); $("edWrap").setAttribute("aria-hidden","false");
   if(S.share) refreshExcel(false).catch(()=>{}); }
@@ -2602,18 +2610,21 @@ $("edSave").onclick=async()=>{ if(!ED||$("edSave").disabled) return; const v=edV
   const lines=[["Importo",fmtIT(o.Importo)+" €",fmtIT(v.imp)+" €",o.Importo!==v.imp],["Descrizione",o.Descrizione,v.desc,o.Descrizione!==v.desc],["Categoria",o.Categoria,v.cat,o.Categoria!==v.cat],["Conto",lbl(o.Conto),lbl(v.conto),o.Conto!==v.conto],["Data",dIT(o.DataISO),dIT(v.d),o.DataISO!==v.d]].filter(x=>x[3]);
   const ok=await confirmBox({icon:gi("modifica","#2F6FD6","lg"),title:"Sovrascrivere in Excel?",yes:"Sovrascrivi",
     body:`<div class="eddiff">${lines.map(([k,a,b])=>`<div><small>${k}</small><span><s>${esc(a)}</s><b>${esc(b)}</b></span></div>`).join("")}</div>`});
-  if(!ok) return; const i=ED.i, e=S.log[i]; closeEdit(); runEdit(e,v); };
+  if(!ok) return; const e=ED.e; closeEdit(); runEdit(e,v); };
 async function runEdit(e,v){
   e.sync={st:"pend",op:"modifica"}; renderLog();
   try{ const {r}=await freshRow(e); const d=new Date(v.d+"T12:00:00");
     const corpo=JSON.stringify({values:[[dateSerial(d),v.desc,v.cat,v.conto,v.imp]]});
     await xlSend("modifica","PATCH",xlBase()+`/worksheets/Movimenti/range(address='A${r.riga}:E${r.riga}')`,corpo);
     const done=await verify(()=>rowsLike(v.d,v.desc,v.imp).some(x=>x.riga===r.riga&&x.cat===v.cat&&x.conto===v.conto));
-    if(done){ Object.assign(e,{Data:dateIT(d),DataISO:v.d,DataSeriale:dateSerial(d),Descrizione:v.desc,Categoria:v.cat,Conto:v.conto,Importo:v.imp,ImportoIT:fmtIT(v.imp),sync:{st:"ok"}}); haptic("ok"); toast("Modificato anche in Excel"); }
+    if(done){ const nv={Data:dateIT(d),DataISO:v.d,DataSeriale:dateSerial(d),Descrizione:v.desc,Categoria:v.cat,Conto:v.conto,Importo:v.imp,ImportoIT:fmtIT(v.imp)};
+      if(e.xl){ const o={...e}; S.log.forEach(x=>{ if(sameMov(x,o)) Object.assign(x,nv,{sync:{st:"ok"}}); }); } // stesso movimento anche negli Inviati
+      Object.assign(e,nv,{sync:{st:"ok"}}); haptic("ok"); toast("Modificato anche in Excel"); }
     else { e.sync={st:"fail"}; toast("Make non ha applicato la modifica: guarda History in Make",true); }
   }catch(x){ e.sync=null; toast(x.message||"Invio non riuscito",true); }
-  save(); renderLog(); render(); }
-async function askDelete(i){ const e=S.log[i]; if(!e) return; if(!S.hook) return toast("Manca l'indirizzo webhook in ⚙︎",true);
+  save(); renderLog(); render(); afterXl(); }
+async function askDelete(i){ askDeleteE(S.log[i]); }
+async function askDeleteE(e){ if(!e) return; if(!S.hook) return toast("Manca l'indirizzo webhook in ⚙︎",true);
   const ok=await confirmBoxOpen({icon:gi("cestino","#E4572E","lg"),title:"Eliminare da Excel?",yes:"Elimina",red:true,
     body:`<div class="eddiff"><div><small>Movimento</small><span><b style="color:var(--ink);display:block">${esc(e.Descrizione)}</b>${esc(e.Data)} · ${esc(e.Categoria)}</span></div><div><small>Importo</small><span><b style="color:${e.Importo<0?"#E4572E":"#2FB27A"}">${fmtIT(e.Importo)} €</b></span></div></div><p style="font-size:12.5px;color:var(--ink-2);margin:-4px 0 14px">La riga viene tolta dal file. Non si può annullare.</p>`});
   if(ok) runDelete(e); }
@@ -2656,13 +2667,16 @@ async function runDelete(e){
   try{ const {r,t}=await freshRow(e); const before=rowsLike(e.DataISO,e.Descrizione,e.Importo).length;
     await xlSend("elimina","DELETE",xlBase()+`/tables/${encodeURIComponent(t.name)}/rows/$/ItemAt(index=${r.riga-t.head-1})`,"");
     const done=await verify(()=>rowsLike(e.DataISO,e.Descrizione,e.Importo).length<before);
-    if(done){ const li=document.querySelector(`#logList li[data-i="${S.log.indexOf(e)}"]`); toast("Eliminato anche da Excel"); if(li) await vanishRow(li); const k=S.log.indexOf(e); if(k>=0) S.log.splice(k,1); }
+    if(done){ toast("Eliminato anche da Excel");
+      if(e.xl){ const sr=document.querySelector(`#srBody .srrow[data-k="${CSS.escape(keyOf(e.DataISO,e.Descrizione,e.Importo)+"|"+e.Conto)}"]`); if(sr) await vanishRow(sr);
+        const k=S.log.findIndex(x=>sameMov(x,e)); if(k>=0) S.log.splice(k,1); }
+      else { const li=document.querySelector(`#logList li[data-i="${S.log.indexOf(e)}"]`); if(li) await vanishRow(li); const k=S.log.indexOf(e); if(k>=0) S.log.splice(k,1); } }
     else { e.sync={st:"fail"}; toast("Make non ha eliminato la riga: guarda History in Make",true); }
   }catch(x){ e.sync=null; toast(x.message||"Invio non riuscito",true); }
-  save(); renderLog(); render(); }
+  save(); renderLog(); render(); afterXl(); }
 // elimina dal pannello: tasto da tenere premuto
 (()=>{ const b=$("edDel"); let t=null;
-  const start=e=>{ e.preventDefault(); if(!ED) return; b.classList.add("hold"); haptic("tick"); t=setTimeout(async()=>{ b.classList.remove("hold"); haptic("warn"); const i=ED.i; closeEdit(); await new Promise(r=>setTimeout(r,250)); askDelete(i); },900); };
+  const start=e=>{ e.preventDefault(); if(!ED) return; b.classList.add("hold"); haptic("tick"); t=setTimeout(async()=>{ b.classList.remove("hold"); haptic("warn"); const e=ED.e; closeEdit(); await new Promise(r=>setTimeout(r,250)); askDeleteE(e); },900); };
   const stop=()=>{ clearTimeout(t); b.classList.remove("hold"); };
   b.addEventListener("touchstart",start,{passive:false}); b.addEventListener("mousedown",start);
   ["touchend","touchcancel","mouseup","mouseleave"].forEach(ev=>b.addEventListener(ev,stop)); })();
@@ -2955,7 +2969,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="125";
+const APP_VER="126";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -3233,9 +3247,10 @@ function renderSearch(){ const q=$("srQ").value, body=$("srBody"); $("srX").hidd
   if(mk.length>1) h+=`<div class="srbars">${mk.map((k,i)=>`<span style="--h:${Math.max(4,byM[k]/mx*100).toFixed(0)}%;--i:${i}"><i></i><small>${MESI_S[+k.slice(5,7)-1]}</small></span>`).join("")}</div>`;
   let day=null; h+=`<div class="srlist">`;
   res.slice(0,120).forEach((r,i)=>{ if(r.d!==day){ day=r.d; h+=`<div class="srday">${fromISO(r.d).toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"long",year:r.d.slice(0,4)!==String(today().getFullYear())?"numeric":undefined})}</div>`; }
-    h+=`<div class="srrow" style="--i:${Math.min(i,14)}">${catGi(r.cat,"li")}<span class="txt"><b>${esc(r.desc)}</b><small>${esc(r.cat)} · ${logo(r.conto)}${esc(lbl(r.conto))}</small></span><span class="v ${r.imp>0?"in":""}">${fmtIT(r.imp)} €</span></div>`; });
-  h+=`</div>`+(res.length>120?`<p class="srhint">e altri ${res.length-120}: aggiungi una parola per restringere</p>`:"");
-  body.innerHTML=h; animateCounts(body); }
+    h+=`<button class="srrow sredit" data-n="${i}" data-k="${esc(keyOf(r.d,r.desc,r.imp)+"|"+r.conto)}" style="--i:${Math.min(i,14)}">${catGi(r.cat,"li")}<span class="txt"><b>${esc(r.desc)}</b><small>${esc(r.cat)} · ${logo(r.conto)}${esc(lbl(r.conto))}</small></span><span class="v ${r.imp>0?"in":""}">${fmtIT(r.imp)} €</span><em class="srchev">›</em></button>`; });
+  h+=`</div>`+(res.length>120?`<p class="srhint">e altri ${res.length-120}: aggiungi una parola per restringere</p>`:"")+`<p class="srhint">Tocca un movimento per modificarlo; per eliminarlo, nel pannello tieni premuto "elimina". Le modifiche vanno anche in Excel.</p>`;
+  body.innerHTML=h; animateCounts(body);
+  body.querySelectorAll(".sredit").forEach(b=>b.onclick=()=>{ const r=res[+b.dataset.n]; if(!r) return; if(!S.cache.tab) return toast("Aggiorna il Riepilogo: serve trovare la tabella in Excel",true); haptic("pop"); openEdit(rowEntry(r)); }); }
 let SRT=null;
 $("ripBtn").onclick=()=>{ if(!ripItems().length&&!S.share) return toast("Ancora nessun movimento da ripetere",true); openRip(); };
 $("ripQ").oninput=renderRip; $("ripX").onclick=()=>{ $("ripQ").value=""; renderRip(); $("ripQ").focus(); }; $("ripClose").onclick=()=>closeRip();
@@ -5216,12 +5231,13 @@ function renderMv(){
     const shown=rows.slice(0,MV.limit);
     for(const r of shown){ if(r.d!==day){ if(day)h+=`</ul>`; day=r.d; const dt=dayTot[r.d]||0; h+=`<div class="day"><span>${fromISO(r.d).toLocaleDateString("it-IT",{weekday:"short",day:"numeric",month:"long"})}</span>${r.d in dayTot?`<small class="${dt>=0?"in":"out"}">${dt>=0?"+":"−"}${fmt0(Math.abs(dt))} €</small>`:""}</div><ul class="list">`; }
       h+=r.virt?`<li class="virt">${catGi("Trasferimento","li")}<span class="txt"><b>${esc(r.desc)}</b><small>calcolato dall'app · ${logo(r.conto)}${esc(lbl(r.conto))} · già nelle uscite</small></span><span class="v">${fmtIT(r.imp)} €</span></li>`
-        :`<li>${catGi(r.cat,"li")}<span class="txt"><b>${esc(r.desc)}</b><small>${esc(r.cat)} · ${logo(r.conto)}${esc(lbl(r.conto))}</small></span><span class="v ${r.imp>0?"in":""}">${fmtIT(r.imp)} €</span></li>`; }
+        :`<li class="mvedit" data-n="${shown.indexOf(r)}">${catGi(r.cat,"li")}<span class="txt"><b>${esc(r.desc)}</b><small>${esc(r.cat)} · ${logo(r.conto)}${esc(lbl(r.conto))}</small></span><span class="v ${r.imp>0?"in":""}">${fmtIT(r.imp)} €</span></li>`; }
     h+=`</ul>`;
     if(rows.length>MV.limit) h+=`<button class="more2" id="mvMore">Mostra altri ${Math.min(60,rows.length-MV.limit)} (di ${rows.length-MV.limit})</button>`;
   }
   $("mvBody").innerHTML=h; stagger($("mvBody"),"ul.list"); animateCounts($("mvBody"));
   const mm=$("mvMore"); if(mm) mm.onclick=()=>{ haptic(); MV.limit+=60; renderMv(); };
+  $("mvBody").querySelectorAll("li.mvedit").forEach(li=>li.onclick=()=>{ const r=rows.slice(0,MV.limit)[+li.dataset.n]; if(!r||r.virt) return; if(!C.tab) return toast("Aggiorna il Riepilogo: serve trovare la tabella in Excel",true); haptic("pop"); openEdit(rowEntry(r)); });
   const mc=$("mvCopy"); if(mc) mc.onclick=()=>copyText(mvText(real),`${real.length} movimenti copiati`);
   const ms=$("mvShare"); if(ms) ms.onclick=()=>shareText(mvText(real),"Movimenti_"+(MV.month||"tutti")+(MV.conto?"_"+MV.conto:"")+".txt");
 }
