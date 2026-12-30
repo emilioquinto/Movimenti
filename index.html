@@ -1650,6 +1650,67 @@
   .skins button i{width:38px;height:38px;border-radius:50%;background:conic-gradient(from 200deg,var(--s1),var(--s2),var(--s3),var(--s4),var(--s1));box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 6px 14px -6px var(--s1)}
   .skins button.on{background:var(--surface);border-color:var(--g-brd);color:var(--ink)} .skins button.on i{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--s1)}
   .skins button:active{transform:scale(.92)}
+
+  /* ================= v133 · PREMIUM =================
+     Grana finissima sull'aurora, luce che segue il dito sulle schede, onda sul tocco dei pulsanti,
+     schede che entrano scorrendo, riquadro del patrimonio che "respira", avvisi con rimbalzo. */
+  /* grana: toglie l'effetto plastica dei gradienti */
+  #aurora::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @media (prefers-color-scheme: light){ #aurora::after{opacity:.05;mix-blend-mode:multiply} }
+
+  /* barra del mese nel Riepilogo: resta sotto l'intestazione, in vetro, senza testi che le passano sopra */
+  .rp .mbar{background:var(--g-pop)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+    border:1px solid var(--g-brd);border-radius:20px;box-shadow:0 14px 30px -18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+
+  /* luce che segue il dito */
+  .rp .card,.fire .card,.tile,.pzrow,.rechero,.recquick,.ripbtn{position:relative;isolation:isolate}
+  .rp .card::after,.fire .card::after,.tile::after,.pzrow::after,.rechero::after,.recquick::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.13),transparent 62%);opacity:0;transition:opacity .45s ease}
+  .lit::after{opacity:1!important}
+  @media (prefers-color-scheme: light){ .rp .card::after,.fire .card::after,.tile::after,.pzrow::after,.rechero::after,.recquick::after{background:radial-gradient(260px circle at var(--mx,50%) var(--my,-40%),color-mix(in srgb,var(--go) 12%,transparent),transparent 62%)} }
+
+  /* onda sul tocco */
+  .rplh{position:relative;overflow:hidden;isolation:isolate}
+  .rpl{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);opacity:.38;background:currentColor;mix-blend-mode:soft-light;animation:rpl .65s cubic-bezier(.22,1,.36,1) forwards;z-index:0}
+  .go .rpl,.chips .on .rpl,.pad .ok .rpl{background:#fff;mix-blend-mode:overlay;opacity:.55}
+  @keyframes rpl{to{transform:scale(1);opacity:0}}
+
+  /* entrata delle schede mentre scorri */
+  .rv{opacity:0;transform:translate3d(0,26px,0) scale(.975);animation:none!important}
+  .rv.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+
+  /* riquadro del patrimonio: alone che respira e riflesso che passa ogni tanto */
+  .rp .hero{animation:heroIn .9s cubic-bezier(.22,1,.36,1) both,heroGlow 6s 1s ease-in-out infinite}
+  @keyframes heroIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes heroGlow{0%,100%{box-shadow:0 26px 60px -24px color-mix(in srgb,var(--hero1,#1F6FD0) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -30px 60px -30px rgba(0,0,0,.3)}
+    50%{box-shadow:0 30px 74px -20px color-mix(in srgb,var(--hero1,#1F6FD0) 100%,transparent),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -30px 60px -30px rgba(0,0,0,.3)}}
+  .rp .hero::after{animation:shine 1.4s .35s cubic-bezier(.4,0,.2,1) both,shineLoop 9s 4s ease-in-out infinite!important}
+  @keyframes shineLoop{0%,82%{left:-50%}100%{left:130%}}
+  .rp .hero .big{background:linear-gradient(100deg,#fff 0%,#fff 40%,rgba(255,255,255,.72) 50%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:bigShine 7s 2s ease-in-out infinite}
+  @keyframes bigShine{0%,70%{background-position:100% 0}100%{background-position:-50% 0}}
+
+  /* indicatore della navigazione: scia luminosa */
+  .navmini .ind::after{content:"";position:absolute;inset:-6px;border-radius:18px;background:radial-gradient(closest-side,color-mix(in srgb,var(--go) 55%,transparent),transparent);opacity:.55;filter:blur(6px);z-index:-1}
+  .navmini button.on svg{animation:navPop .45s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes navPop{0%{transform:scale(.7)}60%{transform:scale(1.15)}100%{transform:none}}
+
+  /* pannelli: entrano con una leggera profondità */
+  .sheet{transform:translateY(14px) scale(.985)!important}
+  .sheet.open,.sheet.leaving{transform:none!important}
+
+  /* avvisi: rimbalzo morbido */
+  .toast{transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.56,.64,1)!important;transform:translateX(-50%) translateY(26px) scale(.92)!important}
+  .toast.show{transform:translateX(-50%) translateY(0) scale(1)!important}
+
+  /* titoli delle sezioni: barretta colorata che si accende */
+  .srsum b{white-space:nowrap;font-size:clamp(14px,4.4vw,19px)!important}
+  .rp .card.sec>h3.sh::before{background:linear-gradient(180deg,var(--sc,var(--go)),color-mix(in srgb,var(--sc,var(--go)) 40%,transparent));box-shadow:0 0 12px color-mix(in srgb,var(--sc,var(--go)) 70%,transparent)}
+
+  /* icone delle tessere: piccolo galleggiamento */
+  .tile h4 i{transition:transform .5s cubic-bezier(.34,1.56,.64,1)} .tile.lit h4 i{transform:translateY(-2px) scale(1.08)}
+
+  @media (prefers-reduced-motion:reduce){ .rv{opacity:1;transform:none} .rp .hero,.rp .hero::after,.rp .hero .big,.navmini button.on svg{animation:none!important} .rpl{display:none} }
 </style>
 <script>try{if(localStorage.getItem("movimenti:lock"))document.documentElement.classList.add("locked");var _s=JSON.parse(localStorage.getItem("movimenti:state")||"{}");if(_s.skin)document.documentElement.dataset.skin=_s.skin}catch(e){}</script>
 </head>
@@ -3049,7 +3110,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="132";
+const APP_VER="133";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -3765,6 +3826,7 @@ function makeTimeChart(opts){
     opts.series.forEach(sr=>{ let d="", started=false, baseD="";
       for(let i=0;i<opts.n;i++){ const v=opts.getY(i,sr.key); if(v==null){ started=false; continue; }
         d+=(started?"L":"M")+(i*U)+" "+Yof(v).toFixed(1)+" "; started=true; }
+      if(!d) return; // serie senza dati in questo intervallo: niente tracciato (prima disegnava un "Z" vuoto)
       if(sr.area){ // area impilata: chiude sulla base (serie sotto) o sullo zero
         let lower=""; for(let i=opts.n-1;i>=0;i--){ const v=opts.getY(i,sr.key); if(v==null) continue; const bv=sr.baseKey?opts.getY(i,sr.baseKey):null; lower+="L"+(i*U)+" "+(bv==null?(H-pb):Yof(bv)).toFixed(1)+" "; }
         paths+=`<path d="${d}${lower}Z" fill="${sr.color}" fill-opacity="${sr.alpha||.35}" stroke="none"/>`; }
@@ -4118,7 +4180,7 @@ function renderRp(){
   // ===== 4. IL MESE =====
   const resta=M.entrate-M.spese-M.investiti;
   const AMT={in:["+","amt in"],out:["−","amt out"],inv:["−","amt inv"]};
-  const amt=(v,k)=>`<b class="${AMT[k][1]}">${AMT[k][0]}${fmtIT(v)} €</b>`;
+  const amt=(v,k)=>`<b class="${AMT[k][1]}">${AMT[k][0]}${fmtIT(Math.abs(v)<0.005?0:v)} €</b>`; // niente "−−0,00"
   const catList=(items,key,cls)=>{ const tot=items.reduce((a,c)=>a+c.v,0); return `<li class="sub" style="display:${R.openCats.has("sum|"+key)?"":"none"}"><ul>${items.length?items.map(c=>`<li><span class="cn">${catGi(c.name,"sm")}${esc(c.name)}<small class="pct">${tot?Math.round(c.v/tot*100):0}%</small></span>${amt(c.v,cls)}</li>`).join(""):`<li><small>Nessun movimento</small></li>`}</ul></li>`; };
   const sumLi=(key,label,val,items,cls,note)=>`<li class="exp exp2${R.openCats.has("sum|"+key)?" open":""}" data-k="${key}"><span>${label}${note?`<small>${note}</small>`:""}</span>${amt(val,cls)}<em class="chev">›</em></li>`+catList(items,key,cls);
   const vs=(v,a)=>a?`${v>=a?"+":"−"}${Math.round(Math.abs(v-a)/a*100)}% sulla media`:"";
@@ -5472,6 +5534,28 @@ function fxDiag(){ const el=$("fxInfo"); if(!el) return; const ua=navigator.user
   el.textContent=`app v${APP_VER} · ${ios} · audio: ${AC?AC.state==="running"?"attivo":AC.state==="interrupted"?"interrotto da iOS, riparte al prossimo tocco":"in attesa di un tocco":"non avviato"} · vibrazione: ${vib?"API vibrate":canSw?"motore aptico Safari":"non disponibile su questo iOS"}`; }
 $("fxTest").onclick=()=>{ haptic("win"); setTimeout(()=>{ haptic("warn"); fxDiag(); },500); };
 $("fxSel").onclick=e=>{ const b=e.target.closest("button"); if(!b||!b.dataset.k) return; const k=b.dataset.k; S[k]=S[k]===false?true:false; save(); paintFx(); haptic(S[k]?"ok":"light"); toast(k==="sound"?(S.sound?"Suoni attivi":"Suoni disattivati"):(S.hapt?"Vibrazione attiva":"Vibrazione disattivata")); };
+// ---------- v133 · luce che segue il dito, onda sul tocco, schede che entrano mentre scorri ----------
+(()=>{ const RM=reducedMotion();
+  const LIT=".rp .card,.fire .card,.tile,.pzrow,.rechero,.recquick"; let litEl=null, raf=0, last=null;
+  const move=e=>{ last=e; if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; const el=last.target&&last.target.closest?last.target.closest(LIT):null;
+    if(litEl&&litEl!==el){ litEl.classList.remove("lit"); litEl=null; } if(!el) return;
+    const r=el.getBoundingClientRect(); el.style.setProperty("--mx",(last.clientX-r.left).toFixed(0)+"px"); el.style.setProperty("--my",(last.clientY-r.top).toFixed(0)+"px");
+    if(!litEl){ el.classList.add("lit"); litEl=el; } }); };
+  const off=()=>{ if(litEl){ const el=litEl; litEl=null; setTimeout(()=>el.classList.remove("lit"),260); } };
+  document.addEventListener("pointerdown",move,{passive:true});
+  document.addEventListener("pointermove",e=>{ if(e.pointerType==="mouse"||e.buttons) move(e); else off(); },{passive:true});
+  ["pointerup","pointercancel","pointerleave"].forEach(ev=>document.addEventListener(ev,off,{passive:true}));
+  const RP=".go,.btn,.chips button,.chips label,.pad button,.copy,.recact,.pzlive,.recquick,.mvfbtn,.seg button,.cqb,.lostbar button,.srsug button";
+  document.addEventListener("pointerdown",e=>{ if(RM) return; const b=e.target&&e.target.closest?e.target.closest(RP):null; if(!b||b.disabled) return;
+    const r=b.getBoundingClientRect(), d=Math.max(r.width,r.height)*2.2; b.classList.add("rplh");
+    const s=document.createElement("span"); s.className="rpl"; s.style.cssText=`width:${d}px;height:${d}px;left:${(e.clientX-r.left-d/2).toFixed(0)}px;top:${(e.clientY-r.top-d/2).toFixed(0)}px`;
+    b.appendChild(s); setTimeout(()=>s.remove(),700); },{passive:true});
+  if(RM||!("IntersectionObserver" in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(en=>{ if(!en.isIntersecting) return; const el=en.target; io.unobserve(el); el.classList.add("in"); setTimeout(()=>el.classList.remove("rv","in"),950); }),{rootMargin:"0px 0px -6% 0px"});
+  const SEL="#rpBody>.card,#rpBody>.tiles,.fire .card,#mvBody>ul.list";
+  const scan=()=>{ const H=innerHeight; document.querySelectorAll(SEL).forEach(el=>{ if(el.dataset.rv) return; el.dataset.rv="1"; const r=el.getBoundingClientRect(); if(r.height>0&&r.top>H*.9){ el.classList.add("rv"); io.observe(el); } }); };
+  let t=0; new MutationObserver(()=>{ if(t) return; t=requestAnimationFrame(()=>{ t=0; scan(); }); }).observe(document.body,{childList:true,subtree:true});
+})();
 load().then(()=>{ applyTheme(S.theme||"auto"); applySkin(S.skin); { const fd=$("famDate"); if(fd) fd.textContent=today().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}); } render(); renderDay(); setTimeout(flushOutbox,1500); if(S.share&&S.cache&&S.cache.coda) codaWatch(); else if(S.share&&S.cache&&Date.now()-S.cache.ts>4*3600e3) refreshExcel(false).catch(()=>{}); });
 </script>
 </body>
