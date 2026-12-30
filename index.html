@@ -2571,6 +2571,9 @@ function addPend(op){ S.xlPend=[...(S.xlPend||[]),{...op,t:Date.now()}]; if(S.ca
 // (es. la stessa pizzeria pagata due volte, una in contanti) non vanno mai scambiati
 function logMatch(e){ const c=rowsLike(e.DataISO,e.Descrizione,e.Importo).filter(r=>r.conto===e.Conto);
   return (c.filter(r=>!e.Categoria||r.cat===e.Categoria).slice(-1)[0])||c.slice(-1)[0]||null; }
+// "elimina" svuota la riga invece di cancellarla: è la stessa richiesta delle modifiche (PATCH), che Make gestisce bene.
+// Una DELETE andata in errore spegneva lo scenario Make, e con lui tutte le registrazioni. Le righe vuote l'app le ignora.
+function xlClearRow(riga){ return xlSend("modifica","PATCH",xlBase()+`/worksheets/Movimenti/range(address='A${riga}:E${riga}')`,JSON.stringify({values:[["","","","",""]]})); }
 const sameCount=e=>rowsLike(e.DataISO,e.Descrizione,e.Importo).filter(r=>r.conto===e.Conto).length;
 async function freshRow(e){ if(!S.share) throw new Error("Serve il relay in ⚙︎ per leggere il file");
   await refreshExcel(true); const t=S.cache&&S.cache.tab; if(!t) throw new Error("Non trovo la tabella dei movimenti nel file Excel");
@@ -2683,7 +2686,7 @@ async function vanishRow(li){ li.classList.add("dusting"); await dustAway(li,".l
 async function runDelete(e){
   e.sync={st:"pend",op:"elimina"}; renderLog();
   try{ const {r,t}=await freshRow(e); const before=sameCount(e);
-    await xlSend("elimina","DELETE",xlBase()+`/tables/${encodeURIComponent(t.name)}/rows/$/ItemAt(index=${r.riga-t.head-1})`,"");
+    await xlClearRow(r.riga);
     addPend({op:"del",orig:{d:e.DataISO,desc:e.Descrizione,imp:e.Importo,conto:e.Conto},n:before});
     const done=await verify(()=>sameCount(e)<before);
     { toast(done?"Eliminato anche da Excel":"Eliminato dall'app. Excel lo toglie tra qualche minuto");
@@ -2987,7 +2990,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="128";
+const APP_VER="129";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -3568,7 +3571,7 @@ async function recFix(kind,i,btn){ const R0=REC; if(!R0) return; if(!S.hook) ret
   try{ const {r,t}=await recRow(x);
     if(kind==="near"){ await xlSend("modifica","PATCH",xlBase()+`/worksheets/Movimenti/range(address='E${r.riga}')`,JSON.stringify({values:[[it.t.imp]]}));
       it.done=await verify(()=>rowsLike(x.d,x.desc,it.t.imp).some(q=>q.riga===r.riga)); }
-    else { const before=rowsLike(x.d,x.desc,x.imp).filter(q=>q.conto===x.conto).length; await xlSend("elimina","DELETE",xlBase()+`/tables/${encodeURIComponent(t.name)}/rows/$/ItemAt(index=${r.riga-t.head-1})`,"");
+    else { const before=rowsLike(x.d,x.desc,x.imp).filter(q=>q.conto===x.conto).length; await xlClearRow(r.riga);
       it.done=await verify(()=>rowsLike(x.d,x.desc,x.imp).filter(q=>q.conto===x.conto).length<before); }
     if(it.done){ haptic("ok"); toast(kind==="near"?"Importo corretto in Excel":"Riga eliminata da Excel"); }
     else toast("Make non ha confermato la modifica: guarda History in Make",true); }
