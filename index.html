@@ -1509,6 +1509,8 @@
   .srrow.sredit{width:100%;text-align:left;color:var(--ink);font:inherit} .srrow.sredit:active{transform:scale(.985)} .srchev{font-style:normal;color:var(--ink-2);font-size:18px;margin-left:-4px}
   .riprow{width:100%;text-align:left;color:var(--ink)} .srrow.riprow .txt small{white-space:normal;line-height:1.3} .riprow:active{transform:scale(.985)}
   .lostc{border-color:#E8890C!important} .lostc h3{font-size:16px!important} .lostc .rows li .recact{margin-left:8px}
+  .missg{flex:0 0 auto;color:var(--ink);text-decoration:underline dotted;text-underline-offset:4px}
+  .missx{flex:0 0 auto;width:34px;height:34px;margin-left:4px;border-radius:10px;font-size:15px;color:var(--ink-2)} .missc .rows li>b{white-space:nowrap}
   .logmiss{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 12px;border-radius:16px;border:1px solid #E8890C;background:color-mix(in srgb,#E8890C 10%,transparent)}
   .logmiss b{flex:1;font-size:14.5px} .logmiss .go{height:40px;padding:0 16px;font-size:14.5px;flex:0 0 auto} .logmiss[hidden]{display:none}
   .lostbar{display:flex;gap:8px;margin-top:10px} .lostbar .go{flex:1;height:46px;font-size:15.5px} .lostbar .btn{margin:0!important}
@@ -1725,6 +1727,7 @@
   .clab.zero{opacity:.45} .clab b{display:block;font-size:12.5px} .clab small{display:block;font-size:11px;color:rgba(255,255,255,.80);font-variant-numeric:tabular-nums} .clab[hidden]{display:none}
   .cityt{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 14px) 16px 46px;display:flex;align-items:flex-start;gap:10px;background:linear-gradient(rgba(3,5,14,.94) 42%,transparent);pointer-events:none}
   .cityt>div{flex:1;min-width:0} .cityt #cityT{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15} .cityt #cityT::first-letter{text-transform:uppercase} .cityt #cityS{font-size:15px;color:rgba(255,255,255,.82);margin-top:3px} .cityt #cityS b{color:#fff;font-variant-numeric:tabular-nums}
+  .cityt #cityS b.cin{color:#5BE6A0}
   .cityb{pointer-events:auto;flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)} .cityb[hidden]{display:none}
   .cityd{position:absolute;left:0;right:0;bottom:0;padding:50px 0 calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(transparent,rgba(3,5,14,.90) 46%);pointer-events:none}
   .cityd p.h{margin:0 16px 10px;text-align:center;font-size:13.5px;color:rgba(255,255,255,.80);min-height:18px} .cityd>*{pointer-events:auto} .cityd p.h{pointer-events:none}
@@ -2521,7 +2524,7 @@ function learn(r){
   const k=norm(r.Descrizione); const e=S.dict[k]||{desc:r.Descrizione,n:0};
   e.cat=r.Categoria; e.conto=r.Conto; e.imp=Math.abs(r.Importo); e.n++; S.dict[k]=e;
   S.catN[r.Categoria]=(S.catN[r.Categoria]||0)+1;
-  S.hist.push({k,desc:r.Descrizione,cat:r.Categoria,conto:r.Conto,imp:Math.abs(r.Importo),d:r.DataISO}); S.hist=S.hist.slice(-600);
+  S.hist.push({k,desc:r.Descrizione,cat:r.Categoria,conto:r.Conto,imp:Math.abs(r.Importo),s:r.Importo<0?-1:1,d:r.DataISO}); S.hist=S.hist.slice(-600);
 }
 $("btnRestart").onclick=()=>{ haptic("close"); resetForm(); toast("Ricominciamo da capo"); };
 function resetForm(){ if(CQ) CQ.cur=null; F._scan=null; F.amt=""; F.desc=""; $("desc").value=""; if($("catSearch")){ $("catSearch").value=""; $("catSearchBox").classList.remove("open"); } $("desc").placeholder="Es. Esselunga"; F.cat=""; F.conto=S.defConto; F.dOff=0; F.dCustom=""; $("dateIn").value=""; F.showAllCat=false; closePad(); render(); }
@@ -2540,7 +2543,7 @@ async function send(){
   haptic("win");
   const cqIt=CQ&&CQ.cur?codaItems().find(x=>x.id===CQ.cur)||null:null;
   const snap={...F};
-  const entry={...r,ts:Date.now(),ok:true,wait:true}; S.log.unshift(entry); S.log=S.log.slice(0,60);
+  const entry={...r,ts:Date.now(),ok:true,wait:true}; S.log.unshift(entry); S.log=S.log.slice(0,200);
   if(cqIt){ S.codaFatti=[...(S.codaFatti||[]).filter(x=>x!==cqIt.id),cqIt.id].slice(-400); CQ.memo=null; CQ.cur=null; }
   save();
   if(r.Importo>0) moneyRain(); else moneyAway(Math.abs(r.Importo));
@@ -2612,19 +2615,37 @@ const IC={edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 // ---------- inviati che non sono mai arrivati in Excel (es. Make fermo o collegamento Microsoft scaduto) ----------
 // Un movimento mandato da questo telefono da più di 10 minuti che nel file non c'è: stessa data e conto, con stesso
 // importo o stessa descrizione. Lo mostro nel Riepilogo e negli Inviati con "Reinvia".
-function inXl(e,rows){ const nd=norm(e.Descrizione); return rows.some(r=>r.d===e.DataISO&&r.conto===e.Conto&&(Math.abs(r.imp-e.Importo)<0.005||norm(r.desc)===nd)); }
-function logMissing(){ const C=S.cache; if(!C||!C.rows||!C.rows.length||!S.share) return []; const rows=R.raw||C.rows, now=Date.now();
-  return (S.log||[]).filter(e=>!e.wait&&!e.outbox&&!e.noxl&&!e.wa&&!e.copied&&e.DataISO&&e.ts&&now-e.ts>10*60000&&now-e.ts<60*864e5&&!(e.sync&&e.sync.st==="pend")&&!inXl(e,rows)); }
+// Il confronto è uno a uno: ogni riga di Excel "copre" un solo movimento, prima gli identici, poi quelli ritoccati a mano
+// (stessa data e conto, con stesso importo o stessa descrizione). Così due movimenti da 1000 € nello stesso giorno non si coprono a vicenda.
+// Oltre agli Inviati guarda S.hist, la memoria lunga delle registrazioni di questo telefono: lì l'importo è senza segno.
+function logMissing(){ const C=S.cache; if(!C||!C.rows||!C.rows.length||!S.share) return []; const now=Date.now(), lim=dateISO(new Date(now-60*864e5)), skip=new Set(S.histNo||[]);
+  const log=(S.log||[]).filter(e=>e.DataISO&&typeof e.Importo==="number"&&e.DataISO>=lim), hk=(d,desc,imp,conto)=>[d,norm(desc),Math.abs(imp).toFixed(2),conto].join("|");
+  const inLog=new Map(); log.forEach(e=>{ const k=hk(e.DataISO,e.Descrizione,e.Importo,e.Conto); inLog.set(k,(inLog.get(k)||0)+1); });
+  const old=[]; (S.hist||[]).forEach(h=>{ if(!h.d||h.d<lim||!h.imp||!h.conto||!h.cat) return; const k=hk(h.d,h.desc,h.imp,h.conto); if(inLog.get(k)>0){ inLog.set(k,inLog.get(k)-1); return; } if(skip.has(k)) return;
+    const d=fromISO(h.d), sg=h.s||(S.histSg||{})[k]||(IN_CATS.has(h.cat)?1:-1), imp=sg*Math.abs(h.imp); old.push({sgq:!h.s,Data:dateIT(d),DataISO:h.d,DataSeriale:dateSerial(d),Descrizione:h.desc,Categoria:h.cat,Conto:h.conto,Importo:imp,ImportoIT:fmtIT(imp),old:true,hk:k}); });
+  const all=[...log,...old], rows=(R.raw||C.rows).filter(r=>r.d>=lim), used=new Set(), left=[]; // R.raw: il file vero, senza le modifiche in attesa
+  const take=f=>{ const i=rows.findIndex((r,i)=>!used.has(i)&&f(r)); if(i<0) return false; used.add(i); return true; };
+  all.forEach(e=>{ const nd=norm(e.Descrizione); if(!take(r=>r.d===e.DataISO&&r.conto===e.Conto&&norm(r.desc)===nd&&Math.abs(e.old?Math.abs(r.imp)-Math.abs(e.Importo):r.imp-e.Importo)<.005)) left.push(e); });
+  const del=(S.delLog||[]).map(x=>x.k), pend=S.xlPend||[];
+  return left.filter(e=>{ const nd=norm(e.Descrizione); if(take(r=>r.d===e.DataISO&&r.conto===e.Conto&&(Math.abs(r.imp-e.Importo)<.005||norm(r.desc)===nd))) return false;
+    if(e.old){ if(pend.some(o=>hk(o.orig.d,o.orig.desc,o.orig.imp,o.orig.conto)===e.hk)) return false; const n=del.findIndex(k=>k===pendKey({d:e.DataISO,desc:e.Descrizione,imp:e.Importo,conto:e.Conto})); if(n>=0){ del.splice(n,1); return false; } return true; }
+    return !e.wait&&!e.outbox&&!e.noxl&&!e.wa&&!e.copied&&e.ts&&now-e.ts>10*60000&&!(e.sync&&e.sync.st==="pend"); }); }
+// una voce della memoria lunga, una volta gestita, non va più proposta; se rinviata rientra negli Inviati
+function histDone(e){ S.histNo=[...(S.histNo||[]).filter(k=>k!==e.hk),e.hk].slice(-300); }
 async function resendMissing(list){ if(!S.hook) return toast("Manca l'indirizzo webhook in ⚙︎",true); let n=0,off=0;
-  for(const e of list){ const d=fromISO(e.DataISO), url=hookUrl({...e,Data:dateIT(d),DataSeriale:dateSerial(d),ImportoIT:fmtIT(e.Importo)}), ok=await postHook(url,false); e.ts=Date.now(); e.ok=ok; if(!ok){ e.outbox=url; off++; } n++; await new Promise(res=>setTimeout(res,350)); }
+  for(let e of list){ if(e.old){ const {old,hk,sgq,...r}=e; histDone(e); e=r; S.log.unshift(e); }
+    const d=fromISO(e.DataISO), url=hookUrl({...e,Data:dateIT(d),DataSeriale:dateSerial(d),ImportoIT:fmtIT(e.Importo)}), ok=await postHook(url,false); e.ts=Date.now(); e.ok=ok; if(!ok){ e.outbox=url; off++; } n++; await new Promise(res=>setTimeout(res,350)); }
   save(); haptic("ok"); toast(off?`${n-off} reinviati, ${off} partono appena torna la rete`:(n===1?"Movimento reinviato a Excel":`${n} movimenti reinviati a Excel`));
   renderRp(); if($("sheetLog").classList.contains("open")) renderLog(); if(S.share) setTimeout(()=>refreshExcel(true).catch(()=>{}),4000); }
-function missHTML(){ const L=logMissing(); if(!L.length) return "";
-  return `<div class="card lostc"><h3>⚠️ ${L.length===1?"Un movimento registrato da questo telefono non è":L.length+" movimenti registrati da questo telefono non sono"} in Excel</h3><p class="fn" style="margin:0 0 8px">Probabilmente Make era fermo quando li hai registrati. Reinviali: arrivano come nuovi.</p>
-    <ul class="rows">${L.slice(0,12).map(e=>`<li><span>${esc(e.Descrizione)}<small>${esc(e.Data)} · ${esc(e.Categoria)} · ${esc(lbl(e.Conto))}</small></span><b>${esc(e.ImportoIT)} €</b></li>`).join("")}${L.length>12?`<li><span><small>e altri ${L.length-12}</small></span></li>`:""}</ul>
-    <div class="lostbar"><button class="go" id="missGo">Reinvia ${L.length===1?"":"tutti "}a Excel</button><button class="btn" id="missIgn">Ignora</button></div></div>`; }
-function bindMiss(){ const g=$("missGo"); if(g) g.onclick=()=>{ g.disabled=true; g.textContent="Reinvio…"; resendMissing(logMissing()); };
-  const i=$("missIgn"); if(i) i.onclick=()=>{ haptic("close"); logMissing().forEach(e=>e.noxl=true); save(); renderRp(); }; }
+function missHTML(){ const L=logMissing().sort((a,b)=>a.DataISO<b.DataISO?1:-1); MISSL=L; if(!L.length) return "";
+  return `<div class="card lostc missc"><h3>⚠️ ${L.length===1?"Un movimento registrato":L.length+" movimenti registrati"} da questo telefono non ${L.length===1?"è":"sono"} in Excel</h3><p class="fn" style="margin:0 0 8px">Se manca davvero, reinvialo. Se l'hai cancellato o cambiato tu, togli la riga con ✕.${L.some(e=>e.sgq)?" Tocca un importo sottolineato se il segno + o − è sbagliato.":""}</p>
+    <ul class="rows">${L.slice(0,30).map((e,i)=>`<li><span>${esc(e.Descrizione)}<small>${esc(e.Data)} · ${esc(e.Categoria)} · ${esc(lbl(e.Conto))}</small></span>${e.sgq?`<button class="missg" data-mg="${i}" aria-label="Cambia segno">`:""}<b>${e.Importo>0?"+":""}${fmtIT(e.Importo)} €</b>${e.sgq?"</button>":""}<button class="recact" data-ms="${i}">Reinvia</button><button class="missx" data-mx="${i}" aria-label="Non serve">✕</button></li>`).join("")}</ul>
+    ${L.length>1?`<div class="lostbar"><button class="go" id="missGo">Reinvia tutti</button><button class="btn" id="missIgn">Ignora tutti</button></div>`:""}</div>`; }
+let MISSL=[]; const missNo=e=>{ if(e.old) histDone(e); else e.noxl=true; };
+function bindMiss(){ const b=$("rpBody"); if(!b) return; b.querySelectorAll("[data-ms]").forEach(x=>x.onclick=()=>{ const e=MISSL[+x.dataset.ms]; if(!e) return; b.querySelectorAll("[data-ms],[data-mx]").forEach(y=>y.disabled=true); x.textContent="…"; resendMissing([e]); });
+  b.querySelectorAll("[data-mg]").forEach(x=>x.onclick=()=>{ const e=MISSL[+x.dataset.mg]; if(!e) return; haptic("light"); S.histSg={...(S.histSg||{}),[e.hk]:e.Importo>0?-1:1}; save(); renderRp(); });
+  b.querySelectorAll("[data-mx]").forEach(x=>x.onclick=()=>{ const e=MISSL[+x.dataset.mx]; if(!e) return; haptic("close"); missNo(e); save(); renderRp(); });
+  const g=$("missGo"); if(g) g.onclick=()=>{ g.disabled=true; g.textContent="Reinvio…"; resendMissing(MISSL.slice()); }; const i=$("missIgn"); if(i) i.onclick=()=>{ haptic("close"); MISSL.forEach(missNo); save(); renderRp(); }; }
 function logState(r){ const y=r.sync&&r.sync.st;
   if(r.wait) return `<small class="st pend">tra un attimo…</small>`;
   if(r.outbox) return `<small class="st pend">in attesa di rete</small>`;
@@ -2965,7 +2986,7 @@ async function codaAuto(){ if(!CQ||CQ.autoBusy||S.codaAuto===false||!S.hook||PEN
   try{ for(const {it,r} of todo){
       S.codaFatti=[...(S.codaFatti||[]).filter(x=>x!==it.id),it.id].slice(-400); CQ.memo=null; save();
       const url=hookUrl(r), ok=await postHook(url,false); if(!ok) off++;
-      S.log.unshift({...r,ts:Date.now(),ok,auto:true,...(ok?{}:{outbox:url})}); S.log=S.log.slice(0,60); learn(r); codaMark(it,"registrato"); done.push(r);
+      S.log.unshift({...r,ts:Date.now(),ok,auto:true,...(ok?{}:{outbox:url})}); S.log=S.log.slice(0,200); learn(r); codaMark(it,"registrato"); done.push(r);
       await new Promise(res=>setTimeout(res,350)); } }
   finally{ CQ.autoBusy=false; }
   if(!done.length){ paintCoda(); return; }
@@ -3137,7 +3158,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="134";
+const APP_VER="135";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -5684,17 +5705,17 @@ const CITY=(()=>{
     const sig=y+"|"+cc.ts+"|"+cc.rows.length+"|"+Math.round(cc.rows.reduce((a,r)=>a+r.imp*(r.d.charCodeAt(9)+r.cat.length*3),0))+"|"+dateISO(today()); if(G&&G.sig===sig) return G; const by={}; cc.rows.forEach(r=>{ if(r.d.startsWith(y+"-")) (by[r.d]=by[r.d]||[]).push(r); });
     const days=[], oggi=dateISO(today()), cats={}, mt=Array(12).fill(0); let i=0;
     for(let m=0;m<12;m++){ const n=new Date(y,m+1,0).getDate(), lead=(new Date(y,m,1).getDay()+6)%7, bx=(m%3-1)*9, bz=(Math.floor(m/3)-1.5)*8.2;
-      for(let d=1;d<=n;d++,i++){ const iso=`${y}-${pad2(m+1)}-${pad2(d)}`, k=lead+d-1, rs=by[iso]||[], sg={}; let inc=0, net=0;
-        rs.forEach(r=>{ const t=D.tipoR(r); if(t==="Spesa"){ sg[r.cat]=(sg[r.cat]||0)-r.imp; net-=r.imp; } else if(t==="Entrata") inc+=r.imp; });
+      for(let d=1;d<=n;d++,i++){ const iso=`${y}-${pad2(m+1)}-${pad2(d)}`, k=lead+d-1, rs=by[iso]||[], sg={}, ig={}; let inc=0, net=0;
+        rs.forEach(r=>{ const t=D.tipoR(r); if(t==="Spesa"){ sg[r.cat]=(sg[r.cat]||0)-r.imp; net-=r.imp; } else if(t==="Entrata"){ inc+=r.imp; ig[r.cat]=(ig[r.cat]||0)+r.imp; } }); const isg=Object.entries(ig).filter(x=>x[1]>.005).sort((a,b)=>b[1]-a[1]).map(([cat,v])=>({cat,v,inc:1}));
         const segs=Object.entries(sg).filter(x=>x[1]>.005).sort((a,b)=>b[1]-a[1]).map(([cat,v])=>({cat,v})); segs.forEach(s=>cats[s.cat]=(cats[s.cat]||0)+s.v); mt[m]+=net;
-        days.push({i,iso,m,x:bx+k%7-3,z:bz+Math.floor(k/7)-2.5,segs,tot:segs.reduce((a,s)=>a+s.v,0),net,inc,rs,fut:iso>oggi}); } }
+        days.push({i,iso,m,x:bx+k%7-3,z:bz+Math.floor(k/7)-2.5,segs,tot:segs.reduce((a,s)=>a+s.v,0),net,inc,isg,rs,fut:iso>oggi}); } }
     const v=days.map(d=>d.tot).filter(x=>x>0).sort((a,b)=>a-b), ref=v.length?Math.max(40,v[Math.floor((v.length-1)*.97)]):100;
     G={sig,y,days,cats:Object.entries(cats).sort((a,b)=>b[1]-a[1]),mt,ref,tot:mt.reduce((a,b)=>a+b,0),cur:null}; return G; }
   const H=v=>v<=0?0:Math.min(9.5,.35+6.6*Math.pow(v/G.ref,.52));
   function upload(first){ if(!gl||!G) return; const o=[], cur=new Map(); G.n=0;
-    G.days.forEach(d=>{ const f=U.cat?d.segs.filter(s=>s.cat===U.cat).reduce((a,s)=>a+s.v,0):d.tot, h=H(f); let y=0; const seed=((d.i*7919)%997)/997, put=(key,y0,y1,col,kind)=>{ const p=(!first&&G.cur&&G.cur.get(key))||[y0,first?y1:y0]; cur.set(key,[y0,y1]); o.push(d.x,d.z,d.i,seed,p[0],p[1],y0,y1,col[0],col[1],col[2],d.m*10+kind); G.n++; };
+    G.days.forEach(d=>{ const f=U.cat==="+"?d.isg.reduce((a,s)=>a+s.v,0):U.cat?d.segs.filter(s=>s.cat===U.cat).reduce((a,s)=>a+s.v,0):d.tot, h=H(f); let y=0; const seed=((d.i*7919)%997)/997, put=(key,y0,y1,col,kind)=>{ const p=(!first&&G.cur&&G.cur.get(key))||[y0,first?y1:y0]; cur.set(key,[y0,y1]); o.push(d.x,d.z,d.i,seed,p[0],p[1],y0,y1,col[0],col[1],col[2],d.m*10+kind); G.n++; };
       if(d.fut){ put(d.i+"f",0,.03,[0,0,0],2); return; } const flat=h<=0; put(d.i+"z",0,flat?.05:0,[0,0,0],U.cat?2:1);
-      d.segs.forEach(s=>{ const on=!U.cat||s.cat===U.cat, sh=on&&f>0?h*s.v/f:0; put(d.i+s.cat,y,y+sh,vivid(catColor(s.cat)),0); y+=sh; }); d.h=h; });
+      [...d.segs,...d.isg].forEach(s=>{ const on=s.inc?U.cat==="+":(!U.cat||s.cat===U.cat), sh=on&&f>0?h*s.v/f:0; put(d.i+(s.inc?"+":"")+s.cat,y,y+sh,vivid(s.inc?({"Regali +":"#F5B921","Interessi conto deposito":"#22C7E8","Stipendio Ele":"#8BE04A"}[s.cat]||"#19D67E"):catColor(s.cat)),0); y+=sh; }); d.h=h; });
     G.cur=cur; gl.bindBuffer(gl.ARRAY_BUFFER,B.it); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(o),gl.DYNAMIC_DRAW);
     const b=[]; if(!U.cat) G.days.forEach(d=>{ if(d.inc>.005) b.push(d.x,d.z,d.i,d.m*100+Math.min(17,3+13*Math.pow(d.inc/4000,.6))); }); G.nb=b.length/4; gl.bindBuffer(gl.ARRAY_BUFFER,B.ib); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(b),gl.DYNAMIC_DRAW); U.mix=first?1:0; }
   // ---------- buffer di disegno ----------
@@ -5754,9 +5775,9 @@ const CITY=(()=>{
   window.addEventListener("popstate",()=>close(true));
   function goMonth(m){ if(m<0||m>11){ U.selM=U.selD=-1; C.gx=C.gz=0; C.gd=home(); C.gp=.74; C.gt=1.2; C.gy=near(.30); haptic("close"); } else { haptic("pop"); U.selM=m; U.selD=-1; C.gx=(m%3-1)*9; C.gz=(Math.floor(m/3)-1.5)*8.2+.4; C.gd=Math.min(29,home()*.33); C.gp=.66; C.gt=2.2; } if(U.play){ U.play=false; U.rate=0; U.day=9999; } C.vy=C.vp=0; C.idle=performance.now(); ui(); }
   function goDay(d){ if(!d||d.fut) return; haptic("light"); U.selM=d.m; U.selD=d.i; C.gx=d.x; C.gz=d.z+.2; C.gd=Math.min(24,home()*.26); C.gp=.62; C.gt=-1.6; C.idle=performance.now(); ui(); }
-  function chips(){ $("cityCats").innerHTML=`<button data-c="" class="${U.cat?"":"on"}">Tutto</button>`+G.cats.map(([c])=>`<button data-c="${esc(c)}" class="${U.cat===c?"on":""}" style="--cc:${catColor(c)}"><i></i>${esc(c)}</button>`).join(""); $("cityCats").querySelectorAll("button").forEach(b=>b.onclick=()=>{ haptic("light"); U.cat=b.dataset.c; U.selD=-1; upload(false); $("cityCats").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"}); C.idle=performance.now(); ui(); start(); }); }
-  const catM=m=>G.days.filter(d=>m<0||d.m===m).reduce((a,d)=>a+(U.cat?d.segs.filter(s=>s.cat===U.cat).reduce((x,s)=>x+s.v,0):d.net),0);
-  function ui(){ if(mode!=="full") return; lab.forEach((s,i)=>{ const v=Math.round(catM(i)); s.innerHTML=`<b>${MESI_S[i]}</b><small>${fmt0(v)} €</small>`; s.classList.toggle("zero",v===0); s.hidden=G.days.filter(d=>d.m===i).every(d=>d.fut); }); const d=U.selD>=0?G.days[U.selD]:null, m=U.selM; $("cityT").textContent=d?fromISO(d.iso).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}):m>=0?`${MESI[m]} ${G.y}`:`Il vostro ${G.y}`; $("cityS").innerHTML=`<b>${fmt0(Math.round(d?d.net:catM(m)))} €</b> ${d?"spesi":U.cat?"in "+esc(U.cat):"di uscite"}`; $("cityBack").hidden=m<0; $("cityPlay").hidden=m>=0; $("cityPlay").innerHTML=U.play?`<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>Ferma`:`<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>Rivivi l'anno`;
+  function chips(){ $("cityCats").innerHTML=`<button data-c="" class="${U.cat?"":"on"}">Tutto</button><button data-c="+" class="${U.cat==="+"?"on":""}" style="--cc:#19D67E"><i></i>Entrate</button>`+G.cats.map(([c])=>`<button data-c="${esc(c)}" class="${U.cat===c?"on":""}" style="--cc:${catColor(c)}"><i></i>${esc(c)}</button>`).join(""); $("cityCats").querySelectorAll("button").forEach(b=>b.onclick=()=>{ haptic("light"); U.cat=b.dataset.c; U.selD=-1; upload(false); $("cityCats").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"}); C.idle=performance.now(); ui(); start(); }); }
+  const catM=m=>G.days.filter(d=>m<0||d.m===m).reduce((a,d)=>a+(U.cat==="+"?d.inc:U.cat?d.segs.filter(s=>s.cat===U.cat).reduce((x,s)=>x+s.v,0):d.net),0);
+  function ui(){ if(mode!=="full") return; lab.forEach((s,i)=>{ const v=Math.round(catM(i)); s.innerHTML=`<b>${MESI_S[i]}</b><small>${fmt0(v)} €</small>`; s.classList.toggle("zero",v===0); s.hidden=G.days.filter(d=>d.m===i).every(d=>d.fut); }); const d=U.selD>=0?G.days[U.selD]:null, m=U.selM; $("cityT").textContent=d?fromISO(d.iso).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}):m>=0?`${MESI[m]} ${G.y}`:`Il vostro ${G.y}`; $("cityS").innerHTML=`<b>${fmt0(Math.round(d?d.net:catM(m)))} €</b> ${d?"spesi"+(d.inc>.005?` · <b class="cin">+${fmt0(Math.round(d.inc))} €</b> entrati`:""):U.cat==="+"?"di entrate":U.cat?"in "+esc(U.cat):"di uscite"}`; $("cityBack").hidden=m<0; $("cityPlay").hidden=m>=0; $("cityPlay").innerHTML=U.play?`<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>Ferma`:`<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>Rivivi l'anno`;
     $("cityHint").textContent=d?"":m>=0?"Tocca un palazzo per vedere il giorno":U.play?"":"Trascina per girare · tocca un mese per entrarci"; const c=$("cityCard"); c.classList.toggle("on",!!d); if(d){ const rs=d.rs.slice().sort((a,b)=>a.imp-b.imp); c.innerHTML=rs.length?rs.map((r,i)=>`<button data-i="${i}">${catGi(r.cat,"li")}<span><b>${esc(r.desc)}</b><small>${esc(r.cat)} · ${esc(lbl(r.conto))}</small></span><em class="${r.imp>0?"in":""}">${r.imp>0?"+":""}${fmtIT(r.imp)} €</em></button>`).join(""):`<p>Nessun movimento: giornata a costo zero.</p>`; c.scrollTop=0; c.querySelectorAll("button").forEach(b=>b.onclick=()=>openEdit(rowEntry(rs[+b.dataset.i]))); } }
   function labels(){ const W=cv.clientWidth, HH=cv.clientHeight, on=U.selM<0; lab.forEach((s,m)=>{ if(s.hidden) return; const bx=(m%3-1)*9, bz=(Math.floor(m/3)-1.5)*8.2, sx=Math.sin(C.yaw), cz=Math.cos(C.yaw), k=Math.min(4.3/Math.max(.001,Math.abs(sx)),3.9/Math.max(.001,Math.abs(cz))), p=proj(bx+sx*k,0,bz+cz*k); const vis=on&&p&&U.day>m*30; s.style.opacity=vis?1:0; s.style.pointerEvents=vis?"":"none"; if(p) s.style.transform=`translate(${(p[0]*W).toFixed(1)}px,${(p[1]*HH).toFixed(1)}px) translate(-50%,-50%)`; });
     if(U.play){ const i=Math.max(0,Math.min(G.days.length-1,Math.floor(U.day))); let t=0; for(let j=0;j<=i;j++) t+=G.days[j].net; $("cityT").textContent=fromISO(G.days[i].iso).toLocaleDateString("it-IT",{day:"numeric",month:"long"}); $("cityS").innerHTML=`<b>${fmt0(Math.round(t))} €</b> spesi fin qui`; if(G.days[i].fut&&U.rate){ U.day=9999; } } }
