@@ -1854,6 +1854,7 @@
   @media (max-width:699px) and (max-height:620px){ .app .amount,.app .amount.open,body.mode-out .app .amount,body.mode-in .app .amount{height:114px} .app #cat button{min-height:62px!important;padding-top:6px!important;gap:3px} .app #cat button .gi{width:28px;height:28px;flex-basis:28px} }
   @media (min-width:1000px){ .app>.fdesc{grid-area:desc!important} .app>.fconto{grid-area:conto!important} .app>.fdata{grid-area:data!important} .app>.actions{grid-area:actions!important;align-self:start!important} .app .fconto>label,.app .fdata>label{padding-left:6px;line-height:1.5} #cat button{min-height:74px} }
   @media (prefers-reduced-motion:reduce){ .num .dg,.ansel,.app .go::before{animation:none!important} }
+  .wdgst{margin:10px 0;padding:0 0 0 22px;display:grid;gap:12px;font-size:15px;line-height:1.4;color:var(--ink)} .wdgst .btn{display:block;width:max-content;margin:7px 0 0;text-decoration:none;color:var(--ink)}
 </style>
 <script>try{if(localStorage.getItem("movimenti:lock"))document.documentElement.classList.add("locked");var _s=JSON.parse(localStorage.getItem("movimenti:state")||"{}");if(_s.skin)document.documentElement.dataset.skin=_s.skin}catch(e){}</script>
 </head>
@@ -2044,6 +2045,20 @@
     <input type="text" id="xlPath" placeholder="Documenti/finanze/Finanze2026.xlsx" autocapitalize="off" autocorrect="off">
     <p id="xlInfo" style="margin-top:8px"></p>
     <div><button class="btn" id="btnXlTest">Invia prova a Make</button></div>
+  </div>
+  <div class="field" id="wdgField">
+    <label>Widget per iPhone</label>
+    <p>Quanto puoi spendere oggi e i tasti per registrare, sulla schermata Home.</p>
+    <div class="chips" id="wdgHide" style="margin:8px 0"><button data-v="0">Mostra importi</button><button data-v="1">Nascondi importi</button></div>
+    <ol class="wdgst">
+      <li>Scarica l'app gratuita <b>Scriptable</b>.<a class="btn" href="https://apps.apple.com/it/app/scriptable/id1405459188" target="_blank" rel="noopener">Apri App Store</a></li>
+      <li>Copia il codice già pronto.<button class="btn" id="btnWdg">Copia codice</button></li>
+      <li>In Scriptable tocca <b>+</b>, incolla e premi <b>▶</b> in basso. Deve dire <b>Widget pronto</b>.</li>
+      <li>Nella Home tieni premuto, <b>Modifica</b> › <b>Aggiungi widget</b> › <b>Scriptable</b>, formato medio o grande.</li>
+      <li>Tieni premuto il widget, <b>Modifica widget</b>, e in <b>Script</b> scegli quello appena creato.</li>
+    </ol>
+    <p>Il codice contiene i tuoi collegamenti privati: non mandarlo a nessuno.</p>
+    <p id="wdgLock" hidden>Attenzione: dal widget si entra senza Face ID.</p>
   </div>
   <div class="field" id="codaField">
     <label>Apple Pay e Siri</label>
@@ -2675,7 +2690,7 @@ async function send(){
   if(r.Importo>0) moneyRain(); else moneyAway(Math.abs(r.Importo));
   resetForm(); flashMovimento(r); renderDay(true);
   PEND={r,entry,snap,cqIt,url:hookUrl(r),t:setTimeout(()=>commitPend(false),5000)};
-  showUndo(r);
+  if(WDG){ commitPend(false); toast("Registrato"); } else showUndo(r); // dal widget parte subito: la finestra può essere chiusa in ogni momento
   if(cqIt) setTimeout(()=>codaNext(true),900);
 }
 async function commitPend(beacon){ const P=PEND; if(!P) return; PEND=null; clearTimeout(P.t); hideUndo();
@@ -3181,7 +3196,7 @@ $("btnCodaA").onclick=()=>{ if(!S.hook) return toast("Manca l'indirizzo webhook 
 $("btnCodaB").onclick=()=>{ haptic(); copyText(CODA_FINE,"Pezzo 2 copiato: incollalo in fondo al riquadro Testo"); };
 
 function renderSettings(){
-  $("aiKey").value=S.aiKey||""; $("hook").value=S.hook; $("xlPath").value=S.xlPath||XL_PATH_DEF; xlInfo(); codaSettings(); $("share").value=S.share||""; $("pac").value=S.pac||""; $("wa").value=S.wa||"";
+  $("aiKey").value=S.aiKey||""; $("hook").value=S.hook; $("xlPath").value=S.xlPath||XL_PATH_DEF; xlInfo(); codaSettings(); wdgSet(); $("share").value=S.share||""; $("pac").value=S.pac||""; $("wa").value=S.wa||"";
   $("dateFmt").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.f===S.dateFmt)); paintFx(); fxDiag(); { const av=$("appVer"); if(av) av.textContent="v"+APP_VER; }
   $("defConto").innerHTML=CONTI.map(c=>`<button class="${c===S.defConto?"on":""}" data-c="${c}">${logo(c)}${lbl(c)}</button>`).join("");
   $("defConto").querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.defConto=b.dataset.c; save(); renderSettings(); });
@@ -3289,7 +3304,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="138";
+const APP_VER="139";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -6153,6 +6168,20 @@ function futDraw(f,rr,target){ const c=$("futV"); if(!c) return; const same=FUT.
   const step=n=>{ FUT.raf=0; if(!c.isConnected) return; if(!t0) t0=n; const k=dur===1?1:Math.min(1,(n-t0)/dur), up=EZ(k)*d.Y; x.clearRect(0,0,w,h); x.lineWidth=1; for(let i=0;i<N;i++){ const p=d.P[i], ok=p.hit>=0; x.strokeStyle=ok?(dark?"rgba(62,224,150,.30)":"rgba(16,150,92,.26)"):(dark?"rgba(255,150,80,.30)":"rgba(214,96,30,.26)"); x.beginPath(); x.moveTo(0,Yy(p.v[0])); for(let y=1;y<=Math.ceil(up);y++){ const e=Math.min(1,up-y+1), v=p.v[y-1]+(p.v[y]-p.v[y-1])*e; x.lineTo(X(y-1+e),Yy(v)); } x.stroke(); }
     x.strokeStyle=dark?"#fff":"#16283A"; x.lineWidth=2.5; x.beginPath(); x.moveTo(0,Yy(d.q[0][1])); for(let y=1;y<=Math.ceil(up);y++){ const e=Math.min(1,up-y+1); x.lineTo(X(y-1+e),Yy(d.q[y-1][1]+(d.q[y][1]-d.q[y-1][1])*e)); } x.stroke(); x.setLineDash([5,5]); x.lineWidth=1.5; x.strokeStyle="#F0A030"; x.beginPath(); x.moveTo(0,Yy(target)); x.lineTo(w,Yy(target)); x.stroke(); x.setLineDash([]); x.font="700 12px -apple-system,system-ui,sans-serif"; x.fillStyle=dark?"#FFC470":"#A85E00"; if(!document.body.classList.contains("blur")) x.fillText(`Traguardo ${fmt0(Math.round(target))} €`,6,Yy(target)-7); if(k<1) FUT.raf=requestAnimationFrame(step); }; step(performance.now());
   const b=$("futC"), I=$("futI"); let on=false, was=-1; const set=e=>{ const r=b.getBoundingClientRect(), y=Math.round(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*d.Y); I.hidden=false; I.style.transform=`translateX(${(y/d.Y*r.width).toFixed(1)}px)`; if(y!==was){ was=y; haptic("tick"); futRead(y); } }; b.onpointerdown=e=>{ on=true; try{ b.setPointerCapture(e.pointerId); }catch(x){} set(e); }; b.onpointermove=e=>{ if(on) set(e); }; b.onpointerup=()=>{ on=false; }; b.onpointercancel=()=>{ on=false; was=-1; I.hidden=true; futRead(-1); }; }
+// ---------- widget iPhone (Scriptable) ----------
+// Il widget apre questa stessa app in una finestra sua: le passa i collegamenti e dice dove andare.
+let WDG=false;
+async function wStart(c,go,cat){ WDG=true; let nuovo=false; for(const k of ["hook","share","dateFmt","defConto","budget","xlPath","wa"]) if(c[k]!=null&&c[k]!==""&&JSON.stringify(S[k])!==JSON.stringify(c[k])){ if(k==="share") nuovo=true; S[k]=c[k]; } save(); $("splash")&&$("splash").remove();
+  if(go==="nuovo"){ goTab("main"); resetForm(); if(cat&&CATS.includes(cat)){ F.cat=cat; F.sign=IN_CATS.has(cat)?1:-1; } render(); setTimeout(openPad,250); refreshExcel(nuovo).then(()=>render()).catch(e=>toast(e.message,true)); return; }
+  if(!S.cache||nuovo){ toast("Leggo Excel…"); try{ await refreshExcel(true); }catch(e){ return toast(e.message,true); } } else refreshExcel(true).then(quietW).catch(()=>{});
+  ({riepilogo:()=>goTab("rp"),movimenti:()=>goTab("mv"),fire:()=>goTab("fire"),storie:()=>goTab("stories"),cerca:()=>openSearch(""),analisi:()=>openAna()}[go]||(()=>goTab("main")))(); }
+function quietW(){ if($("sheetMv").classList.contains("open")) openMv(); }
+function wdgCode(){ const c={base:location.origin+location.pathname.replace(/index\.html$/,""),hook:S.hook,share:S.share,dateFmt:S.dateFmt,defConto:S.defConto,bud:S.budget||{},xlPath:S.xlPath||"",wa:S.wa||"",hide:!!S.wdgHide};
+  return `// Movimenti · widget. Contiene i tuoi collegamenti privati: non mandarlo a nessuno.\nconst CFG=${JSON.stringify(c)};\nconst fm=FileManager.local(), f=fm.joinPath(fm.documentsDirectory(),"movimenti-widget.js");\nif(!fm.fileExists(f)||!config.runsInWidget||Date.now()-fm.modificationDate(f)>6*36e5){ try{ const r=new Request(CFG.base+"widget.js?v="+Date.now()); r.timeoutInterval=8; const t=await r.loadString(); if(t.startsWith("// movimenti-widget")&&t.trim().endsWith("// fine")) fm.writeString(f,t); }catch(e){} }\nconst Af=Object.getPrototypeOf(async function(){}).constructor;\nawait new Af("CFG",fm.readString(f))(CFG);\n`; }
+$("btnWdg").onclick=()=>{ if(!S.hook||!S.share) return toast("Prima servono il webhook e il relay, qui in ⚙︎",true); haptic("ok"); copyText(wdgCode(),"Codice copiato: ora incollalo in Scriptable"); };
+$("wdgHide").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; S.wdgHide=b.dataset.v==="1"; save(); wdgSet(); };
+function wdgSet(){ $("wdgHide").querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===!!S.wdgHide)); $("wdgLock").hidden=!lockCfg(); }
+
 load().then(()=>{ applyTheme(S.theme||"auto"); setTimeout(LUCE.init,60); VAS.init(); applySkin(S.skin); { const fd=$("famDate"); if(fd) fd.textContent=today().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"}); } render(); renderDay(); setTimeout(flushOutbox,1500); if(S.share&&S.cache&&S.cache.coda) codaWatch(); else if(S.share&&S.cache&&Date.now()-S.cache.ts>4*3600e3) refreshExcel(false).catch(()=>{}); });
 </script>
 </body>
