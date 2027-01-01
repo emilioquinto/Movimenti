@@ -1204,10 +1204,7 @@
   .rp .trk b{display:block;font-size:14px;letter-spacing:-.01em;margin-top:2px;font-family:ui-rounded,-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
   .rp .trk b.up{color:#2FB27A}
   .rp .trn{font-size:13px;color:var(--ink-2);margin:2px 0 8px;line-height:1.4} .rp .trn img{width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:5px}
-  .rp .trmesi li{cursor:pointer;border-radius:12px;transition:background .2s} .rp .trmesi li.on{background:color-mix(in srgb,var(--chip-on) 12%,transparent);padding-left:8px;padding-right:8px}
-  .rp .trmesi li.on span{color:var(--chip-on);font-weight:700}
-  body.blur .rp .trk b,body.blur .rp .trmesi b{filter:blur(8px)}
-  .rp .trl{margin:14px 0 4px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2)}
+  body.blur .rp .trk b{filter:blur(8px)}
   .rp .rows li b.up{color:#2FB27A}
   /* ---------- coda Apple Pay / Siri ---------- */
   .coda{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-8px) scale(.98);margin:0;pointer-events:none;
@@ -1897,6 +1894,15 @@
   #hdr .badge .n[hidden]{display:none} #tutto .srbody>*{flex:none} #tuMv{min-height:48px;margin:0}
   .rp .card.sec[data-sec="anni"]{--sc:#8E5BD9}
   .sheet .field input[type=password]{width:100%;border:1px solid var(--line);outline:0;border-radius:10px;font-size:15px;padding:10px 12px;min-height:44px;background:rgba(255,255,255,.75);color:var(--ink);box-sizing:border-box}
+  /* ---------- v146: barra con cinque tasti grandi ---------- */
+  @media (max-width:999px){ :root{--hdr:calc(env(safe-area-inset-top) + 68px)} #hdr{padding:calc(env(safe-area-inset-top) + 5px) 12px 5px!important} #hdr .ic,#hdr .navmini button[data-go="stories"]{display:none}
+    #hdr .navmini{padding:4px;gap:0} #hdr .navmini button,#hdr .navmini button[data-go]{flex:1 1 0;height:48px;gap:2px;padding:0} #hdr .navmini .ind{top:4px;bottom:4px} #hdr .navmini button svg{width:23px;height:23px} #hdr .navmini button span{font-size:11.5px!important;line-height:1.1} }
+  @media (max-width:350px){ :root{--hdr:calc(env(safe-area-inset-top) + 58px)} #hdr{padding:calc(env(safe-area-inset-top) + 3px) 8px 3px!important} #hdr .navmini{padding:3px} #hdr .navmini button,#hdr .navmini button[data-go]{height:44px;gap:1px} #hdr .navmini .ind{top:3px;bottom:3px} #hdr .navmini button svg{width:21px;height:21px} #hdr .navmini button span{font-size:10.5px!important} }
+  #hdr .navmini button[hidden]{display:none} #logN{position:absolute;top:2px;left:calc(50% + 7px);width:17px;height:17px;border-radius:9px;background:#D93A20;color:#fff;font-size:11.5px;font-weight:700;font-style:normal;display:grid;place-items:center} #logN[hidden]{display:none}
+  @media (min-width:1000px){ #logN{position:static;margin-left:auto} }
+  .rp .hero{position:relative} .rp .hero .heye{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:transparent;border:0;padding:0} .heye svg{width:23px;height:23px} .heye:active{transform:scale(.88)} .rp .hero .lbl{padding-right:42px}
+  .tuset{flex:0 0 44px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink);background:var(--g-fill,var(--surface));border:1px solid var(--g-brd,var(--hair));padding:0} .tuset svg{width:23px;height:23px}
+  .rp #rpBody>#stNew{margin-bottom:12px}
   #sheetRep>*{flex:none}
   .repcov{position:relative;flex:none;height:150px;border-radius:24px;background:#07111F;overflow:hidden;margin:4px 0 16px;color:#fff}
   .repcov canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -2295,7 +2301,7 @@
   <div class="srbody" id="srBody"></div>
 </div>
 <div class="srch" id="tutto" aria-hidden="true">
-  <div class="srbar"><label class="mvs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="text" id="tuQ" placeholder="Cosa vuoi fare?" autocomplete="off" autocorrect="off" enterkeyhint="search"></label><button class="srclose" id="tuClose">Chiudi</button></div>
+  <div class="srbar"><label class="mvs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="text" id="tuQ" placeholder="Cosa vuoi fare?" autocomplete="off" autocorrect="off" enterkeyhint="search"></label><button class="tuset" id="tuSet" aria-label="Impostazioni"></button><button class="srclose" id="tuClose">Chiudi</button></div>
   <div class="srbody" id="tuBody"></div>
 </div>
 <div class="srch" id="rip" aria-hidden="true">
@@ -3372,7 +3378,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="145";
+const APP_VER="146";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -4461,13 +4467,13 @@ function renderRp(){
   // ===== 1. PATRIMONIO =====
   h+=`<div class="hero ${stato}">
     <div class="lbl"><img class="famav sm" src="${FAM_SRC}" alt="" onerror="this.remove()">Patrimonio di famiglia${isCur?"":" · fine "+monthLabel(R.month).toLowerCase()}</div>
-    <div class="big"><span class="cnt" data-v="${patM}" data-d="2">${fmtIT(patM)}</span> €</div>`;
+    <button class="heye" data-eye aria-label="${S.blur?"Mostra importi":"Nascondi importi"}">${S.blur?NAV_ICONS.eyeoff:NAV_ICONS.eye}</button><div class="big"><span class="cnt" data-v="${patM}" data-d="2">${fmtIT(patM)}</span> €</div>`;
   if(!isCur) h+=`<div class="now">Oggi vale <b>${fmtIT(D.totale)} €</b></div>`;
   if(ytd!=null&&!isCur) ytd=patM-D.inizioTot;
   if(ytd!=null) h+=`<div class="ytd">Da inizio anno <em class="${ytd<0?"neg":""}">${ytd>=0?"+":"−"}${fmtIT(Math.abs(ytd))} €</em></div>`;
   h+=`<div class="grid3"><div><small>Liquidità</small><b><span class="cnt" data-v="${P.liquidita}">${fmt0(P.liquidita)}</span> €</b>${delta(dLiq)}</div><div><small>Carte</small><b><span class="cnt" data-v="${P.carteTot}">${fmt0(P.carteTot)}</span> €</b></div><div><small>Investimenti</small><b><span class="cnt" data-v="${P.assetTot}">${fmt0(P.assetTot)}</span> €</b>${delta(dAss)}</div>${P.trasferte.credito>0.005?`<div><small>Crediti trasferte</small><b>${fmt0(P.trasferte.credito)} €</b></div>`:""}${P.beni?[["incCasa",P.beni.mutuo>0?"Casa netta":"Casa",P.beni.casa,P.beni.netta],["incOro","Orologi",P.beni.orologi,P.beni.orologi]].filter(x=>x[2]>0).map(([k,n,,v])=>`<button class="bntg${P.beni[k]?" on":""}" data-k="${k}" role="switch" aria-checked="${!!P.beni[k]}"><small>${n}</small><b>${fmt0(v)} €</b><em class="dv">${P.beni[k]?"✓ nel totale":"fuori dal totale"}</em></button>`).join(""):""}</div></div>`;
   h+=`<div class="sync"><span id="syncT">${syncTxt()}</span><button id="rpRefresh">Aggiorna</button></div>`; const avvisi=missHTML()+lostHTML(); hh.pat+=h; h="";
-  const INS=isCur?insights(D,M,avgSp):[]; hh.mese+=insightsHTML(INS);
+  const INS=isCur?insights(D,M,avgSp):[]; if(isCur&&storiesUnseen()&&D.months.includes(shiftMonth(R.month,-1))) hh.mese+=`<button class="recquick" id="stNew"><i>${svgG("stella")}</i><span><b>La storia di ${monthLabel(shiftMonth(R.month,-1)).split(" ")[0].toLowerCase()} è pronta</b><small>il mese raccontato in un minuto</small></span><em>›</em></button>`; hh.mese+=insightsHTML(INS);
 
   // ===== 2. COMPOSIZIONE: torta a 4 voci + gerarchia =====
   const altroAsset=P.assetTot-P.etf-P.pensione-P.crypto;
@@ -4538,31 +4544,23 @@ function renderRp(){
     peek:(bTot?`<b class="pv ${bSp>bTot?"down":""}"><span class="cnt" data-v="${bPct}" data-s="%">${bPct}%</span></b><div class="prg"><i class="${bSp>bTot?"over":""}" style="width:${Math.min(100,bPct)}%"></i></div><small class="ps">${fmt0(bSp)} di ${fmt0(bTot)} €${nOver?` · ${nOver} sopra budget`:""}</small>`:`<b class="pv">—</b><small class="ps">nessun budget impostato</small>`)})+hh.bud; h="";
   h=anaHTML(D)+cityHTML()+`<div class="tiles">${[["btnReport","documento","Report PDF","Mese o anno intero","#8E5BD9"],["tileRec","bilancia","Estratto conto","Confronta con Trade","#0E9AB0"],["tileWrapped","stella","Wrapped","Il vostro "+yearNow,"#D6469A"],["tilePrz","trend","Aggiorna valori","ETF, cripto, pensione","#1F6FD0"]].map(([id,i,t,d,c])=>`<button class="tile act tlb" id="${id}" style="--sc:${c}"><h4><i>${svgG(i)}</i></h4><b>${t}</b><small class="ps">${d}</small></button>`).join("")}</div>`;
   // ===== 7. TRASFERTE SIEMENS (in fondo) =====
-  if(D.trasferte.righe){ const T=D.trasferte, m=R.month, allR=S.cache.rows, mL=monthLabel(m).toLowerCase();
-    // vista del mese scelto in alto: spese, rimborsi e carta Amex Siemens di quel mese; il saldo resta quello di oggi
+  if(D.trasferte.righe){ const m=R.month, allR=S.cache.rows, mL=monthLabel(m).toLowerCase();
+    // solo il mese scelto in alto: niente cumulati e niente altri mesi
     const tM=allR.filter(r=>r.cat===CAT_TRASFERTE&&r.d.startsWith(m)).sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0);
-    const speseM=-tM.filter(r=>r.imp<0).reduce((a,r)=>a+r.imp,0), rimbM=tM.filter(r=>r.imp>0).reduce((a,r)=>a+r.imp,0);
-    const gg=GIORNO_ADDEBITO[CONTO_TRASFERTE]||15, lag=MESI_RITARDO[CONTO_TRASFERTE]||1, oggi=today();
-    const dueOf=mm=>{ const [y,mo]=mm.split("-").map(Number); return new Date(y,mo-1+lag,gg); };
-    const cartaM={}; allR.filter(r=>r.conto===CONTO_TRASFERTE).forEach(r=>{ const k=r.d.slice(0,7); cartaM[k]=(cartaM[k]||0)+r.imp; });
-    const mesiC=Object.keys(cartaM).filter(k=>Math.abs(cartaM[k])>0.004).sort().reverse();
-    const cm=cartaM[m]||0, due=dueOf(m), paid=oggi>=due;
-    const esito=T.saldo>0.005?`<li class="tot"><span>Da farsi rimborsare<small>ad oggi, spese non ancora accreditate da Siemens</small></span><b>${fmtIT(T.credito)} €</b></li>`
-      :T.eccesso>0.005?`<li class="tot"><span>Rimborsato in più<small>ad oggi, pagamenti oltre le spese registrate</small></span><b class="up">+${fmtIT(T.eccesso)} €</b></li>`
-      :`<li class="tot"><span>Tutto rimborsato<small>ad oggi spese e pagamenti si compensano</small></span><b>0,00 €</b></li>`;
+    const speseM=-tM.filter(r=>r.imp<0).reduce((a,r)=>a+r.imp,0), rimbM=tM.filter(r=>r.imp>0).reduce((a,r)=>a+r.imp,0), cm=allR.filter(r=>r.conto===CONTO_TRASFERTE&&r.d.startsWith(m)).reduce((a,r)=>a+r.imp,0);
+    const [yT,mT]=m.split("-").map(Number), due=new Date(yT,mT-1+(MESI_RITARDO[CONTO_TRASFERTE]||1),GIORNO_ADDEBITO[CONTO_TRASFERTE]||15), paid=today()>=due;
+    const daRimb=Math.min(D.trasferte.credito,speseM-rimbM);
     h+=`<div class="card trcard" data-sec="trasf"><h3 class="trh"><img src="siemens-logo.png" alt="Siemens" onerror="this.replaceWith('Siemens')"><span>Trasferte</span><small class="trm">${monthLabel(m)}</small></h3>
-    <div class="trk"><div><small>Spese</small><b>${speseM>0.005?"−"+fmtIT(speseM):"0,00"} €</b></div><div><small>Rimborsi</small><b class="${rimbM>0.005?"up":""}">${rimbM>0.005?"+"+fmtIT(rimbM):"0,00"} €</b></div><div><small>Su carta</small><b>${Math.abs(cm)>0.005?fmtIT(cm):"0,00"} €</b></div></div>
+    ${tM.length||Math.abs(cm)>0.005?`<div class="trk"><div><small>Spese</small><b>${speseM>0.005?"−"+fmtIT(speseM):"0,00"} €</b></div><div><small>Rimborsi</small><b class="${rimbM>0.005?"up":""}">${rimbM>0.005?"+"+fmtIT(rimbM):"0,00"} €</b></div><div><small>Su carta</small><b>${Math.abs(cm)>0.005?fmtIT(cm):"0,00"} €</b></div></div>
     ${Math.abs(cm)>0.005?`<p class="trn">${logo(CONTO_TRASFERTE)}Spese di ${mL} sulla Amex Siemens: ${paid?"addebitate":"saranno addebitate"} su Trade il <b>${dateIT(due)}</b>.</p>`:""}
-    ${tM.length?`<ul class="rows">${tM.map(r=>`<li><span>${esc(r.desc)}<small>${dateIT(fromISO(r.d))} · ${logo(r.conto)}${esc(lbl(r.conto))}</small></span><b class="${r.imp>0?"up":""}">${r.imp>0?"+":""}${fmtIT(r.imp)} €</b></li>`).join("")}</ul>`:`<p class="trn">Nessuna spesa o rimborso di trasferta a ${mL}.</p>`}
-    ${mesiC.length?`<div class="trl">Carta Amex Siemens mese per mese</div><ul class="rows trmesi">${mesiC.map(k=>{ const d=dueOf(k), ok=oggi>=d; return `<li data-m="${k}" class="${k===m?"on":""}"><span>${monthLabel(k)}<small>${ok?"addebitata":"da addebitare"} il ${dateIT(d)}</small></span><b>${fmtIT(cartaM[k])} €</b></li>`; }).join("")}</ul>`:""}
-    <ul class="rows" style="margin-top:6px">${esito}</ul>
-    ${T.credito>0.005?`<button class="btn" id="btnRimborso" style="width:100%;margin-top:10px">Registra rimborso di ${fmtIT(T.credito)} €</button>`:""}
-    <p style="font-size:12.5px;color:var(--ink-2);margin:8px 0 0">${T.eccesso>0.005?`Hai registrato più pagamenti di quante spese di trasferta. Se uno è un'indennità o altro che non è un rimborso, in Excel cambia la categoria in Stipendio Emi; se invece mancano delle spese, registrale come Trasferte.`:`Non entra nelle spese del mese né nel patrimonio: l'uscita è compensata dal rimborso. L'indennità di trasferta va registrata a parte come Stipendio Emi, perché è reddito e non un rimborso.`}</p></div>`; }
+    ${tM.length?`<ul class="rows">${tM.map(r=>`<li><span>${esc(r.desc)}<small>${dateIT(fromISO(r.d))} · ${logo(r.conto)}${esc(lbl(r.conto))}</small></span><b class="${r.imp>0?"up":""}">${r.imp>0?"+":""}${fmtIT(r.imp)} €</b></li>`).join("")}</ul>`:""}
+    ${daRimb>0.005?`<button class="btn" id="btnRimborso" data-v="${daRimb}" style="width:100%;margin-top:10px">Registra rimborso</button>`:""}`:`<p class="trn" style="margin:0">Nessuna trasferta a ${mL}.</p>`}</div>`; }
 
   hh.str+=h;
   body.innerHTML=`<div class="ptr ${R.loading?"on":""}"><span><i class="spin"></i>Aggiorno da Excel…</span></div>`+testa+avvisi+hh[TAB]; body.classList.toggle("quieto",!!R.quiet);
   stagger(body,":scope>.card,:scope>.tiles"); if(!R.quiet) animateCounts(body); bindExp(body);
   $("rpTabs").onclick=e=>{ const b=e.target.closest("button"); if(!b||b.dataset.t===TAB) return; haptic("nav"); const da=RPT.findIndex(t=>t[0]===TAB), a=RPT.findIndex(t=>t[0]===b.dataset.t); S.rpTab=b.dataset.t; save(); $("sheetRp").scrollTop=0; renderRp(); segDa($("rpTabs"),da,a); swapIn($("rpBody"),a>da?1:-1,".rphead,.ptr"); };
+  { const e=body.querySelector(".heye"); if(e) e.onclick=toggleBlur; const n=$("stNew"); if(n) n.onclick=()=>goTab("stories"); }
   body.querySelectorAll(".bntg").forEach(b=>b.onclick=()=>beniToggle(b.dataset.k)); bindCasa();
   body.querySelectorAll(".kpi>div[data-sec]").forEach(d=>d.onclick=()=>rpSez(d.dataset.sec)); { const v=$("vuotoP"); if(v) v.onclick=()=>$("mPrev").click(); } { const z=$("tilePrz"); if(z) z.onclick=openPrezzi; }
   { const t=$("trSeg"); if(t) t.onclick=e=>{ const b=e.target.closest("button"); if(!b||b.classList.contains("on")) return; haptic("tick"); S.rpGraf=b.dataset.v; save(); const ks=["patCard","compCard","linesCard"]; t.style.setProperty("--k",ks.indexOf(b.dataset.v)); t.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); const c=t.parentElement.querySelector(".pat"); c.replaceWith(Object.assign(document.createElement("div"),{className:"pat",id:b.dataset.v})); disegnaGraf(D); }; }
@@ -4577,11 +4575,10 @@ function renderRp(){
     const oc=body.querySelector('.card[data-sec="out"]'); if(oc&&oc.querySelector(".donutwrap")) bindDonut(oc.querySelector(".donutwrap"),items,M.spese,"Uscite",i=>rowOf(oc,items[i].name));
     const ic=body.querySelector('.card[data-sec="in"]'); if(ic&&ic.querySelector(".donutwrap")) bindDonut(ic.querySelector(".donutwrap"),inItems,M.entrate,"Entrate",i=>rowOf(ic,inItems[i].name)); }
   disegnaGraf(D);
-  body.querySelectorAll(".trmesi li[data-m]").forEach(li=>li.onclick=()=>{ if(li.dataset.m===R.month) return; haptic("tick"); const dir=li.dataset.m<R.month?-1:1; R.month=li.dataset.m; R.monthPicked=li.dataset.m!==dateISO(today()).slice(0,7); renderRp(); swapIn($("rpBody"),dir,".rphead,.ptr"); const c=$("rpBody").querySelector(".trcard"); if(c) c.scrollIntoView({block:"start",behavior:"smooth"}); });
   bindInsights(body,INS);
   const br=$("btnReport"); if(br) br.onclick=openReport;
   const bri=$("btnRimborso"); if(bri) bri.onclick=()=>{ $("sheetRp").classList.remove("open");
-    F.desc="Rimborso nota spese"; $("desc").value=F.desc; F.cat=CAT_TRASFERTE; { const lc=D.trasferte.rimborsi[0]; F.conto=lc&&CONTI.includes(lc.conto)?lc.conto:"Trade"; } F.sign=1; F.amt=fmtIT(D.trasferte.credito);
+    F.desc="Rimborso nota spese"; $("desc").value=F.desc; F.cat=CAT_TRASFERTE; { const lc=D.trasferte.rimborsi[0]; F.conto=lc&&CONTI.includes(lc.conto)?lc.conto:"Trade"; } F.sign=1; F.amt=fmtIT(+bri.dataset.v);
     render(); toast("Controlla l'importo: l'indennità va registrata a parte come Stipendio Emi"); };
   if($("rpRefresh")) $("rpRefresh").onclick=()=>{ haptic(); doRefresh(true); };
   const bp=$("btnPacOpen"); if(bp) bp.onclick=openPac;
@@ -4991,23 +4988,23 @@ function moneyRain(){
 }
 function closeFlash(){ const f=$("flash"); if(!f) return; f.classList.remove("show"); clearTimeout(flashT); setTimeout(()=>{ if(!f.classList.contains("show")) f.className="flash"; },520); }
 
-const NAV_ICONS={"main": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>", "stories": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 3.2a8.8 8.8 0 0 1 8.8 8.8M12 20.8A8.8 8.8 0 0 1 3.2 12\" stroke-linecap=\"round\"/></svg>", "rp": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg>", "mv": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h16M4 17h10\"/></svg>", "fire": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"><path d=\"M13.6 2.6c.5 3-1 4.5-2.4 5.9C9.5 10 8.2 11.4 8.2 13.9A5.9 5.9 0 0 0 14.1 19.8a5.7 5.7 0 0 0 5.7-5.7c0-3.3-2.1-4.8-3.3-7.1-.3 1.2-.9 1.9-1.7 2.4.6-2.3.3-4.8-1.2-6.8z\"/></svg>", "log": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>", "eye": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "eyeoff": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3l18 18M10.6 10.6A3 3 0 0 0 13.4 13.4M9.9 5.1A9.7 9.7 0 0 1 12 4.9c6 0 9.5 7.1 9.5 7.1a17 17 0 0 1-3.2 4M6.4 6.4C4 8.2 2.5 12 2.5 12s3.5 7.1 9.5 7.1c1.6 0 3-.4 4.2-1\"/></svg>", "set": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><circle cx=\"12\" cy=\"12\" r=\"3.1\"/><path d=\"M19.4 14a1.5 1.5 0 0 0 .3 1.65l.04.04a1.8 1.8 0 1 1-2.55 2.55l-.04-.04a1.5 1.5 0 0 0-2.55 1.06V19.5a1.8 1.8 0 1 1-3.6 0v-.1A1.5 1.5 0 0 0 9.1 18.1a1.5 1.5 0 0 0-1.65.3l-.04.04a1.8 1.8 0 1 1-2.55-2.55l.04-.04A1.5 1.5 0 0 0 5.9 13.3a1.5 1.5 0 0 0-1.37-.9H4.5a1.8 1.8 0 1 1 0-3.6h.1A1.5 1.5 0 0 0 5.9 7.85a1.5 1.5 0 0 0-.3-1.65l-.04-.04A1.8 1.8 0 1 1 8.11 3.6l.04.04a1.5 1.5 0 0 0 1.65.3h.07A1.5 1.5 0 0 0 10.78 2.6V2.5a1.8 1.8 0 1 1 3.6 0v.1a1.5 1.5 0 0 0 .9 1.37 1.5 1.5 0 0 0 1.65-.3l.04-.04a1.8 1.8 0 1 1 2.55 2.55l-.04.04a1.5 1.5 0 0 0-.3 1.65v.07a1.5 1.5 0 0 0 1.37.9h.1a1.8 1.8 0 1 1 0 3.6h-.1a1.5 1.5 0 0 0-1.37.9z\"/></svg>"};
+const NAV_ICONS={"tutto": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${GLYPH.altro}</svg>`,"main": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>", "stories": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><path d=\"M12 3.2a8.8 8.8 0 0 1 8.8 8.8M12 20.8A8.8 8.8 0 0 1 3.2 12\" stroke-linecap=\"round\"/></svg>", "rp": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/></svg>", "mv": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h16M4 17h10\"/></svg>", "fire": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linejoin=\"round\"><path d=\"M13.6 2.6c.5 3-1 4.5-2.4 5.9C9.5 10 8.2 11.4 8.2 13.9A5.9 5.9 0 0 0 14.1 19.8a5.7 5.7 0 0 0 5.7-5.7c0-3.3-2.1-4.8-3.3-7.1-.3 1.2-.9 1.9-1.7 2.4.6-2.3.3-4.8-1.2-6.8z\"/></svg>", "log": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>", "eye": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "eyeoff": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3l18 18M10.6 10.6A3 3 0 0 0 13.4 13.4M9.9 5.1A9.7 9.7 0 0 1 12 4.9c6 0 9.5 7.1 9.5 7.1a17 17 0 0 1-3.2 4M6.4 6.4C4 8.2 2.5 12 2.5 12s3.5 7.1 9.5 7.1c1.6 0 3-.4 4.2-1\"/></svg>", "set": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"><circle cx=\"12\" cy=\"12\" r=\"3.1\"/><path d=\"M19.4 14a1.5 1.5 0 0 0 .3 1.65l.04.04a1.8 1.8 0 1 1-2.55 2.55l-.04-.04a1.5 1.5 0 0 0-2.55 1.06V19.5a1.8 1.8 0 1 1-3.6 0v-.1A1.5 1.5 0 0 0 9.1 18.1a1.5 1.5 0 0 0-1.65.3l-.04.04a1.8 1.8 0 1 1-2.55-2.55l.04-.04A1.5 1.5 0 0 0 5.9 13.3a1.5 1.5 0 0 0-1.37-.9H4.5a1.8 1.8 0 1 1 0-3.6h.1A1.5 1.5 0 0 0 5.9 7.85a1.5 1.5 0 0 0-.3-1.65l-.04-.04A1.8 1.8 0 1 1 8.11 3.6l.04.04a1.5 1.5 0 0 0 1.65.3h.07A1.5 1.5 0 0 0 10.78 2.6V2.5a1.8 1.8 0 1 1 3.6 0v.1a1.5 1.5 0 0 0 .9 1.37 1.5 1.5 0 0 0 1.65-.3l.04-.04a1.8 1.8 0 1 1 2.55 2.55l-.04.04a1.5 1.5 0 0 0-.3 1.65v.07a1.5 1.5 0 0 0 1.37.9h.1a1.8 1.8 0 1 1 0 3.6h-.1a1.5 1.5 0 0 0-1.37.9z\"/></svg>"};
 
 function storiesUnseen(){ const o=today(), pm=new Date(o.getFullYear(),o.getMonth()-1,1); return S.storiesSeen!==`${pm.getFullYear()}-${pad2(pm.getMonth()+1)}`; }
 function markStoriesSeen(){ const o=today(), pm=new Date(o.getFullYear(),o.getMonth()-1,1); S.storiesSeen=`${pm.getFullYear()}-${pad2(pm.getMonth()+1)}`; save(); const h=$("hdr"); if(h){ const b=h.querySelector('button[data-go="stories"]'); if(b) b.classList.remove("new"); } }
-const NAV_ORDER=[["main","Nuovo"],["rp","Riepilogo"],["mv","Movimenti"],["fire","FIRE"],["stories","Storie"]];
+const NAV_ORDER=[["main","Nuovo"],["rp","Riepilogo"],["mv","Movimenti"],["fire","FIRE"],["stories","Storie"],["tutto","Tutto"]];
 function navHTML(active){
-  return `<div class="navmini">${NAV_ORDER.map(([k,t])=>`<button data-go="${k}" class="${k===active?"on":""}${k==="stories"?" st"+(storiesUnseen()?" new":""):""}" aria-label="${t}">${k==="stories"?`<span class="stwrapi">${NAV_ICONS[k]}</span>`:NAV_ICONS[k]}<span>${t}</span></button>`).join("")}</div>`;
+  return `<div class="navmini">${NAV_ORDER.map(([k,t])=>`<button data-go="${k}" class="${k===active?"on":""}${k==="stories"?" st"+(storiesUnseen()?" new":""):""}" aria-label="${t}">${k==="stories"?`<span class="stwrapi">${NAV_ICONS[k]}</span>`:NAV_ICONS[k]}<span>${t}</span>${k==="tutto"?`<em class="n" id="logN" hidden aria-label="Un movimento non è in Excel">!</em>`:""}</button>`).join("")}</div>`;
 }
 function paintNav(active){
   const h=$("hdr"); if(!h) return;
   if(!h.dataset.built){ h.innerHTML=`<button class="ic" data-set aria-label="Impostazioni">${NAV_ICONS.set}</button>`+navHTML(active||"main")+
-      `<button class="ic" data-eye aria-label="Nascondi importi">${NAV_ICONS.eye}</button><button class="ic badge" data-tutto aria-label="Tutte le funzioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${GLYPH.altro}</svg><span class="n" id="logN" hidden>!</span></button>`;
+      `<button class="ic" data-eye aria-label="Nascondi importi">${NAV_ICONS.eye}</button>`;
     h.querySelector(".navmini").insertAdjacentHTML("afterbegin",'<i class="ind"></i>');
     h.dataset.built="1";
     h.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goTab(b.dataset.go));
     h.querySelector("[data-set]").onclick=()=>{ haptic("nav"); LUCE.sect("set"); renderSettings(); openSheet("sheetSettings"); setActiveNav("set"); };
-    h.querySelector("[data-tutto]").onclick=()=>openTutto();
+
     h.querySelector("[data-eye]").onclick=toggleBlur;
   }
   applyBlur();
@@ -5016,6 +5013,7 @@ function paintNav(active){
 }
 function setActiveNav(active){
   const nav=$("hdr")&&$("hdr").querySelector(".navmini"); if(!nav) return;
+  if(active==="log"||(active==="set"&&!$("hdr").querySelector("[data-set]").offsetWidth)) active="tutto";
   nav.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.go===active));
   const lg=$("hdr").querySelector("[data-log]"); if(lg) lg.classList.toggle("on",active==="log");
   const st=$("hdr").querySelector("[data-set]"); if(st) st.classList.toggle("on",active==="set");
@@ -5137,7 +5135,7 @@ const EMPTY_ART={
 (()=>{ const NOSWIPE=".flw,.fut,.srch,.scan,.ins,.undo,.mvmon,.mvf,.mvact,.hm,.bars,.fplot,.log,.edwrap,.chips,.quick,.pat,.donutwrap,.modes,input,textarea,.seg,.seg2,.stories,#padwrap,.flow,.ranges";
   let x0=null,y0=null,t0=0,skip=false,fromTop=false;
   const curTab=()=>{ const on=$("hdr")&&$("hdr").querySelector(".navmini button.on"); return on?on.dataset.go:"main"; };
-  const TABS=NAV_ORDER.map(([k])=>k).filter(k=>k!=="stories");
+  const TABS=NAV_ORDER.map(([k])=>k).filter(k=>k!=="stories"&&k!=="tutto");
   document.addEventListener("touchstart",e=>{ const t=e.touches[0]; if(!t||e.touches.length>1){ x0=null; return; }
     skip=!!(e.target.closest&&e.target.closest(NOSWIPE))||$("stories").classList.contains("open");
     x0=t.clientX; y0=t.clientY; t0=Date.now(); fromTop=t.clientY<140||!!(e.target.closest&&e.target.closest("#hdr,.mbar,.top")); },{passive:true});
@@ -5158,10 +5156,10 @@ function openLog(){ LUCE.sect("log"); renderLog(); openSheet("sheetLog"); setAct
 const conDati=f=>()=>{ if(!S.cache) return toast(S.share?"Apri prima il Riepilogo per leggere Excel":"Manca il collegamento a Excel: aggiungilo in Impostazioni",true); f(); };
 const FUNZ=[
  ["Ogni giorno",[
-  ["nuovo","Nuova spesa","modifica","#2F6BFF","registra entrata movimento aggiungi",()=>goTab("main")],
-  ["ripeti","Ripeti","scambio","#0E9AB0","ricorrente uguale mutuo netflix",()=>{ goTab("main"); $("ripBtn").click(); }],
+    ["ripeti","Ripeti","scambio","#0E9AB0","ricorrente uguale mutuo netflix",()=>{ goTab("main"); $("ripBtn").click(); }],
   ["cerca","Cerca","lente","#8A55D6","trova movimento negozio",()=>openSearch("")],
-  ["inviati","Inviati","uscita","#56687D","registrati oggi elenco errore excel reinvia modifica elimina",openLog]]],
+  ["inviati","Inviati","uscita","#56687D","registrati oggi elenco errore excel reinvia modifica elimina",openLog],
+  ["occhio","Nascondi importi","scudo","#0B8A4B","mostra sfoca privacy occhio",()=>toggleBlur()]]],
  ["Patrimonio",[
   ["pat","Patrimonio","banca","#2F6FD6","capitale totale liquidità conti saldo quanto ho",conDati(()=>rpVai("pat"))],
   ["casa","Casa e orologi","casa","#E4577A","immobile immobiliare mutuo residuo orologio beni valore",conDati(openBeni)],
@@ -5196,11 +5194,11 @@ const fzRiga=f=>`<button class="fzr" data-fz="${f.id}">${gi(f.i,f.c,"sm")}<span>
 function fzTap(e){ const b=e.target.closest("[data-fz]"); if(!b) return; haptic("pop"); $("srQ").blur(); $("tuQ").blur(); ["srch","tutto"].forEach(id=>{ const o=$(id); o.classList.remove("open"); o.setAttribute("aria-hidden","true"); }); FZ[b.dataset.fz].f(); }
 function renderTutto(){ const q=$("tuQ").value.trim(), b=$("tuBody"), nm=logMissing().length; b.onclick=fzTap;
   if(q){ const r=fzCerca(q); b.innerHTML=(r.length?`<div class="fzl">${r.map(fzRiga).join("")}</div>`:q.length>2?`<p class="srhint">Nessuna funzione con questo nome.</p>`:"")+`<button class="btn" id="tuMv" style="width:100%">Cerca “${esc(q)}” nei movimenti</button>`; $("tuMv").onclick=e=>{ e.stopPropagation(); closeTutto(); openSearch(q); }; return; }
-  b.innerHTML=FUNZ.map(([g,l])=>`<h3 class="fzh">${g}</h3><div class="fzg">${l.map(f=>`<button data-fz="${f[0]}" style="--cc:${f[3]}">${gi(f[2],f[3])}<span>${f[1]}</span>${f[0]==="inviati"&&nm?`<em>${nm}</em>`:""}</button>`).join("")}</div>`).join(""); }
+  b.innerHTML=FUNZ.map(([g,l])=>`<h3 class="fzh">${g}</h3><div class="fzg">${l.map(f=>`<button data-fz="${f[0]}" style="--cc:${f[3]}">${gi(f[2],f[3])}<span>${f[0]==="occhio"&&S.blur?"Mostra importi":f[1]}</span>${f[0]==="inviati"&&nm?`<em>${nm}</em>`:""}</button>`).join("")}</div>`).join(""); }
 function openTutto(){ const o=$("tutto"); haptic("pop"); $("tuQ").value=""; renderTutto(); $("tuBody").scrollTop=0; o.classList.add("open"); o.setAttribute("aria-hidden","false");
   if(!reducedMotion()) $("tuBody").querySelectorAll(".fzg button").forEach((b,i)=>b.animate([{opacity:0,transform:"translateY(16px) scale(.9)"},{opacity:1,transform:"none"}],{duration:360,delay:Math.min(i*13,260),easing:EASE,fill:"backwards"})); }
 function closeTutto(){ const o=$("tutto"); if(!o.classList.contains("open")) return; haptic("close"); $("tuQ").blur(); o.classList.remove("open"); o.setAttribute("aria-hidden","true"); }
-$("tuClose").onclick=closeTutto; $("tuQ").oninput=renderTutto; $("tuQ").onkeydown=e=>{ if(e.key==="Enter") e.target.blur(); };
+$("tuClose").onclick=closeTutto; $("tuSet").innerHTML=NAV_ICONS.set; $("tuSet").onclick=()=>{ closeTutto(); openSettings(); }; $("tuQ").oninput=renderTutto; $("tuQ").onkeydown=e=>{ if(e.key==="Enter") e.target.blur(); };
 // Impostazioni in sette gruppi chiusi: si apre solo quello che serve
 const SGR=[["look","Aspetto e foto","cura","#B84FC2","Tema, colori, foto, suoni",["themeSel","famIn","picIn","fxSel"]],["lock","Face ID","scudo","#0B8A4B","Blocca l'app quando la chiudi",["lockOn"]],["reg","Registrazione","microfono","#E4572E","Conto predefinito, scontrini, ricorrenze",["defConto","aiKey","rulesField","wa","*Dettatura"]],["pay","Apple Pay e Siri","carta","#56687D","Registra da solo quando paghi",["codaInfo"]],["wdg","Widget","cell","#2F6BFF","L'app sulla schermata Home",["wdgHide"]],["bak","Backup","scatola","#7C8899","Passa tutto su un altro telefono",["bak"]],["xl","Collegamenti a Excel","tag","#1F9E62","Già a posto: toccali solo se serve",["hook","xlPath","share","pac","dateFmt","imp"]]];
 (()=>{ const sh=$("sheetSettings"), prima=[...sh.querySelectorAll(":scope>.field")]; SGR.forEach(([k,n,i,c,d,ids])=>{ const g=document.createElement("section"); g.className="sgr"; g.dataset.g=k; g.innerHTML=`<button class="sgh" aria-expanded="false">${gi(i,c)}<span><b>${n}</b><small>${d}</small></span><em class="chev">›</em></button><div class="sgb"></div>`; const b=g.lastElementChild;
@@ -5209,6 +5207,7 @@ const SGR=[["look","Aspetto e foto","cura","#B84FC2","Tema, colori, foto, suoni"
 function setGruppo(k,vai){ document.querySelectorAll("#sheetSettings .sgr").forEach(g=>{ const on=g.dataset.g===k; g.classList.toggle("open",on); g.firstElementChild.setAttribute("aria-expanded",on); }); if(k){ const g=document.querySelector(`#sheetSettings .sgr[data-g="${k}"]`), s=$("sheetSettings"); setTimeout(()=>{ const hd=s.querySelector(".top").getBoundingClientRect().bottom; s.scrollTo({top:s.scrollTop+g.getBoundingClientRect().top-hd-8,behavior:vai||reducedMotion()?"auto":"smooth"}); },vai?30:60); } }
 
 function goTab(t){
+  if(t==="tutto") return openTutto();
   haptic("nav"); navLuce(t); setActiveNav(t);
   if(t==="main"){ DA=null; SHEETS.forEach(sid=>{ const el=$(sid); if(el&&el.classList.contains("open")) el.classList.remove("open"); }); paintNav(); setTimeout(()=>codaNext(false),320); return; }
   if(t==="rp") openRp(); else if(t==="mv") openMv(); else if(t==="stories"){ setActiveNav("main"); openStories(); } else if(t==="fire"){ openSheet("sheetFire"); renderFire(); if(S.share) doRefresh(false); }
@@ -5557,7 +5556,7 @@ async function shareText(text,name){
 }
 // ================= IMPORTI NASCOSTI =================
 // Con l'occhio nella barra tutti gli importi diventano sfocati; per mostrarli di nuovo serve Face ID (se attivo).
-function applyBlur(){ document.body.classList.toggle("blur",!!S.blur); const b=$("hdr")&&$("hdr").querySelector("[data-eye]"); if(b){ b.classList.toggle("on",!!S.blur); b.innerHTML=S.blur?NAV_ICONS.eyeoff:NAV_ICONS.eye; b.setAttribute("aria-label",S.blur?"Mostra importi":"Nascondi importi"); } }
+function applyBlur(){ document.body.classList.toggle("blur",!!S.blur); document.querySelectorAll("[data-eye]").forEach(b=>{ b.classList.toggle("on",!!S.blur); b.innerHTML=S.blur?NAV_ICONS.eyeoff:NAV_ICONS.eye; b.setAttribute("aria-label",S.blur?"Mostra importi":"Nascondi importi"); }); }
 function toggleBlur(){
   haptic();
   if(!S.blur){ S.blur=true; save(); applyBlur(); toast(lockCfg()?"Importi nascosti: per mostrarli serve Face ID":"Importi nascosti"); return; }
