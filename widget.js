@@ -39,16 +39,16 @@ function leggi(bytes){ const g=zip(bytes), wb=g("xl/workbook.xml"), rel=g("xl/_r
   const serie=sto.map(p=>({d:p.d,v:Math.round(p.v-base-rows.reduce((a,r)=>r.d<p.d&&!NASCOSTI.includes(r.k)?a+r.v:a,0))}));
   sto.forEach((p,i)=>{ serie[i].t=p.v; });
   // liquidità come nell'app: conti più gli addebiti delle carte già passati; le spese ancora da addebitare restano a parte
-  const ora=new Date(), Y=ora.getFullYear(), som=f=>rows.reduce((a,r)=>f(r)?a+r.v:a,0), carte=acc.filter(a=>a.a); if(!acc.some(a=>a.n==="Amex Siemens")) carte.push({n:"Amex Siemens",s:0,a:"Trade"});
+  const ora=new Date(), som=f=>rows.reduce((a,r)=>f(r)?a+r.v:a,0), carte=acc.filter(a=>a.a); if(!acc.some(a=>a.n==="Amex Siemens")) carte.push({n:"Amex Siemens",s:0,a:"Trade"});
   const conti_=acc.filter(a=>!a.a&&!carte.some(c=>c.n===a.n)), nomi=new Set(conti_.map(a=>a.n)); let liq=conti_.reduce((a,x)=>a+x.s,0)+som(r=>nomi.has(r.k)), daAdd=0;
-  carte.forEach(c=>{ const S=c.n==="Amex Siemens"; let pag=0; for(let m=0;m<12;m++) if(ora>=new Date(Y,m+(S?2:1),S?8:15)) pag+=som(r=>r.k===c.n&&r.d.startsWith(`${Y}-${p2(m+1)}`)); if(nomi.has(c.a)) liq+=pag; daAdd+=som(r=>r.k===c.n)-pag; });
+  carte.forEach(c=>{ const S=c.n==="Amex Siemens"; let pag=0; new Set(rows.filter(r=>r.k===c.n).map(r=>r.d.slice(0,7))).forEach(k=>{ if(ora>=new Date(+k.slice(0,4),+k.slice(5)-1+(S?2:1),S?8:15)) pag+=som(r=>r.k===c.n&&r.d.startsWith(k)); }); if(nomi.has(c.a)) liq+=pag; daAdd+=som(r=>r.k===c.n)-pag; });
   const cred=Math.max(0,-som(r=>r.c==="Trasferte")), da=serie.length?serie.slice(-12)[0].d:"", vers=-som(r=>r.d>=da&&(cats.find(c=>c.n===r.c)||{}).t==="Investimento");
   return {rows,cats,att,serie,cap:{liq,daAdd,cred,vers}}; }
 
 // ---------- conti: spese più grandi degli ultimi 30 giorni e investimenti ----------
 function conti(X,ora){ const oggi=iso(ora), ind=n=>iso(new Date(ora.getFullYear(),ora.getMonth(),ora.getDate()-n)), sp=new Set(X.cats.filter(c=>c.t==="Spesa"&&!FISSE.includes(c.n)).map(c=>c.n)), rec=X.rows.filter(r=>r.d<=oggi&&r.v<0&&sp.has(r.c)), mese=rec.filter(r=>r.d>ind(30));
   const val=X.att.reduce((a,x)=>a+x.v,0), C=X.cap||{liq:0,daAdd:0,cred:0,vers:0}, tot=C.liq+C.daAdd+C.cred+val, st=(X.serie||[]).filter(p=>p.d<oggi&&p.v>0).slice(-12), serie=st.concat(val?[{d:oggi,v:val,t:tot}]:[]);
-  const tipo=c=>(X.cats.find(x=>x.n===c)||{}).t||"Spesa", mm=X.rows.filter(r=>r.d.startsWith(oggi.slice(0,7))), tR=r=>r.c==="Prestito"||r.c==="Regali +"?(r.v>0?"Entrata":"Spesa"):tipo(r.c), ent=mm.reduce((a,r)=>tR(r)==="Entrata"?a+r.v:a,0), usc=-mm.reduce((a,r)=>tR(r)==="Spesa"?a+r.v:a,0);
+  const tipo=c=>(X.cats.find(x=>x.n===c)||{}).t||"Spesa", mm=X.rows.filter(r=>r.d.startsWith(oggi.slice(0,7))), tR=r=>r.c==="Prestito"||r.c==="Regali +"?(r.v>0?"Entrata":"Spesa"):tipo(r.c), ent=mm.reduce((a,r)=>tR(r)==="Entrata"?a+r.v:a,0), usc=0-mm.reduce((a,r)=>tR(r)==="Spesa"?a+r.v:a,0);
   const gr=[["ETF",/etf|ftse|msci/i],["Cripto",/bitcoin|btc|cronos|cro|crypto|eth/i],["Pensione",/pension/i]].map(([n,re])=>[n,X.att.filter(a=>re.test(a.n)).reduce((a,x)=>a+x.v,0)]), altro=val-gr.reduce((a,g)=>a+g[1],0); if(altro>1) gr.push(["Altro",altro]);
   return {spese:mese.slice().sort((a,b)=>a.v-b.v).slice(0,6),val,serie,cap:tot,liq:C.liq,carte:C.daAdd,ent,usc,gr:gr.filter(g=>g[1]>0),mn:MESI[ora.getMonth()],vers:C.vers,merc:st.length?val-st[0].v-C.vers:null}; }
 const FM=FileManager.local(), CACHE=FM.joinPath(FM.documentsDirectory(),"movimenti-dati.json");
