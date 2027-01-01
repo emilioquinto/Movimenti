@@ -1855,6 +1855,7 @@
   @media (min-width:1000px){ .app>.fdesc{grid-area:desc!important} .app>.fconto{grid-area:conto!important} .app>.fdata{grid-area:data!important} .app>.actions{grid-area:actions!important;align-self:start!important} .app .fconto>label,.app .fdata>label{padding-left:6px;line-height:1.5} #cat button{min-height:74px} }
   @media (prefers-reduced-motion:reduce){ .num .dg,.ansel,.app .go::before{animation:none!important} }
   .wdgst{margin:10px 0;padding:0 0 0 22px;display:grid;gap:12px;font-size:15px;line-height:1.4;color:var(--ink)} .wdgst .btn{display:block;width:max-content;margin:7px 0 0;text-decoration:none;color:var(--ink)}
+  #sheetRep>*{flex:none}
   .repcov{position:relative;flex:none;height:150px;border-radius:24px;background:#07111F;overflow:hidden;margin:4px 0 16px;color:#fff}
   .repcov canvas{position:absolute;inset:0;width:100%;height:100%}
   .repcov b{position:absolute;left:20px;bottom:42px;font-size:30px;line-height:1.05;font-weight:800;letter-spacing:-.02em;max-width:46%;color:#fff}
@@ -3309,7 +3310,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="142";
+const APP_VER="143";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -5100,7 +5101,7 @@ function openReport(){
   const P=repPeriodi(); if(!P.a.length){ toast("Nessun dato da esportare",true); return; }
   if(!P.a.includes(REP.p)&&!P.m.includes(REP.p)) REP.p=P.a[0];
   const y=String(today().getFullYear()), ch=(v,t)=>`<button class="${REP.p===v?"on":""}" data-p="${v}">${t}</button>`;
-  $("repYears").innerHTML=P.a.map(a=>ch(a,a===y?a+" finora":a)).join(""); $("repMonths").innerHTML=P.m.map(m=>ch(m,monthLabel(m))).join("")||"<span>Nessun mese chiuso</span>";
+  $("repYears").innerHTML=P.a.map(a=>ch(a,a===y?a+" finora":a)).join(""); $("repMonths").innerHTML=P.m.map(m=>ch(m,MESI_S[+m.slice(5,7)-1]+" "+m.slice(0,4))).join("")||"<span>Nessun mese chiuso</span>";
   document.querySelectorAll("#repYears button,#repMonths button").forEach(b=>b.onclick=()=>{ if(REP.lav) return; REP.p=b.dataset.p; openReport(); });
   repPronto(null); openSheet("sheetRep"); repCopertina(); loadRep().catch(()=>{});
 }
