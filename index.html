@@ -1032,7 +1032,7 @@
     #hdr .navmini button.st .stwrapi svg{width:13px;height:13px}
     #hdr .ic,#hdr .badge{width:100%;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:0 12px;color:var(--ink-2);font-size:15px;font-weight:600}
     #hdr .ic{order:2;margin-top:auto} #hdr .badge{order:3}
-    #hdr [data-set]::after{content:"Impostazioni"} #hdr [data-log]::after{content:"Inviati"}
+    #hdr [data-set]::after{content:"Impostazioni"} #hdr [data-tutto]::after{content:"Tutte le funzioni"}
     #hdr .badge .n{position:static;margin-left:auto;background:var(--go)}
     /* contenuto a destra della barra */
     .app{margin-left:var(--sb);max-width:none;padding:calc(env(safe-area-inset-top) + 28px) 36px calc(env(safe-area-inset-bottom) + 24px)!important;
@@ -1864,6 +1864,39 @@
     .app.st2 .fconto .chips button,.app.st2 .fdata .chips button,.app.st2 .fdata .chips label{min-height:32px;padding:4px 11px} .app.st2 .go,.app.st2 .copy,.app.st2 .reset{height:46px!important} .app.st2 .fhint{padding:4px 10px;margin-bottom:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .app.st2 .cqrow{padding:5px 7px} .app.st2 .sugg{display:none}
   }
   @media (max-width:350px){ .navmini button span:not(.stwrapi){font-size:7.5px!important} }
+  /* ---------- v145: Riepilogo a schede, casa e orologi, Tutto, impostazioni a gruppi ---------- */
+  .rp .rphead{position:sticky;top:0;z-index:9;margin:0 0 12px;padding:5px;border-radius:20px;background:var(--surface-2);border:1px solid var(--hair);box-shadow:0 8px 22px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5)}
+  .rp .rphead .mbar{position:static;margin:0;padding:0 2px;border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .rptabs{grid-template-columns:1.22fr .8fr .88fr 1.1fr!important;margin-top:2px;border-radius:15px!important} .rptabs button{height:38px!important;font-size:13.5px!important;letter-spacing:-.01em;min-width:0;padding:0!important}
+  .rptabs .th{display:none} .rptabs button.on{color:#fff!important;border-radius:12px;background:linear-gradient(135deg,var(--go),var(--go2))!important;box-shadow:0 6px 16px -8px var(--go)}
+  .rp .sync{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+  .rp .hero .grid3 .bntg{display:block;text-align:left;font:inherit;color:#fff;border-radius:14px;padding:8px 10px;background:transparent;border:1.5px dashed rgba(255,255,255,.55);min-width:0;transition:background .3s,transform .16s} .rp .hero .grid3 .bntg:active{transform:scale(.96)}
+  .rp .hero .grid3 .bntg.on{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.6)} .rp .hero .grid3 .bntg b{display:block;color:#fff} .rp .hero .grid3 .bntg .dv{opacity:1}
+  .rp .card.sec[data-sec="casa"]{--sc:#E4577A} .rp .card.sec[data-sec="piano"]{--sc:#17A2B8}
+  .csbar{height:14px;border-radius:7px;background:color-mix(in srgb,#E4572E 55%,var(--key));overflow:hidden} .csbar i{display:block;height:100%;border-radius:7px 0 0 7px;background:linear-gradient(90deg,#2FB27A,#5BD69C)}
+  .csleg{display:flex;justify-content:space-between;margin:7px 2px 6px;font-size:12.5px;color:var(--ink-2)} .csleg b{margin-left:6px;color:var(--ink);font-size:14px}
+  .csim{margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--surface-2);border:1px solid var(--hair)} .csim .r1{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px} .csim input{width:100%;height:32px;accent-color:var(--go)} .csim p{margin:4px 0 0} .csim p b{color:var(--ink)}
+  .lnk{color:var(--go);font-weight:700;font-size:inherit;padding:6px} .rp .kpi>div[data-sec]{cursor:pointer}
+  #trSeg{margin:0 0 10px}
+  .rp .vuoto{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 18px} .rp .vuoto b{font-size:17px} .rp .vuoto span{font-size:13.5px;color:var(--ink-2);line-height:1.4} .rp .vuoto .btn{margin:8px 0 0}
+  .budtot{margin:0 0 8px} .budtot>b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.03em;font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-variant-numeric:tabular-nums} .budtot>span{display:block;font-size:13px;color:var(--ink-2);margin:4px 0 9px} .budtot .bar{height:10px;border-radius:5px;overflow:hidden;background:var(--key)} .budtot .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#2FB27A,#F2A93B)} .budtot .bar i.over{background:#E4572E} body.blur .budtot>b,body.blur .budtot>span,body.blur .bntg b,body.blur .csim b,body.blur .bnr input{filter:blur(7px)}
+  .ferme{margin-top:10px} .ferme>summary{list-style:none;cursor:pointer;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--hair);font-size:14px;font-weight:600;display:flex;justify-content:space-between} .ferme>summary::-webkit-details-marker{display:none} .ferme>summary::after{content:"›";font-size:18px;line-height:1;transition:transform .25s} .ferme[open]>summary::after{transform:rotate(90deg)} .ferme>div{padding-top:10px}
+  .tile.tlb{text-align:left;font:inherit;color:var(--ink);position:relative;overflow:hidden} .tile.tlb b{font-size:16px;margin-top:10px;letter-spacing:-.01em}
+  .bnr{margin-bottom:12px} .bnr>b{font-size:17px!important} .bnr>small{display:block;margin-top:9px;line-height:1.4} .bnr .in2>div{min-width:0} .bnr .in2 input{min-width:0;min-height:48px;box-sizing:border-box;-webkit-appearance:none;appearance:none;color:var(--ink)} .bnr .in2>div:only-child{grid-column:1/-1} #sheetBeni>*{flex:none} #sheetBeni>p{font-size:14px;color:var(--ink-2);margin:0 0 12px}
+  #tutto .srbody{padding-bottom:calc(env(safe-area-inset-bottom) + 26px)} .fzh{margin:18px 2px 9px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);font-weight:700} .fzh:first-child{margin-top:6px}
+  .fzg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} .fzg button{position:relative;min-width:0;min-height:86px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 3px 7px;border-radius:20px;background:var(--g-fill,var(--surface));border:1px solid var(--g-brd,var(--hair));color:var(--ink);font-size:12px;font-weight:600;line-height:1.18;text-align:center;transition:transform .16s} .fzg button:active{transform:scale(.94)}
+  .fzg .gi{width:38px;height:38px;flex:0 0 38px;margin:0;border-radius:13px} .fzg span{max-width:100%;overflow-wrap:anywhere} .fzg em{position:absolute;top:5px;right:6px;min-width:19px;height:19px;border-radius:10px;background:#D93A20;color:#fff;font-style:normal;font-size:11.5px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+  .fzl{display:grid;gap:8px;margin:0 0 12px} .fzr{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:10px 13px;border-radius:17px;background:var(--g-fill,var(--surface));border:1px solid var(--g-brd,var(--hair));color:var(--ink)} .fzr span{flex:1;min-width:0} .fzr b{display:block;font-size:15.5px} .fzr small{font-size:12.5px;color:var(--ink-2)} .fzr em{font-style:normal;font-size:20px;color:var(--ink-2)} .fzr .gi{margin:0}
+  #hdr .badge .n{background:#D93A20}
+  .sgr{flex:none;margin:0 0 10px} .sgh{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:20px;background:var(--g-fill,var(--surface));border:1px solid var(--g-brd,var(--hair));box-shadow:var(--g-sh);color:var(--ink)} .sgh .gi{width:38px;height:38px;flex:0 0 38px;margin:0;border-radius:13px} .sgh span{flex:1;min-width:0} .sgh b{display:block;font-size:16.5px;letter-spacing:-.01em} .sgh small{display:block;font-size:13px;color:var(--ink-2);margin-top:1px} .sgh .chev{font-style:normal;font-size:21px;color:var(--ink-2);transition:transform .3s} .sgr.open .sgh .chev{transform:rotate(90deg)}
+  .sgb{display:none;padding:10px 0 2px} .sgr.open .sgb{display:block;animation:sgIn .34s cubic-bezier(.22,1,.36,1)} @keyframes sgIn{from{opacity:0;transform:translateY(-8px)}} @media (prefers-reduced-motion:reduce){ .sgr.open .sgb{animation:none} }
+  .rp .hero .grid3 b{white-space:nowrap}
+  @media (max-width:350px){ .rptabs button{font-size:12px!important} .fzg button{font-size:10.5px;letter-spacing:-.02em} .rp .hero{padding-left:14px;padding-right:14px} .rp .hero .big{font-size:33px!important;white-space:nowrap} .rp .hero .grid3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px} .rp .hero .grid3>*{padding-left:7px!important;padding-right:5px!important} .rp .hero .grid3 b{font-size:13px!important} .rp .hero .grid3 small{font-size:9px!important;letter-spacing:0!important} .rp .donutwrap{flex-direction:column;align-items:stretch} .rp .donutwrap svg{align-self:center} .pat .hd{flex-wrap:wrap} }
+  @media (min-width:1000px){ #hdr{justify-content:flex-start!important} #hdr>*{flex:0 0 auto!important;margin-top:0!important;margin-bottom:0!important} #hdr .ic{min-height:44px} #hdr .navmini{height:auto!important} #hdr .navmini button{flex:0 0 46px!important} }
+  @media (min-width:1000px){ .rp #rpBody>.rphead,.rp #rpBody>.vuoto,.rp #rpBody>.recquick,.rp #rpBody>.anac,.rp #rpBody>.cityc,.rp #rpBody>.ins{grid-column:1/-1} #sheetSettings{display:block!important} #sheetSettings,#sheetBeni{--wide:760px} .rptabs button{font-size:15px!important} .fzg{grid-template-columns:repeat(8,1fr)} #tutto .srbar,#tutto .srbody{width:100%;max-width:1040px;margin-left:auto;margin-right:auto} }
+  #hdr .badge .n[hidden]{display:none} #tutto .srbody>*{flex:none} #tuMv{min-height:48px;margin:0}
+  .rp .card.sec[data-sec="anni"]{--sc:#8E5BD9}
+  .sheet .field input[type=password]{width:100%;border:1px solid var(--line);outline:0;border-radius:10px;font-size:15px;padding:10px 12px;min-height:44px;background:rgba(255,255,255,.75);color:var(--ink);box-sizing:border-box}
   #sheetRep>*{flex:none}
   .repcov{position:relative;flex:none;height:150px;border-radius:24px;background:#07111F;overflow:hidden;margin:4px 0 16px;color:#fff}
   .repcov canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -2027,6 +2060,18 @@
   <button class="btn danger" id="btnBudgetReset" style="width:100%;margin:10px 0 0">Ripristina i valori di Excel</button>
 </div>
 
+<!-- ============ CASA, MUTUO E OROLOGI ============ -->
+<div class="sheet" id="sheetBeni">
+  <div class="top"><h2>Casa e orologi</h2><button class="close" data-close="sheetBeni">Chiudi</button></div>
+  <p>Restano nel tuo Excel, nel foglio Beni, e valgono anche sull'altro telefono.</p>
+  <div class="prow bnr"><b>Casa</b><div class="in2"><div><label for="bnCasa">Vale oggi €</label><input id="bnCasa" inputmode="numeric" autocomplete="off" placeholder="es. 200.000"></div><div><label for="bnPagata">Pagata €</label><input id="bnPagata" inputmode="numeric" autocomplete="off" placeholder="es. 180.000"></div></div></div>
+  <div class="prow bnr"><b>Mutuo</b><div class="in2"><div><label for="bnMutuo">Resta da pagare €</label><input id="bnMutuo" inputmode="numeric" autocomplete="off" placeholder="es. 120.000"></div><div><label for="bnData">Alla data del</label><input id="bnData" type="date"></div></div>
+    <div class="in2"><div><label for="bnTasso">Tasso annuo % (facoltativo)</label><input id="bnTasso" inputmode="decimal" autocomplete="off" placeholder="es. 2,1"></div></div>
+    <small>Dalla data in poi ogni rata registrata come Mutuo abbassa il debito. Con il tasso tolgo solo la parte di capitale, che è il calcolo della banca.</small></div>
+  <div class="prow bnr"><b>Orologi</b><div class="in2"><div><label for="bnOro">Valgono oggi €</label><input id="bnOro" inputmode="numeric" autocomplete="off" placeholder="es. 10.000"></div></div></div>
+  <button class="go" id="bnSalva" style="width:100%">Salva</button>
+</div>
+
 <!-- ============ PAC ============ -->
 <div class="sheet" id="sheetPac">
   <div class="top"><h2>Aggiorna da Trade</h2><button class="close" data-close="sheetPac">Chiudi</button></div>
@@ -2041,10 +2086,10 @@
 <!-- ============ INVIATI ============ -->
 <div class="sheet" id="sheetLog">
   <div class="top"><h2>Inviati</h2><button class="close" data-close="sheetLog">Chiudi</button></div>
-  <p>Tocca un movimento per modificarlo, oppure scorrilo verso sinistra: le modifiche vanno anche in Excel. Se il collegamento a Excel non funziona: "Copia tutto" per incollarle in Movimenti, oppure "Tutto su WhatsApp" per mandarle in chat.</p>
-  <div><button class="btn" id="btnCopyAll">Copia tutto</button><button class="btn" id="btnWaAll">Tutto su WhatsApp</button><button class="btn danger" id="btnClearLog">Svuota elenco</button></div>
+  <p>I movimenti registrati da questo telefono. Tocca per modificare, scorri a sinistra per eliminare.</p>
   <div id="logF" hidden></div><div class="logmiss" id="logMiss" hidden></div>
   <ul class="log" id="logList" style="margin-top:12px"></ul>
+  <details class="ferme"><summary>Se Excel non funziona</summary><div><button class="btn" id="btnCopyAll">Copia tutto</button><button class="btn" id="btnWaAll">Tutto su WhatsApp</button><button class="btn danger" id="btnClearLog">Svuota elenco</button></div></details>
 </div>
 
 <!-- ============ IMPOSTAZIONI ============ -->
@@ -2249,6 +2294,10 @@
   <div class="srbar"><label class="mvs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="text" id="srQ" placeholder="pizza ottobre, amex sopra 100…" autocomplete="off" autocorrect="off" enterkeyhint="search"><button class="mvqx" id="srX" aria-label="Cancella" hidden>✕</button></label><button class="srclose" id="srClose">Chiudi</button></div>
   <div class="srbody" id="srBody"></div>
 </div>
+<div class="srch" id="tutto" aria-hidden="true">
+  <div class="srbar"><label class="mvs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="text" id="tuQ" placeholder="Cosa vuoi fare?" autocomplete="off" autocorrect="off" enterkeyhint="search"></label><button class="srclose" id="tuClose">Chiudi</button></div>
+  <div class="srbody" id="tuBody"></div>
+</div>
 <div class="srch" id="rip" aria-hidden="true">
   <div class="srbar"><label class="mvs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input type="text" id="ripQ" placeholder="mutuo, palestra, netflix…" autocomplete="off" autocorrect="off" enterkeyhint="search"><button class="mvqx" id="ripX" aria-label="Cancella" hidden>✕</button></label><button class="srclose" id="ripClose">Chiudi</button></div>
   <div class="srbody" id="ripBody"></div>
@@ -2276,6 +2325,10 @@ const ETICHETTE={};
 const lbl=n=>ETICHETTE[n]||n;
 // ---------- icone su misura: tratto uniforme, colore fisso per categoria ----------
 const GLYPH={
+orologio:'<circle cx="12" cy="12" r="5.6"/><path d="M12 9.3V12l1.8 1.3"/><path d="M9 7.2l.6-4.2h4.8l.6 4.2M9 16.8l.6 4.2h4.8l.6-4.2"/>',
+ingranaggio:'<circle cx="12" cy="12" r="3.1"/><path d="M12 3.2v2.6M12 18.2v2.6M3.2 12h2.6M18.2 12h2.6M5.8 5.8l1.8 1.8M16.4 16.4l1.8 1.8M18.2 5.8l-1.8 1.8M7.6 16.4l-1.8 1.8"/>',
+lente:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+cubo:'<path d="M5 20V10M10 20V5M15 20v-7M20 20V8"/>',
 casa:'<path d="M3.5 10.6 12 3.8l8.5 6.8"/><path d="M5.8 9.2v10c0 .7.5 1.2 1.2 1.2h10c.7 0 1.2-.5 1.2-1.2v-10"/><path d="M10 20.4v-4.8c0-.6.4-1 1-1h2c.6 0 1 .4 1 1v4.8"/>',
 spesa:'<path d="M2.8 4.2h2.3l2.4 10.3c.2.7.7 1.1 1.4 1.1h8.5c.7 0 1.2-.4 1.4-1l1.9-6.8H6.2"/><circle cx="9.5" cy="19.6" r="1.4"/><circle cx="17" cy="19.6" r="1.4"/>',
 ristorante:'<path d="M6.5 3v5.4a2.5 2.5 0 0 0 5 0V3"/><path d="M9 3v18"/><path d="M17.5 21V3c-2 1.1-3 3.4-3 6.6V13h3"/>',
@@ -2486,7 +2539,7 @@ function render(){
   $("btnSend").disabled=!(F.amt&&amtNum()>0&&F.desc.trim()&&F.cat&&F.conto);
   const rs=$("btnRestart"); if(rs) rs.classList.toggle("off",!(F.amt||F.desc||F.cat||F.dCustom||F.dOff));
   const wa=$("btnWa"); wa.classList.toggle("off",$("btnSend").disabled); wa.href=$("btnSend").disabled?"#":waUrl(tsv(currentRow()));
-  const ln=S.log.length, lg=$("logN"); if(lg){ lg.hidden=!ln; lg.textContent=ln; }
+  const ln=S.log.length, lg=$("logN"); if(lg) lg.hidden=!logMissing().length;
   paintCoda(); sendReadyFx();
 }
 function renderDue(){
@@ -2760,7 +2813,7 @@ $("btnWa").onclick=e=>{ if($("btnSend").disabled){ e.preventDefault(); toast("Co
   const r=currentRow(); e.currentTarget.href=waUrl(tsv(r)); learn(r); codaTake(r); S.log.unshift({...r,ts:Date.now(),ok:true,wa:true}); save(); setTimeout(resetForm,300); };
 if($("btnCopy")) $("btnCopy").onclick=()=>{ if($("btnSend").disabled) return toast("Compila importo, descrizione, categoria e conto",true); const r=currentRow(); learn(r); codaTake(r); S.log.unshift({...r,ts:Date.now(),ok:true,copied:true}); save(); copyText(tsv(r),"Riga copiata: incollala in Movimenti"); resetForm(); flashMovimento(r); };
 
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{ const el=$(b.dataset.close); el.classList.remove("open"); const stillOpen=SHEETS.some(id=>$(id)&&$(id).classList.contains("open")); if(!stillOpen){ setActiveNav("main"); setTimeout(()=>codaNext(false),320); } });
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{ haptic("close"); chiudiFoglio(b.dataset.close); });
 
 
 
@@ -3205,7 +3258,7 @@ async function codaSetup(){
 $("btnCodaSetup").onclick=codaSetup;
 function paintCodaAuto(){ const on=S.codaAuto!==false; $("codaAutoSel").querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===on));
   const nm=Object.keys(S.merchMap||{}).length, nc=Object.keys(S.cardMap||{}).length;
-  $("codaAutoInfo").textContent=on?`Un pagamento Apple Pay va in Excel da solo, appena apri l'app, se conosco già il negozio e la carta (finora ${nm} ${nm===1?"negozio":"negozi"}, ${nc} ${nc===1?"carta":"carte"}). Un negozio nuovo te lo propongo: lo confermi una volta, poi fa da sé. Lo trovi in Inviati, dove puoi correggerlo o eliminarlo.`:"Ogni pagamento Apple Pay ti viene proposto già compilato e lo confermi tu."; }
+  $("codaAutoInfo").textContent=on?`Un pagamento Apple Pay va in Excel da solo, appena apri l'app, se conosco già il negozio e la carta (finora ${nm} ${nm===1?"negozio":"negozi"}, ${nc} ${nc===1?"carta":"carte"}). Un negozio nuovo te lo propongo: lo confermi una volta, poi fa da sé. Lo trovi in Tutto › Inviati, dove puoi correggerlo o eliminarlo.`:"Ogni pagamento Apple Pay ti viene proposto già compilato e lo confermi tu."; }
 $("codaAutoSel").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; haptic(); S.codaAuto=b.dataset.v==="1"; save(); paintCodaAuto(); if(S.codaAuto) codaCheck(); };
 $("btnCodaA").onclick=()=>{ if(!S.hook) return toast("Manca l'indirizzo webhook di Make",true); haptic(); copyText(codaPrefix(),"Pezzo 1 copiato: incollalo nel campo URL"); };
 $("btnCodaB").onclick=()=>{ haptic(); copyText(CODA_FINE,"Pezzo 2 copiato: incollalo in fondo al riquadro Testo"); };
@@ -3284,7 +3337,7 @@ function parseWorkbook(wb){
   const need=["Movimenti","Impostazioni","Patrimonio"]; for(const n of need) if(!wb.Sheets[n]) throw new Error(`Manca il foglio ${n} nel file`);
   const mv=XLSX.utils.sheet_to_json(wb.Sheets["Movimenti"],{header:1,range:"A5:J5024",raw:true,defval:null,blankrows:true});
   const rows=[]; mv.forEach((r,i)=>{ const d=cellDate(r[0]); const imp=typeof r[4]==="number"?r[4]:parseFloat(String(r[4]||"").replace(",",".")); if(!d||isNaN(imp)||!r[1]) return; rows.push({d,desc:String(r[1]).trim(),cat:String(r[2]||"").trim(),conto:String(r[3]||"").trim(),imp:Math.round(imp*100)/100,riga:5+i}); });
-  const tab=findTable(wb), coda=readCoda(wb);
+  const tab=findTable(wb), coda=readCoda(wb), beni=readBeni(wb);
   const im=XLSX.utils.sheet_to_json(wb.Sheets["Impostazioni"],{header:1,range:"A5:K31",raw:true,defval:null});
   const cats=[], accounts=[];
   for(const r of im.slice(0,27)){ if(r[1]) cats.push({name:String(r[1]).trim(),emoji:r[2]||"",tipo:String(r[3]||"").trim(),budget:Math.abs(+r[4]||0)}); }
@@ -3294,7 +3347,7 @@ function parseWorkbook(wb){
   const assetDate=cellDate(gv("E4"));
   const storico=[]; for(let r=58;r<=200;r++){ const d=cellDate(gv("B"+r)); const v=gv("C"+r); if(!d||typeof v!=="number") { if(r>60&&!gv("B"+r)) break; continue; } storico.push({d,v}); }
   const pm=wb.Props&&wb.Props.ModifiedDate; const fileMod=pm?new Date(pm).getTime():null;
-  return {ts:Date.now(),rows,cats,accounts,assets,assetDate,storico,fileMod,tab,coda};
+  return {ts:Date.now(),rows,cats,accounts,assets,assetDate,storico,fileMod,tab,coda,beni};
 }
 // Tabelle Excel del file (xl/tables/*.xml): nome, intervallo e titoli delle colonne.
 function xlTables(wb){ const out=[];
@@ -3319,7 +3372,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="144";
+const APP_VER="145";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -3337,7 +3390,7 @@ async function refreshExcel(force){
   await loadXLSX(); const [buf]=await Promise.all([fetchWorkbook(),fetchPrices()]); const data=parseWorkbook(await readWb(buf));
   if(!data.fileMod&&R.relayMod) data.fileMod=R.relayMod;
   const prevRows=R.raw||(S.cache&&S.cache.rows); checkLost(prevRows,data.rows);
-  R.raw=data.rows; data.rows=applyPend(data.rows); S.cache=data; lastRefresh=Date.now(); save(); render();
+  R.raw=data.rows; data.rows=applyPend(data.rows); S.cache=data; beniPrendi(data.beni); lastRefresh=Date.now(); save(); render();
   if(CQ){ CQ.fresh=true; codaCheck(); }
   renderDay(true);
 }
@@ -3400,7 +3453,8 @@ function calc(){
     const byCatInv=group("Investimento",-1).map(c=>({...c,versato:c.v}));
     return {entrate,spese,investiti,varLiq,risparmio,tasso:entrate?risparmio/entrate:0,byCat,byCatIn,byCatInv}; };
   const months=[...new Set(rows.map(r=>r.d.slice(0,7)))].sort();
-  return {saldi:liquid,carte,trasferte,liquidita,carteTot,assetTot,patrimonio,inizioAnno,etf,crypto,pensione,assets,livePrices,assetDate:C.assetDate,storico,month,months,cats:C.cats,ts:C.ts,tipoR};
+  const beniF=beniFn(), bOra=beniF?beniF("9999-12-31"):null, extra=bOra?bOra.extra:0, inizioTot=inizioAnno!=null?inizioAnno+(beniF?beniF(`${yearNow}-01-01`).extra:0):null;
+  return {beni:bOra,beniF,extra,totale:patrimonio+extra,inizioTot,saldi:liquid,carte,trasferte,liquidita,carteTot,assetTot,patrimonio,inizioAnno,etf,crypto,pensione,assets,livePrices,assetDate:C.assetDate,storico,month,months,cats:C.cats,ts:C.ts,tipoR};
 }
 
 
@@ -3446,8 +3500,9 @@ function serieComposizione(){
   // previsione mensile dalle impostazioni FIRE (capitale di partenza = patrimonio totale di oggi)
   const rr=realRate(f.rate,f.infl), mesi=Math.round((f.anni||20)*12);
   for(let k=1;k<=mesi;k++){ const dd=new Date(t.getFullYear(),t.getMonth()+k,1); pts.push({d:dateISO(dd),tot:fv(D.patrimonio,f.pac,rr,k/12),kind:"proj"}); }
+  const exOra=D.extra; pts.forEach(p=>{ p.ext=!D.beniF?0:p.kind==="hist"?D.beniF(p.d).extra:exOra; p.netto=p.tot+p.ext; });
   const nowIdx=pts.findIndex(p=>p.kind==="now");
-  return {pts,nowIdx,target:f.spesa*12/(f.swr/100)};
+  return {ext:!!D.beni&&(D.beni.incCasa||D.beni.incOro),pts,nowIdx,target:f.spesa*12/(f.swr/100)};
 }
 
 // ================= OGGI PUOI SPENDERE =================
@@ -3547,7 +3602,7 @@ function bindInsights(body,list){ const row=body.querySelector(".ins"); let x0=0
   body.querySelectorAll(".insc").forEach(b=>b.onclick=e=>{ if(moved){ moved=false; return; } const g=list[+b.dataset.i].go||{}; haptic("light");
   if(g.day) return openDay();
   if(g.q) return openSearch(g.q);
-  if(g.sec){ const c=body.querySelector(`.card[data-sec="${g.sec}"]`); if(!c) return; if(c.classList.contains("closed")) c.querySelector("h3.sh").click(); setTimeout(()=>{ c.scrollIntoView({block:"start",behavior:"smooth"}); $("sheetRp").scrollBy(0,-70); },60); } }); }
+  if(g.sec){ const t=SEC_TAB[g.sec]; if(t&&t!==S.rpTab) rpVai(t,g.sec); else rpSez(g.sec); } }); }
 
 // ================= RICERCA UNICA =================
 // "pizza ottobre", "amex sopra 100", "entrate 2026", "ristorante settembre": mesi, anni, categorie, conti, importi e testo insieme.
@@ -3596,7 +3651,8 @@ function renderSearch(){ const q=$("srQ").value, body=$("srBody"); $("srX").hidd
     body.querySelectorAll(".srsug button").forEach(b=>b.onclick=()=>{ haptic("light"); $("srQ").value=b.dataset.q; renderSearch(); }); return; }
   const f=parseQuery(q), res=searchRows(f), out=-res.filter(r=>r.imp<0).reduce((a,r)=>a+r.imp,0), inn=res.filter(r=>r.imp>0).reduce((a,r)=>a+r.imp,0), nOut=res.filter(r=>r.imp<0).length;
   const byM={}; res.forEach(r=>{ const k=r.d.slice(0,7); byM[k]=(byM[k]||0)+Math.abs(r.imp); }); const mk=Object.keys(byM).sort().slice(-12), mx=Math.max(1,...mk.map(k=>byM[k]));
-  let h=`<div class="srchips">${f.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`;
+  const fz=fzCerca(q); body.onclick=fzTap;
+  let h=(fz.length?`<div class="fzl">${fz.slice(0,3).map(fzRiga).join("")}</div>`:"")+`<div class="srchips">${f.chips.map(c=>`<span>${esc(c)}</span>`).join("")}</div>`;
   if(!res.length){ body.innerHTML=h+`<div class="srempty">${EMPTY_ART.list}<b>Nessun movimento</b>prova con meno parole, o un altro mese</div>`; return; }
   h+=`<div class="srsum"><div><small>Movimenti</small><b><span class="cnt" data-v="${res.length}">${res.length}</span></b></div>${out>0.005?`<div><small>Uscite</small><b class="out">−<span class="cnt" data-v="${out}">${fmt0(out)}</span> €</b></div>`:""}${inn>0.005?`<div><small>Entrate</small><b class="in">+<span class="cnt" data-v="${inn}">${fmt0(inn)}</span> €</b></div>`:""}${nOut>1?`<div><small>Media uscita</small><b>${fmt0(out/nOut)} €</b></div>`:""}</div>`;
   if(mk.length>1) h+=`<div class="srbars">${mk.map((k,i)=>`<span style="--h:${Math.max(4,byM[k]/mx*100).toFixed(0)}%;--i:${i}"><i></i><small>${MESI_S[+k.slice(5,7)-1]}</small></span>`).join("")}</div>`;
@@ -3809,7 +3865,7 @@ function reconcile(st,conto){
   const sMiss=miss.reduce((a,m)=>a+m.t.imp,0), sNear=near.reduce((a,n)=>a+(n.t.imp-n.x.imp),0), sExtra=-extra.reduce((a,x)=>a+x.imp,0), sDup=-dup.reduce((a,x)=>a+x.imp,0);
   return {st,conto,first,last,tx,miss,near,extra,dup,auto,transit,ok,app,diff,sMiss,sNear,sExtra,sDup,rest:diff!=null?diff-sMiss-sNear-sExtra-sDup:null}; }
 let REC=null;
-function openRec(){ $("sheetRp").classList.remove("open"); openSheet("sheetRec"); setActiveNav("rp"); if(!REC||REC.sent) renderRecIntro(); }
+function openRec(){ openSheet("sheetRec"); setActiveNav("rp"); if(!REC||REC.sent) renderRecIntro(); }
 function renderRecIntro(err){ REC=null; const conti=CONTI.filter(c=>!/amex|visa/i.test(c)&&c!=="Contanti");
   $("recBody").innerHTML=`<div class="recin"><div class="recart">${svgG("documento")}</div><b>Riconcilia l'estratto conto</b>
     <p>Carica il PDF dell'estratto conto: confronto ogni transazione con quelle in Excel e ti preparo quelle che mancano, già con descrizione e categoria. Poi le registri tutte con un tocco.</p>
@@ -3957,7 +4013,7 @@ function donutSVG(items,total,label,center){ // items: [{name,emoji,v}] · cente
   items.forEach((it,i)=>{ const frac=it.v/total; if(frac<=0) return; const a1=a0+frac*2*Math.PI;
     paths+=`<path data-i="${i}" data-a0="${a0.toFixed(5)}" data-a1="${a1.toFixed(5)}" d="${arcD(a0,a1,R,r,cx,cy)}" fill="${it.col||PALETTE[i%PALETTE.length]}" stroke="var(--surface,#fff)" stroke-width="2"/>`; a0=a1; });
   const cv=center!=null?center:total;
-  return `<svg viewBox="0 0 150 150" width="150" height="150" aria-hidden="true" data-center="${cv}">${paths}<text class="c1" x="75" y="71" text-anchor="middle" font-size="11" fill="var(--ink-2)">${label}</text><text class="c2" x="75" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">${fmt0(cv)} €</text></svg>`;
+  return `<svg viewBox="0 0 150 150" width="150" height="150" aria-hidden="true" data-center="${cv}">${paths}<text class="c1" x="75" y="71" text-anchor="middle" font-size="11" fill="var(--ink-2)">${label}</text><text class="c2" x="75" y="88" text-anchor="middle" font-size="${cv>=99999.5?13:15}" font-weight="700" fill="var(--ink)">${fmt0(cv)} €</text></svg>`;
 }
 function donutHTML(items,total,label,opts){ const o=opts||{};
   return `<div class="donutwrap">${donutSVG(items,total,label,o.center)}<ul class="legend">${items.map((c,i)=>`<li data-i="${i}">${gi(c.ico||catIco(c.name),c.col||PALETTE[i%PALETTE.length],"sm")}<span>${esc(c.name)}</span><b>${fmt0(c.v)} €<small>${Math.round(c.v/total*100)}%</small></b></li>`).join("")}${o.extra||""}</ul></div>`;
@@ -4089,38 +4145,37 @@ function makeTimeChart(opts){
 let COMP=null;
 function initComp(){
   const card=$("compCard"); if(!card) return; const SC=serieComposizione(); if(!SC) return;
-  const {pts,nowIdx,target}=SC; const n=pts.length;
+  const {pts,nowIdx,target,ext}=SC; const n=pts.length;
   card.innerHTML=`<div class="hd"><div><div class="val" id="compVal"></div><div class="sub wrap" id="compSub"></div></div><div class="dlt" id="compDlt"></div></div>
     <svg viewBox="0 0 440 210" preserveAspectRatio="none" id="compSvg"></svg>
-    <div class="lg"><span><i style="background:#17A2B8"></i>Contanti</span><span><i style="background:#3B82F6"></i>Conti correnti</span><span><i style="background:#2FB27A"></i>Investimenti</span><span><i style="background:#8E5BD9"></i>Cripto</span><span><i style="background:#7C8C9E"></i>Totale (senza dettaglio)</span><span><i style="background:#F2A93B"></i>Previsione FIRE</span></div>
-    <div class="ranges" id="compRanges"><button data-r="12">12M</button><button data-r="24" class="on">24M</button><button data-r="hist">Storico</button><button data-r="all">Con previsione</button></div>
-    <div class="tip">Scorri col dito per i valori · pizzica in orizzontale per lo zoom nel tempo, in verticale per l'asse Y</div>`;
+    <div class="lg"><span><i style="background:#17A2B8"></i>Contanti</span><span><i style="background:#3B82F6"></i>Conti correnti</span><span><i style="background:#2FB27A"></i>Investimenti</span><span><i style="background:#8E5BD9"></i>Cripto</span>${ext?`<span><i style="background:#E4577A"></i>Casa e orologi</span>`:""}<span><i style="background:#7C8C9E"></i>Totale (senza dettaglio)</span><span><i style="background:#F2A93B"></i>Previsione FIRE</span></div>
+    <div class="ranges" id="compRanges"><button data-r="12">12M</button><button data-r="24" class="on">24M</button><button data-r="hist">Storico</button><button data-r="all">Con previsione</button></div><div class="tip">Scorri il dito per i valori, pizzica per ingrandire${ext?". Casa e orologi sono al valore di oggi anche nel passato":""}</div>`;
   const comp=i=>pts[i].kind==="hist"&&pts[i].contanti!=null;
   const getY=(i,key)=>{ const p=pts[i];
-    if(key==="tot") return p.tot;
+    if(key==="tot") return p.netto; if(key==="c5") return ext&&comp(i)?p.netto:null;
     if(key==="c1") return comp(i)?p.contanti:null;                                   // contanti
     if(key==="c2") return comp(i)?p.contanti+p.conti:null;                           // + conti correnti
     if(key==="c3") return comp(i)?p.contanti+p.conti+p.inv:null;                     // + investimenti
     if(key==="c4") return comp(i)?p.contanti+p.conti+p.inv+p.crypto:null;            // + cripto (= totale)
     // totale grigio dove manca il dettaglio; include il primo punto dettagliato per non lasciare buchi
-    if(key==="old") return (p.kind==="hist"&&(!comp(i)||(i>0&&!comp(i-1))))?p.tot:null;
-    if(key==="proj") return (p.kind==="proj"||p.kind==="now")?p.tot:null;
+    if(key==="old") return (p.kind==="hist"&&(!comp(i)||(i>0&&!comp(i-1))))?p.netto:null;
+    if(key==="proj") return (p.kind==="proj"||p.kind==="now")?p.netto:null;
     return null; };
   COMP=makeTimeChart({host:card,id:"comp",n,nowIdx,zero:true,
     series:[{key:"old",color:"#7C8C9E",area:true,alpha:.28,stroke:"#7C8C9E",width:1.6},
             {key:"c1",color:"#17A2B8",area:true,alpha:.55,stroke:"#17A2B8",width:1.2},
             {key:"c2",color:"#3B82F6",area:true,alpha:.45,stroke:"#3B82F6",width:1.2,baseKey:"c1"},
             {key:"c3",color:"#2FB27A",area:true,alpha:.40,stroke:"#2FB27A",width:1.2,baseKey:"c2"},
-            {key:"c4",color:"#8E5BD9",area:true,alpha:.40,stroke:"#8E5BD9",width:1.8,baseKey:"c3"},
+            {key:"c4",color:"#8E5BD9",area:true,alpha:.40,stroke:"#8E5BD9",width:1.8,baseKey:"c3"},...(ext?[{key:"c5",color:"#E4577A",area:true,alpha:.38,stroke:"#E4577A",width:1.8,baseKey:"c4"}]:[]),
             {key:"proj",color:"#F2A93B",area:false,stroke:"#F2A93B",width:2,dash:"6 5"}],
-    getY, topAt:i=>pts[i].tot, labelAt:i=>{ const p=pts[i]; return MESI_S[+p.d.slice(5,7)-1]+" "+p.d.slice(2,4); },
-    hline:{v:target,label:"obiettivo FIRE "+fmt0(target)+" €",color:"#F2A93B"},
+    getY, topAt:i=>pts[i].netto, labelAt:i=>{ const p=pts[i]; return MESI_S[+p.d.slice(5,7)-1]+" "+p.d.slice(2,4); },
+    hline:ext?null:{v:target,label:"obiettivo FIRE "+fmt0(target)+" €",color:"#F2A93B"},
     onPaint:(i,sel)=>{ const p=pts[i]; const val=$("compVal"),sub=$("compSub"),dlt=$("compDlt"); if(!val) return;
-      val.textContent=fmtIT(p.tot)+" €";
+      val.textContent=fmtIT(p.netto)+" €";
       const when=p.kind==="now"?"oggi":fromISO(p.d).toLocaleDateString("it-IT",{month:"short",year:"2-digit"});
       sub.textContent=p.kind==="proj"?`${when} · previsione FIRE`
-        :(p.contanti!=null?`${when} · contanti ${fmt0(p.contanti)} · conti ${fmt0(p.conti)} · investimenti ${fmt0(p.inv)} · cripto ${p.stima?"≈":""}${fmt0(p.crypto)} €`:`${when} · solo totale disponibile`);
-      const prev=i>0?pts[i-1]:null; const d=prev?p.tot-prev.tot:0;
+        :(p.contanti!=null?`${when} · contanti ${fmt0(p.contanti)} · conti ${fmt0(p.conti)} · investimenti ${fmt0(p.inv)} · cripto ${p.stima?"≈":""}${fmt0(p.crypto)}${ext?" · casa e orologi "+fmt0(p.ext):""} €`:`${when} · solo totale disponibile`);
+      const prev=i>0?pts[i-1]:null; const d=prev?p.netto-prev.netto:0;
       dlt.className="dlt "+(d>=0?"up":"down"); dlt.innerHTML=prev?`${d>=0?"+":"−"}${fmt0(Math.abs(d))} €<small>sul mese prima</small>`:""; }
   });
   COMP.setWindow(Math.max(0,nowIdx-24),Math.min(n-1,nowIdx+3),true);
@@ -4133,21 +4188,21 @@ let LINES=null;
 function initLines(){
   const card=$("linesCard"); if(!card) return; const SC=serieComposizione(); if(!SC) return;
   const pts=SC.pts.slice(0,SC.nowIdx+1).filter(p=>p.contanti!=null); const n=pts.length; if(n<2){ card.remove(); return; }
-  const nowIdx=n-1;
+  const nowIdx=n-1, ext=SC.ext;
   card.innerHTML=`<div class="hd"><div><div class="val" id="linVal"></div><div class="sub wrap" id="linSub"></div></div><div class="dlt" id="linDlt"></div></div>
     <svg viewBox="0 0 440 210" preserveAspectRatio="none" id="linSvg"></svg>
-    <div class="lg"><span><i style="background:#17A2B8"></i>Contanti</span><span><i style="background:#3B82F6"></i>Conti correnti</span><span><i style="background:#2FB27A"></i>Investimenti</span><span><i style="background:#8E5BD9"></i>Cripto</span></div>
+    <div class="lg"><span><i style="background:#17A2B8"></i>Contanti</span><span><i style="background:#3B82F6"></i>Conti correnti</span><span><i style="background:#2FB27A"></i>Investimenti</span><span><i style="background:#8E5BD9"></i>Cripto</span>${ext?`<span><i style="background:#E4577A"></i>Casa e orologi</span>`:""}</div>
     <div class="ranges" id="linRanges"><button data-r="12">12M</button><button data-r="24" class="on">24M</button><button data-r="all">Storico</button></div>
-    <div class="tip">Ogni linea è una componente del patrimonio · scorri per i valori · pizzica per zoomare</div>`;
-  const K={k1:"contanti",k2:"conti",k3:"inv",k4:"crypto"};
+    <div class="tip">Scorri il dito per i valori, pizzica per ingrandire</div>`;
+  const K={k1:"contanti",k2:"conti",k3:"inv",k4:"crypto",k5:"ext"};
   LINES=makeTimeChart({host:card,id:"lin",n,nowIdx:null,zero:true,
-    series:[{key:"k3",color:"#2FB27A",width:2.2},{key:"k4",color:"#8E5BD9",width:2.2},{key:"k2",color:"#3B82F6",width:2.2},{key:"k1",color:"#17A2B8",width:2.2}],
-    getY:(i,key)=>pts[i][K[key]], topAt:i=>Math.max(pts[i].contanti,pts[i].conti,pts[i].inv,pts[i].crypto),
+    series:[{key:"k3",color:"#2FB27A",width:2.2},{key:"k4",color:"#8E5BD9",width:2.2},{key:"k2",color:"#3B82F6",width:2.2},{key:"k1",color:"#17A2B8",width:2.2},...(ext?[{key:"k5",color:"#E4577A",width:2.2}]:[])],
+    getY:(i,key)=>pts[i][K[key]], topAt:i=>Math.max(pts[i].contanti,pts[i].conti,pts[i].inv,pts[i].crypto,ext?pts[i].ext:0),
     labelAt:i=>MESI_S[+pts[i].d.slice(5,7)-1]+" "+pts[i].d.slice(2,4),
     onPaint:(i,sel)=>{ const p=pts[i], prev=i>0?pts[i-1]:null; const val=$("linVal"),sub=$("linSub"),dlt=$("linDlt"); if(!val) return;
       const when=p.kind==="now"?"oggi":fromISO(p.d).toLocaleDateString("it-IT",{month:"short",year:"2-digit"});
-      val.textContent=fmtIT(p.tot)+" €";
-      sub.textContent=`${when} · contanti ${fmt0(p.contanti)} · conti ${fmt0(p.conti)} · investimenti ${fmt0(p.inv)} · cripto ${p.stima?"≈":""}${fmt0(p.crypto)} €`;
+      val.textContent=fmtIT(p.netto)+" €";
+      sub.textContent=`${when} · contanti ${fmt0(p.contanti)} · conti ${fmt0(p.conti)} · investimenti ${fmt0(p.inv)} · cripto ${p.stima?"≈":""}${fmt0(p.crypto)}${ext?" · casa e orologi "+fmt0(p.ext):""} €`;
       if(prev){ const d=[["inv",p.inv-prev.inv,"investimenti"],["crypto",p.crypto-prev.crypto,"cripto"],["conti",p.conti-prev.conti,"conti"],["contanti",p.contanti-prev.contanti,"contanti"]].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];
         dlt.className="dlt "+(d[1]>=0?"up":"down"); dlt.innerHTML=`${d[1]>=0?"+":"−"}${fmt0(Math.abs(d[1]))} €<small>${d[2]} sul mese prima</small>`; } else dlt.innerHTML=""; }
   });
@@ -4159,11 +4214,11 @@ function initLines(){
 // ---------- grafico patrimonio (stesso motore fluido) ----------
 let PATC=null;
 function initPat(all){
-  const card=$("patCard"); if(!card) return; const n=all.length;
+  const card=$("patCard"); if(!card) return; const n=all.length, conCasa=!!beni()&&(S.beni.incCasa||S.beni.incOro);
   card.innerHTML=`<div class="hd"><div><div class="val" id="patVal"></div><div class="sub" id="patSub"></div></div><div class="dlt" id="patDlt"></div></div>
     <svg viewBox="0 0 440 210" preserveAspectRatio="none" id="patSvg"></svg>
     <div class="ranges" id="patRanges"><button data-r="6">6M</button><button data-r="12" class="on">12M</button><button data-r="36">36M</button><button data-r="all">Tutto</button></div>
-    <div class="tip">Scorri col dito per i valori · pizzica in orizzontale per lo zoom nel tempo, in verticale per l'asse Y</div>`;
+    <div class="tip">Scorri il dito per i valori, pizzica per ingrandire${conCasa?". Casa e orologi sono al valore di oggi anche nel passato":""}</div>`;
   PATC=makeTimeChart({host:card,id:"pat",n,nowIdx:null,
     series:[{key:"v",color:"#1F6FD0",area:true,alpha:.28,stroke:"#1F6FD0",width:2.4}],
     getY:(i)=>all[i].v, topAt:i=>all[i].v, labelAt:i=>MESI_S[+all[i].d.slice(5,7)-1]+" "+all[i].d.slice(2,4),
@@ -4319,15 +4374,68 @@ function snapAt(D,m,SC){
   const crypto=assetTot*share, nonNow=D.assetTot-D.crypto, k=nonNow>0?(assetTot-crypto)/nonNow:0, kc=D.crypto>0?crypto/D.crypto:0;
   const isC=a=>/bitcoin|btc|cronos|cro|crypto|eth/i.test(a.name);
   const assets=D.assets.map(a=>({...a,value:Math.round(a.value*(isC(a)?kc:k)*100)/100,qty:null,live:false,stima:true}));
-  return {...D,saldi,carte,liquidita,carteTot,assetTot,etf:D.etf*k,pensione:D.pensione*k,crypto,patrimonio:liquidita+carteTot+assetTot+credito,
+  const bn=D.beniF?D.beniF(nx):null, fin=liquidita+carteTot+assetTot+credito;
+  return {...D,beni:bn,extra:bn?bn.extra:0,totale:fin+(bn?bn.extra:0),saldi,carte,liquidita,carteTot,assetTot,etf:D.etf*k,pensione:D.pensione*k,crypto,patrimonio:liquidita+carteTot+assetTot+credito,
     trasferte:{...D.trasferte,credito},assets,livePrices:false,assetDate:null,snap:true,storicoOk:!!pt};
 }
+// ================= CASA, MUTUO E OROLOGI =================
+// I valori li inserisce l'utente e stanno nel foglio Beni del suo Excel (voce in A, valore in B): nel codice non ce n'è nessuno.
+const BENI_K=[["casa","Casa: valore oggi"],["pagata","Casa: pagata"],["mutuo","Mutuo: residuo"],["data","Mutuo: residuo alla data"],["tasso","Mutuo: tasso annuo %"],["orologi","Orologi: valore"],["incCasa","Casa nel totale (1 sì, 0 no)"],["incOro","Orologi nel totale (1 sì, 0 no)"],["ts","Aggiornato (codice)"]];
+function readBeni(wb){ const sh=wb.Sheets["Beni"]; if(!sh) return null; const o={};
+  BENI_K.forEach(([k],i)=>{ const c=sh["B"+(i+2)], v=c?c.v:null; o[k]=k==="data"?cellDate(v)||null:+v||0; }); o.incCasa=!!o.incCasa; o.incOro=!!o.incOro; return o; }
+// il foglio vale per tutti e due i telefoni: vince la versione più recente
+function beniPrendi(x){ if(!x||!x.ts) return; if(!S.beni||x.ts>=(S.beni.ts||0)) S.beni={...x,data:x.data||dateISO(today()).slice(0,8)+"01"}; }
+function beni(){ const b=S.beni; return b&&(b.casa>0||b.orologi>0)?b:null; }
+// stato dei beni all'inizio del giorno iso. Il mutuo scende a ogni movimento "Mutuo" dalla data indicata in poi;
+// con il tasso si toglie solo la quota capitale, senza si toglie la rata intera. Prima di quella data si torna indietro allo stesso modo.
+function beniFn(){ const B=beni(); if(!B) return null; const t=(B.tasso||0)/1200, rate=((S.cache&&S.cache.rows)||[]).filter(r=>r.cat==="Mutuo"&&r.imp<0).map(r=>({d:r.d,v:-r.imp})).sort((a,b)=>a.d<b.d?-1:1);
+  return iso=>{ let m=B.mutuo||0; if(m>0){ if(iso>B.data) rate.forEach(r=>{ if(r.d>=B.data&&r.d<iso) m=Math.max(0,m-Math.max(0,r.v-m*t)); }); else rate.slice().reverse().forEach(r=>{ if(r.d>=iso&&r.d<B.data) m=(m+r.v)/(1+t); }); }
+    const netta=B.casa-m; return {casa:B.casa,pagata:B.pagata,mutuo:m,netta,orologi:B.orologi,incCasa:B.incCasa&&B.casa>0,incOro:B.incOro&&B.orologi>0,extra:(B.incCasa&&B.casa>0?netta:0)+(B.incOro?B.orologi:0)}; }; }
+const beniOra=()=>{ const f=beniFn(); return f?f("9999-12-31"):null; };
+// rata tipica (mediana delle ultime 12) e mesi che mancano, con un eventuale extra al mese
+function mutuoPiano(extra){ const B=beni(), b=beniOra(); if(!B||!b||!(b.mutuo>0)) return null; const v=((S.cache&&S.cache.rows)||[]).filter(r=>r.cat==="Mutuo"&&r.imp<0).sort((a,b)=>a.d<b.d?1:-1).slice(0,12).map(r=>-r.imp).sort((a,b)=>a-b); if(!v.length) return null;
+  const rata=v[Math.floor(v.length/2)], t=(B.tasso||0)/1200; let m=b.mutuo, n=0, int=0; while(m>0.5&&n<720){ const i=m*t; int+=i; m-=rata+(extra||0)-i; n++; if(rata+(extra||0)<=i) return null; } const f=today(); return {rata,n,int,fine:new Date(f.getFullYear(),f.getMonth()+n,1)}; }
+const annoMese=d=>MESI[d.getMonth()].toLowerCase()+" "+d.getFullYear();
+// scrive il foglio Beni (lo crea la prima volta) e controlla che sia arrivato
+let BENI_T=null;
+function beniSalva(x,msg){ S.beni={...(S.beni||{}),...x,ts:Date.now()}; save(); if(msg) toast(msg); clearTimeout(BENI_T); BENI_T=setTimeout(()=>beniInvia(),900); }
+async function beniInvia(){ const b=S.beni; if(!b||!S.hook||!S.share) return; const ts=b.ts, attesa=ms=>new Promise(r=>setTimeout(r,ms)), ok=()=>S.cache&&S.cache.beni&&S.cache.beni.ts===ts;
+  const legge=async ms=>{ await attesa(ms); try{ await refreshExcel(true); }catch(e){} };
+  const val=k=>k==="data"?dateSerial(fromISO(b.data)):k==="incCasa"||k==="incOro"?(b[k]?1:0):b[k]||0, corpo=JSON.stringify({values:[["Voce","Valore"],...BENI_K.map(([k,n])=>[n,val(k)])]});
+  try{ if(!S.cache||!S.cache.beni){ await refreshExcel(true).catch(()=>{}); if(!S.cache||!S.cache.beni){ await xlSend("beni","POST",xlBase()+"/worksheets/add",JSON.stringify({name:"Beni"})); await attesa(4500); } }
+    for(const w of [3500,6000,9000]){ if(!S.beni||S.beni.ts!==ts) return; await xlSend("beni","PATCH",xlBase()+"/worksheets/Beni/range(address='A1:B10')",corpo); await legge(w); if(ok()){ S.beniKo=false; save(); beniRidisegna(); return; } }
+  }catch(e){} if(S.beni&&S.beni.ts===ts){ S.beniKo=true; save(); beniRidisegna(); toast("Casa e orologi salvati qui, ma Excel non ha confermato",true); } }
+function beniRidisegna(){ if($("sheetRp").classList.contains("open")) quietRp(); }
+function beniToggle(k){ const b=beni(); if(!b) return openBeni(); const on=!b[k]; haptic(on?"pop":"close"); beniSalva({[k]:on}); renderRp(); toast((k==="incCasa"?"Casa":"Orologi")+(on?" nel totale":" fuori dal totale")); }
+function openBeni(){ const b=S.beni||{}, n=v=>v?fmt0(v):""; $("bnCasa").value=n(b.casa); $("bnPagata").value=n(b.pagata); $("bnMutuo").value=n(b.mutuo); $("bnData").value=b.data||dateISO(today()).slice(0,8)+"01"; $("bnTasso").value=b.tasso?String(b.tasso).replace(".",","):""; $("bnOro").value=n(b.orologi); openSheet("sheetBeni"); }
+$("bnSalva").onclick=()=>{ const t=parseFloat($("bnTasso").value.replace(",","."))||0, x={casa:numIT($("bnCasa").value),pagata:numIT($("bnPagata").value),mutuo:numIT($("bnMutuo").value),data:$("bnData").value||dateISO(today()).slice(0,8)+"01",tasso:t,orologi:numIT($("bnOro").value)};
+  if(!(x.casa>0)&&!(x.orologi>0)) return toast("Scrivi almeno il valore della casa o degli orologi",true); if(t<0||t>20) return toast("Il tasso non sembra giusto: scrivi per esempio 2,1",true); const old=S.beni||{};
+  haptic("win"); beniSalva({...x,incCasa:old.ts?!!old.incCasa:true,incOro:old.ts?!!old.incOro:true}); rpVai("pat","casa"); toast("Salvato: il patrimonio è aggiornato"); };
+function casaHTML(D){ const b=D.beni; if(!b) return `<button class="recquick" id="bnAdd"><i>${svgG("casa")}</i><span><b>Aggiungi casa, mutuo e orologi</b><small>poi scegli se contarli nel patrimonio</small></span><em>›</em></button>`;
+  let c=""; if(b.casa>0){ const q=Math.max(0,Math.min(100,b.netta/b.casa*100)), pl=b.pagata>0?b.casa-b.pagata:null, P=mutuoPiano(0);
+    c+=`<div class="csbar"><i style="width:${q.toFixed(1)}%"></i></div><div class="csleg"><span>Già vostra<b>${Math.round(q)}%</b></span><span>Del mutuo<b>${Math.round(100-q)}%</b></span></div>
+    <ul class="rows"><li><span>Valore della casa${pl!=null?`<small>pagata ${fmt0(b.pagata)} € · ${pl>=0?"+":"−"}${fmt0(Math.abs(pl))} € da allora</small>`:""}</span><b>${fmt0(b.casa)} €</b></li><li><span>Mutuo che resta<small>${S.beni.tasso>0?"scende della quota capitale di ogni rata":"scende a ogni rata che registri"}</small></span><b class="amt out">${b.mutuo>0?"−":""}${fmt0(b.mutuo)} €</b></li><li class="tot"><span>Casa al netto del mutuo</span><b>${fmt0(b.netta)} €</b></li></ul>
+    ${P?`<div class="ip csim"><div class="r1"><label>Se versi in più ogni mese</label><span class="v"><b id="csEx">0 €</b></span></div><input type="range" id="csR" min="0" max="1000" step="50" value="0" aria-label="Versamento in più al mese"><p class="fn" id="csOut"></p></div>`:""}`; }
+  if(b.orologi>0) c+=`<ul class="rows"><li><span>Orologi<small>valore stimato da voi</small></span><b>${fmt0(b.orologi)} €</b></li></ul>`;
+  return c+(S.beniKo?`<p class="fn">Non ancora confermato da Excel. <button class="lnk" id="bnRi">Riprova</button></p>`:"")+`<button class="btn" id="bnEdit" style="width:100%;margin:10px 0 0">${ig("modifica")}Modifica valori</button>`; }
+function bindCasa(){ const a=$("bnAdd"), e=$("bnEdit"), r=$("csR"), k=$("bnRi"); if(a) a.onclick=()=>{ haptic("pop"); openBeni(); }; if(e) e.onclick=()=>{ haptic("pop"); openBeni(); }; if(k) k.onclick=()=>{ haptic(); toast("Riprovo…"); beniInvia(); };
+  if(r){ const f=()=>{ const x=+r.value, P=mutuoPiano(0), Q=mutuoPiano(x); $("csEx").textContent=fmt0(x)+" €"; const m=P.n-Q.n, t=S.beni.tasso>0; $("csOut").innerHTML=x?`Finite a <b>${annoMese(Q.fine)}</b>, <b>${m>=12?Math.floor(m/12)+(Math.floor(m/12)===1?" anno":" anni")+(m%12?" e "+m%12+(m%12===1?" mese":" mesi"):""):m+" mesi"}</b> prima${t?` e con <b>${fmt0(P.int-Q.int)} €</b> di interessi in meno`:""}.`:`Con la rata di ${fmt0(P.rata)} € finite a <b>${annoMese(P.fine)}</b>${t?`; interessi che restano: ${fmt0(P.int)} €`:". È una stima senza interessi: aggiungi il tasso per quella giusta"}.`; }; r.oninput=()=>{ haptic("tick"); f(); }; f(); } }
+
+// Riepilogo diviso in quattro schede: ognuna sta in poco scorrimento
+const RPT=[["pat","Patrimonio"],["mese","Mese"],["bud","Budget"],["str","Strumenti"]];
+const SEC_TAB={compo:"pat",casa:"pat",trend:"pat",mese:"mese",out:"mese",in:"mese",inv:"mese",cal:"mese",anni:"mese",budget:"bud",piano:"bud",trasf:"str"};
+function segDa(el,da,a){ if(!el||reducedMotion()) return; el.style.setProperty("--k",da); void el.offsetWidth; el.style.setProperty("--k",a); }
+function disegnaGraf(D){ if(!(D.storico.length>=2)) return; const ex=d=>D.beniF?D.beniF(d).extra:0, oggi=dateISO(today()); if($("patCard")){ const st=D.storico.map(p=>({...p,v:p.v+ex(p.d)})), last=st[st.length-1]; initPat(last.d<oggi?[...st,{d:oggi,v:D.totale,now:true}]:st); } initComp(); initLines(); }
+// porta alla scheda e, se serve, apre la sezione
+function rpSez(k){ const c=$("rpBody").querySelector(`.card[data-sec="${k}"]`); if(!c) return; haptic("pop"); if(c.classList.contains("closed")) c.querySelector("h3.sh").click(); setTimeout(()=>{ [...$("rpBody").children].forEach(e=>e.getAnimations&&e.getAnimations().forEach(a=>{ try{ a.finish(); }catch(x){} })); const s=$("sheetRp"), hd=s.querySelector(".rphead"); s.scrollTo({top:s.scrollTop+c.getBoundingClientRect().top-(hd?hd.getBoundingClientRect().bottom:0)-10,behavior:reducedMotion()?"auto":"smooth"}); },120); }
+function rpVai(tab,k){ S.rpTab=tab; save(); setActiveNav("rp"); openRp(); if(k) setTimeout(()=>rpSez(k),260); }
+
 function renderRp(){
   const body=$("rpBody"); const D=calc(); if(!R.openCats) R.openCats=new Set();
   if(!D){ body.innerHTML=R.loading?skeletonHTML():`<div class="card"><div class="empty">${EMPTY_ART.chart}<b>Nessun dato ancora</b>${S.share?"Trascina in giù o tocca Aggiorna per leggere il file.":"In ⚙︎ incolla l'indirizzo del relay, poi torna qui."}</div></div>`; return; }
   // il mese mostrato è quello in corso, finché non lo cambi con le frecce
   if(!R.month||!R.monthPicked) R.month=dateISO(today()).slice(0,7);
-  const M=D.month(R.month); let ytd=D.inizioAnno!=null?D.patrimonio-D.inizioAnno:null;
+  const M=D.month(R.month); let ytd=D.inizioTot!=null?D.totale-D.inizioTot:null; const TAB=RPT.some(t=>t[0]===S.rpTab)?S.rpTab:"pat", hh={pat:"",mese:"",bud:"",str:""};
   const when=new Date(D.ts); const ago=Math.round((Date.now()-D.ts)/60000);
   const msPrev=D.months.filter(x=>x<R.month).slice(-12); const avgSp=msPrev.length?msPrev.reduce((a,x)=>a+D.month(x).spese,0)/msPrev.length:0;
   const avgIn=msPrev.length?msPrev.reduce((a,x)=>a+D.month(x).entrate,0)/msPrev.length:0;
@@ -4335,106 +4443,100 @@ function renderRp(){
   const curM=dateISO(today()).slice(0,7); const isCur=R.month>=curM;
   const SCx=serieComposizione();
   // mese passato: patrimonio, composizione e conti come erano a fine mese
-  const P=isCur?D:(snapAt(D,R.month,SCx)||D), patM=P.patrimonio, finM="fine "+monthLabel(R.month).toLowerCase();
+  const P=isCur?D:(snapAt(D,R.month,SCx)||D), patM=P.totale, finM="fine "+monthLabel(R.month).toLowerCase();
   let dLiq=null, dAss=null;
   if(isCur){ const prevPt=SCx?[...SCx.pts].reverse().find(p=>p.kind==="hist"&&p.d<dateISO(today()).slice(0,7)+"-02"&&p.liq!=null):null; if(prevPt){ dLiq=P.liquidita-prevPt.liq; dAss=P.assetTot-prevPt.asset; } }
   else { const pr=snapAt(D,shiftMonth(R.month,-1),SCx); if(pr&&pr.storicoOk&&P.storicoOk){ dLiq=P.liquidita-pr.liquidita; dAss=P.assetTot-pr.assetTot; } }
   const delta=v=>v==null?"":`<em class="dv ${v>=0?"up":"down"}">${v>=0?"+":"−"}${fmt0(Math.abs(v))} € sul mese scorso</em>`;
 
   // sezioni comprimibili: stato salvato per sezione
-  const SEC=S.rpSec||{};
+  if(!S.rpV145){ S.rpV145=true; S.rpSec={in:true,inv:true,cal:true,trasf:false}; save(); } const SEC=S.rpSec||{};
   // chiusa, una sezione diventa una tessera: titolo breve, icona e i suoi numeri chiave (peek)
   const sec=(key,title,sub,inner,extraCls,tile)=>{ const t=tile||{}; return `<div class="card sec${SEC[key]?" closed":""}${extraCls?" "+extraCls:""}" data-sec="${key}"><h3 class="sh">${t.ico?`<i class="tico">${svgG(t.ico)}</i>`:""}<span class="t">${title}</span><span class="ts">${t.short||title}</span>${sub?`<small>${sub}</small>`:""}<em class="chev">▾</em></h3>${t.peek?`<div class="peek">${t.peek}</div>`:""}<div class="cbody">${inner}</div></div>`; };
   const pv=(v,cls,sign)=>`<b class="pv ${cls||""}">${sign||""}<span class="cnt" data-v="${Math.abs(v)}">${fmt0(Math.abs(v))}</span> €</b>`;
   const topCat=(items,tot,empty)=>{ const c=items[0]; return c?`${catGi(c.name,"xs")}${esc(c.name)} · ${tot?Math.round(c.v/tot*100):0}%`:empty; };
-  const allClosed=["compo","trend","mese","cal","in","out","inv","budget"].every(k=>SEC[k]);
 
   // ===== 0. MESE (fisso in alto: vale per patrimonio, il mese, categorie e budget) =====
-  let h=`<div class="mbar"><button id="mPrev" aria-label="Mese precedente">‹</button><div class="mt"><b>${monthLabel(R.month)}</b><small>${isCur?"mese in corso":`mese chiuso<button id="mNow">torna a oggi</button>`}</small></div><button id="mNext" aria-label="Mese successivo" ${isCur?"disabled":""}>›</button></div>`;
+  let testa=`<div class="rphead"><div class="mbar"><button id="mPrev" aria-label="Mese precedente">‹</button><div class="mt"><b>${monthLabel(R.month)}</b><small>${isCur?"mese in corso":`mese chiuso<button id="mNow">torna a oggi</button>`}</small></div><button id="mNext" aria-label="Mese successivo" ${isCur?"disabled":""}>›</button></div><div class="seg3 rptabs" id="rpTabs" style="--k:${RPT.findIndex(t=>t[0]===TAB)}"><i class="th"></i>${RPT.map(([k,n])=>`<button data-t="${k}" class="${k===TAB?"on":""}">${n}</button>`).join("")}</div></div>`; let h="";
   // ===== 1. PATRIMONIO =====
   h+=`<div class="hero ${stato}">
     <div class="lbl"><img class="famav sm" src="${FAM_SRC}" alt="" onerror="this.remove()">Patrimonio di famiglia${isCur?"":" · fine "+monthLabel(R.month).toLowerCase()}</div>
     <div class="big"><span class="cnt" data-v="${patM}" data-d="2">${fmtIT(patM)}</span> €</div>`;
-  if(!isCur) h+=`<div class="now">Oggi vale <b>${fmtIT(D.patrimonio)} €</b></div>`;
-  if(ytd!=null&&!isCur) ytd=patM-D.inizioAnno;
+  if(!isCur) h+=`<div class="now">Oggi vale <b>${fmtIT(D.totale)} €</b></div>`;
+  if(ytd!=null&&!isCur) ytd=patM-D.inizioTot;
   if(ytd!=null) h+=`<div class="ytd">Da inizio anno <em class="${ytd<0?"neg":""}">${ytd>=0?"+":"−"}${fmtIT(Math.abs(ytd))} €</em></div>`;
-  h+=`<div class="grid3"><div><small>Liquidità</small><b><span class="cnt" data-v="${P.liquidita}">${fmt0(P.liquidita)}</span> €</b>${delta(dLiq)}</div><div><small>Carte</small><b><span class="cnt" data-v="${P.carteTot}">${fmt0(P.carteTot)}</span> €</b></div><div><small>Investimenti</small><b><span class="cnt" data-v="${P.assetTot}">${fmt0(P.assetTot)}</span> €</b>${delta(dAss)}</div>${P.trasferte.credito>0.005?`<div><small>Crediti trasferte</small><b>${fmt0(P.trasferte.credito)} €</b></div>`:""}</div></div>`;
-  h+=`<div class="sync"><span id="syncT">${syncTxt()}</span><button id="rpRefresh">Aggiorna</button><button id="rpToggleAll">${allClosed?"Espandi tutto":"Comprimi tutto"}</button></div>
-  ${missHTML()}${lostHTML()}${anaHTML(D)}${cityHTML()}<button class="recquick" id="rpRec"><i>${svgG("bilancia")}</i><span><b>Riconcilia con l'estratto conto</b><small>Carica il PDF di Trade: trovo cosa manca in Excel</small></span><em>›</em></button>`;
-  const INS=isCur?insights(D,M,avgSp):[]; h+=insightsHTML(INS);
+  h+=`<div class="grid3"><div><small>Liquidità</small><b><span class="cnt" data-v="${P.liquidita}">${fmt0(P.liquidita)}</span> €</b>${delta(dLiq)}</div><div><small>Carte</small><b><span class="cnt" data-v="${P.carteTot}">${fmt0(P.carteTot)}</span> €</b></div><div><small>Investimenti</small><b><span class="cnt" data-v="${P.assetTot}">${fmt0(P.assetTot)}</span> €</b>${delta(dAss)}</div>${P.trasferte.credito>0.005?`<div><small>Crediti trasferte</small><b>${fmt0(P.trasferte.credito)} €</b></div>`:""}${P.beni?[["incCasa",P.beni.mutuo>0?"Casa netta":"Casa",P.beni.casa,P.beni.netta],["incOro","Orologi",P.beni.orologi,P.beni.orologi]].filter(x=>x[2]>0).map(([k,n,,v])=>`<button class="bntg${P.beni[k]?" on":""}" data-k="${k}" role="switch" aria-checked="${!!P.beni[k]}"><small>${n}</small><b>${fmt0(v)} €</b><em class="dv">${P.beni[k]?"✓ nel totale":"fuori dal totale"}</em></button>`).join(""):""}</div></div>`;
+  h+=`<div class="sync"><span id="syncT">${syncTxt()}</span><button id="rpRefresh">Aggiorna</button></div>`; const avvisi=missHTML()+lostHTML(); hh.pat+=h; h="";
+  const INS=isCur?insights(D,M,avgSp):[]; hh.mese+=insightsHTML(INS);
 
   // ===== 2. COMPOSIZIONE: torta a 4 voci + gerarchia =====
   const altroAsset=P.assetTot-P.etf-P.pensione-P.crypto;
-  const compItems=[{name:"Liquidità",ico:"banca",col:"#2F6FD6",v:P.liquidita},{name:"ETF",ico:"trend",col:"#8A55D6",v:P.etf},{name:"Piano pensionistico",ico:"scudo",col:"#0E9AB0",v:P.pensione},{name:"Cripto",ico:"cripto",col:"#E8890C",v:P.crypto},{name:"Altri asset",ico:"scatola",col:"#7C8899",v:altroAsset}].filter(x=>x.v>0.005);
+  const compItems=[{name:"Liquidità",ico:"banca",col:"#2F6FD6",v:P.liquidita},{name:"ETF",ico:"trend",col:"#8A55D6",v:P.etf},{name:"Pensione",ico:"scudo",col:"#0E9AB0",v:P.pensione},{name:"Cripto",ico:"cripto",col:"#E8890C",v:P.crypto},{name:"Altri asset",ico:"scatola",col:"#7C8899",v:altroAsset},...(P.beni&&P.beni.incCasa?[{name:"Casa",ico:"casa",col:"#E4577A",v:P.beni.netta}]:[]),...(P.beni&&P.beni.incOro?[{name:"Orologi",ico:"orologio",col:"#7C8899",v:P.beni.orologi}]:[])].filter(x=>x.v>0.005);
   const compTot=compItems.reduce((a,x)=>a+x.v,0);
   const g=(key,label,tot,note,rows)=>`<li class="exp exp2 grp${R.openCats.has("sum|"+key)?" open":""}" data-k="${key}"><span>${label}<small>${note}</small></span><b>${fmtIT(tot)} €</b><em class="chev">›</em></li><li class="sub" style="display:${R.openCats.has("sum|"+key)?"":"none"}"><ul>${rows}</ul></li>`;
   const liqRows=P.saldi.map(a=>`<li><span>${logo(a.name)}${esc(lbl(a.name))}</span><b>${fmtIT(a.saldo)} €</b></li>`).join("");
   const carteRows=P.carte.map(c=>c.pend.length?c.pend.map(p=>`<li><span>${logo(c.name)}${esc(lbl(c.name))} · spese di ${p.mese.toLowerCase()}<small>addebito su ${esc(lbl(c.addebita))} il ${dateIT(p.due)}</small></span><b>${fmtIT(p.amount)} €</b></li>`).join(""):`<li><span>${logo(c.name)}${esc(lbl(c.name))}<small>nessuna spesa da addebitare</small></span><b>0,00 €</b></li>`).join("");
   const assRows=P.assets.map(a=>`<li><span>${logo(a.name)}${esc(a.name)}${a.stima?`<small>stima a ${finM}</small>`:""}${a.qty!=null?`<small>${a.qty.toLocaleString("it-IT",{maximumFractionDigits:4})} × ${fmtIT(a.price)} €${a.live?" · live":""}</small>`:""}</span><b>${fmtIT(a.value)} €</b></li>`).join("");
   const compoExtra=(Math.abs(P.carteTot)>0.005?`<li class="xtra"><i></i><span>Carte da addebitare</span><b>${P.carteTot<0?"−":"+"}${fmt0(Math.abs(P.carteTot))} €</b></li>`:"")+(P.trasferte.credito>0.005?`<li class="xtra"><i></i><span>Crediti trasferte</span><b>+${fmt0(P.trasferte.credito)} €</b></li>`:"");
-  let compo=(compTot>0?donutHTML(compItems,compTot,"Patrimonio",{center:P.patrimonio,extra:compoExtra}):"")+`<ul class="rows tree" style="margin-top:10px">
+  let compo=(compTot>0?donutHTML(compItems,compTot,"Patrimonio",{center:P.totale,extra:compoExtra}):"")+`<ul class="rows tree" style="margin-top:10px">
     ${g("liq","Liquidità",P.liquidita,`somma di ${P.saldi.length} conti · tocca per vederli`,liqRows)}
     ${P.carte.length?g("carte","Carte da addebitare",P.carteTot,"spese già fatte, non ancora prelevate dal conto",carteRows):""}
     ${g("ass","Investimenti",P.assetTot,`${P.assets.length} asset${P.snap?" · stima a "+finM:P.livePrices?" · prezzi live":(P.assetDate?" · al "+dateIT(fromISO(P.assetDate)):"")} · tocca per vederli`,assRows)}
     ${P.trasferte.credito>0.005?`<li class="grp"><span>Crediti trasferte<small>anticipati per Siemens, da rimborsare</small></span><b>${fmtIT(P.trasferte.credito)} €</b></li>`:""}
-    <li class="tot"><span>Patrimonio<small>liquidità ${P.carte.length?"+ carte ":""}+ investimenti${P.trasferte.credito>0.005?" + crediti":""}</small></span><b>${fmtIT(P.patrimonio)} €</b></li></ul>
+    ${P.beni&&P.beni.incCasa?`<li class="grp"><span>Casa<small>valore ${fmt0(P.beni.casa)} − mutuo ${fmt0(P.beni.mutuo)}</small></span><b>${fmtIT(P.beni.netta)} €</b></li>`:""}${P.beni&&P.beni.incOro?`<li class="grp"><span>Orologi</span><b>${fmtIT(P.beni.orologi)} €</b></li>`:""}
+    <li class="tot"><span>Patrimonio</span><b>${fmtIT(P.totale)} €</b></li></ul>
     ${P.snap?`<p class="fn" style="margin:10px 0 0">Saldi e carte a fine mese dai movimenti; investimenti dallo storico del patrimonio, divisi tra le voci in proporzione (stima).</p>`:""}<div style="display:${P.snap?"none":"flex"};gap:8px;margin-top:10px"><button class="btn" id="btnPrezziOpen" style="flex:1;margin:0">${ig("modifica")}Aggiorna valori</button><button class="btn" id="btnPacOpen" style="flex:1;margin:0">${ig("scarica")}Da Trade</button></div>`;
   h+=sec("compo","Com'è diviso il patrimonio",isCur?"oggi":finM,compo,"",{short:"Patrimonio",ico:"torta",
-    peek:pv(P.patrimonio)+(compTot>0?`<div class="stk">${compItems.map(x=>`<i style="flex:${Math.round(x.v)};background:${x.col}"></i>`).join("")}</div>`:"")+`<small class="ps">${compItems.slice().sort((a,b)=>b.v-a.v).slice(0,2).map(x=>`${esc(x.name)} ${Math.round(x.v/compTot*100)}%`).join(" · ")}</small>`});
+    peek:pv(P.totale)+(compTot>0?`<div class="stk">${compItems.map(x=>`<i style="flex:${Math.round(x.v)};background:${x.col}"></i>`).join("")}</div>`:"")+`<small class="ps">${compItems.slice().sort((a,b)=>b.v-a.v).slice(0,2).map(x=>`${esc(x.name)} ${Math.round(x.v/compTot*100)}%`).join(" · ")}</small>`});
 
+  h+=P.beni?sec("casa",P.beni.casa>0?(P.beni.orologi>0?"Casa, mutuo e orologi":"Casa e mutuo"):"Orologi",isCur?"oggi":finM,casaHTML(P),"",{short:"Casa",ico:"casa",peek:pv((P.beni.casa>0?P.beni.netta:0)+P.beni.orologi)+`<small class="ps">mutuo ${fmt0(P.beni.mutuo)} €</small>`}):casaHTML(P);
   // ===== 3. ANDAMENTO NEL TEMPO =====
-  if(D.storico.length>=2){ const sp=D.storico.filter(p=>p.d<=dateISO(today())).slice(-12).map(p=>p.v); sp.push(D.patrimonio); const d12=D.patrimonio-sp[0];
-    h+=sec("trend","Andamento nel tempo","",`<div class="pat" id="patCard"></div><div class="pat" id="compCard"></div><div class="pat" id="linesCard"></div>`,"",{short:"Andamento",ico:"grafico",
+  if(D.storico.length>=2){ const sp=D.storico.filter(p=>p.d<=dateISO(today())).slice(-12).map(p=>p.v+(D.beniF?D.beniF(p.d).extra:0)); sp.push(D.totale); const d12=D.totale-sp[0]; const TV=["patCard","compCard","linesCard"].includes(S.rpGraf)?S.rpGraf:"patCard";
+    h+=sec("trend","Andamento nel tempo","",`<div class="seg3" id="trSeg" style="--k:${["patCard","compCard","linesCard"].indexOf(TV)}"><i class="th"></i>${[["patCard","Totale"],["compCard","Composizione"],["linesCard","Voci"]].map(([k,n])=>`<button data-v="${k}" class="${k===TV?"on":""}">${n}</button>`).join("")}</div><div class="pat" id="${TV}"></div>`,"",{short:"Andamento",ico:"grafico",
       peek:pv(d12,d12>=0?"up":"down",d12>=0?"+":"−")+sparkSVG(sp,"#8E5BD9")+`<small class="ps">ultimi ${sp.length-1} mesi</small>`}); }
 
+  hh.pat+=h; h="";
   // ===== 4. IL MESE =====
   const resta=M.entrate-M.spese-M.investiti;
-  const AMT={in:["+","amt in"],out:["−","amt out"],inv:["−","amt inv"]};
-  const amt=(v,k)=>`<b class="${AMT[k][1]}">${AMT[k][0]}${fmtIT(Math.abs(v)<0.005?0:v)} €</b>`; // niente "−−0,00"
-  const catList=(items,key,cls)=>{ const tot=items.reduce((a,c)=>a+c.v,0); return `<li class="sub" style="display:${R.openCats.has("sum|"+key)?"":"none"}"><ul>${items.length?items.map(c=>`<li><span class="cn">${catGi(c.name,"sm")}${esc(c.name)}<small class="pct">${tot?Math.round(c.v/tot*100):0}%</small></span>${amt(c.v,cls)}</li>`).join(""):`<li><small>Nessun movimento</small></li>`}</ul></li>`; };
-  const sumLi=(key,label,val,items,cls,note)=>`<li class="exp exp2${R.openCats.has("sum|"+key)?" open":""}" data-k="${key}"><span>${label}${note?`<small>${note}</small>`:""}</span>${amt(val,cls)}<em class="chev">›</em></li>`+catList(items,key,cls);
-  const vs=(v,a)=>a?`${v>=a?"+":"−"}${Math.round(Math.abs(v-a)/a*100)}% sulla media`:"";
+  const vs=(v,a)=>a&&!(isCur&&Math.abs(v)<.005)?`${v>=a?"+":"−"}${Math.round(Math.abs(v-a)/a*100)}% sulla media`:"";
   const yearNow=today().getFullYear(); const msA=D.months.filter(m=>m.startsWith(String(yearNow))), ms=msA.length<3?D.months.slice(-12):msA.slice(-12);
   const series=ms.map(m=>{ const x=D.month(m); return {label:MESI_S[+m.slice(5,7)-1],a:x.entrate,b:x.spese}; });
-  let mese=`<div class="kpi" style="grid-template-columns:1fr 1fr"><div style="--kc:#0B8A4B"><small>Entrate</small><b class="amt in">+<span class="cnt" data-v="${M.entrate}">${fmt0(M.entrate)}</span> €</b>${avgIn?`<em class="dv">${vs(M.entrate,avgIn)}</em>`:""}</div><div style="--kc:#E4572E"><small>Uscite</small><b class="amt out">−<span class="cnt" data-v="${M.spese}">${fmt0(M.spese)}</span> €</b>${avgSp?`<em class="dv">${vs(M.spese,avgSp)}</em>`:""}</div>
-      <div style="--kc:${M.risparmio>=0?"#0B8A4B":"#E4572E"}"><small>Risparmio netto</small><b class="amt ${M.risparmio>=0?"in":"out"}">${M.risparmio>=0?"+":"−"}<span class="cnt" data-v="${Math.abs(M.risparmio)}">${fmt0(Math.abs(M.risparmio))}</span> €</b><em class="dv">entrate meno uscite · ${M.tasso<0?"−":""}${Math.abs(Math.round(M.tasso*100))}% delle entrate</em></div><div style="--kc:#1F6FD0"><small>Investiti</small><b class="amt inv">−<span class="cnt" data-v="${M.investiti}">${fmt0(M.investiti)}</span> €</b><em class="dv">${resta>=0?"la liquidità cresce di "+fmt0(resta)+" €":"la liquidità cala di "+fmt0(-resta)+" €"}</em></div></div>
+  let mese=`<div class="kpi" style="grid-template-columns:1fr 1fr"><div data-sec="in" style="--kc:#0B8A4B"><small>Entrate</small><b class="amt in">+<span class="cnt" data-v="${M.entrate}">${fmt0(M.entrate)}</span> €</b>${avgIn?`<em class="dv">${vs(M.entrate,avgIn)}</em>`:""}</div><div data-sec="out" style="--kc:#E4572E"><small>Uscite</small><b class="amt out">−<span class="cnt" data-v="${M.spese}">${fmt0(M.spese)}</span> €</b>${avgSp?`<em class="dv">${vs(M.spese,avgSp)}</em>`:""}</div>
+      <div style="--kc:${M.risparmio>=0?"#0B8A4B":"#E4572E"}"><small>Risparmio netto</small><b class="amt ${M.risparmio>=0?"in":"out"}">${M.risparmio>=0?"+":"−"}<span class="cnt" data-v="${Math.abs(M.risparmio)}">${fmt0(Math.abs(M.risparmio))}</span> €</b><em class="dv">entrate meno uscite · ${M.tasso<0?"−":""}${Math.abs(Math.round(M.tasso*100))}% delle entrate</em></div><div data-sec="inv" style="--kc:#1F6FD0"><small>Investiti</small><b class="amt inv">−<span class="cnt" data-v="${M.investiti}">${fmt0(M.investiti)}</span> €</b><em class="dv">${resta>=0?"la liquidità cresce di "+fmt0(resta)+" €":"la liquidità cala di "+fmt0(-resta)+" €"}</em></div></div>
     ${M.entrate>0?flowBar("Quanto entra e quanto esce",M.entrate,M.spese,M.investiti):""}
-    <ul class="rows" style="margin-top:12px">
-      ${sumLi("in","Entrate",M.entrate,M.byCatIn.map(c=>({...c,v:c.incassato})),"in","tocca per le categorie")}
-      ${sumLi("out","Uscite",M.spese,M.byCat.map(c=>({...c,v:c.speso})),"out","")}
-      ${sumLi("inv","Investimenti",M.investiti,M.byCatInv.map(c=>({...c,v:c.versato})),"inv","non sono una spesa: restano nel patrimonio")}
-    </ul>${isCur?`<p class="fn" style="margin-top:8px">Mese in corso: entrate e uscite non sono ancora complete.</p>`:""}
-    <h3 style="margin-top:14px">Mese per mese<small>${msA.length<3?"ultimi 12 mesi":yearNow}</small></h3>${barsSVG(series)}<div class="lg"><span><i style="background:#2FB27A"></i>Entrate</span><span><i style="background:#E4572E"></i>Uscite</span></div>`;
+    ${isCur?`<p class="fn" style="margin-top:8px">Mese in corso: entrate e uscite non sono ancora complete.</p>`:""}`;
   const mx=Math.max(M.entrate,M.spese,1);
   h+=sec("mese","Il mese",monthLabel(R.month),mese,"",{short:"Il mese",ico:"bilancia",
     peek:pv(M.risparmio,M.risparmio>=0?"up":"down",M.risparmio>=0?"+":"−")+`<div class="duo"><i class="in" style="width:${Math.round(M.entrate/mx*100)}%"></i><i class="out" style="width:${Math.round(M.spese/mx*100)}%"></i></div><small class="ps">+${fmt0(M.entrate||0)} entrate · −${fmt0(M.spese||0)} uscite</small>`});
+  const vuoto=!M.byCat.length&&!M.byCatIn.length&&!M.byCatInv.length; if(vuoto) h=`<div class="card vuoto">${EMPTY_ART.chart}<b>${monthLabel(R.month)} è appena iniziato</b><span>Qui compaiono entrate, uscite e calendario dal primo movimento.</span>${D.months.some(x=>x<R.month)?`<button class="btn" id="vuotoP">Vedi ${monthLabel(shiftMonth(R.month,-1)).toLowerCase()}</button>`:""}</div>`+h;
+  hh.mese+=h; h=""; let hCal="", hIn="", hInv="";
   // ===== CALENDARIO: mappa di calore delle spese del mese =====
-  { const cal=calData(D,R.month); h+=sec("cal","Calendario",monthLabel(R.month),calHTML(cal),"",{short:"Calendario",ico:"calendario",peek:calPeek(cal)}); }
+  if(!vuoto){ const cal=calData(D,R.month); hCal=sec("cal","Calendario",monthLabel(R.month),calHTML(cal),"",{short:"Calendario",ico:"calendario",peek:calPeek(cal)}); }
 
   // ===== 5. DETTAGLIO per categoria =====
   const inItems=M.byCatIn.map(c=>({name:c.name,col:catColor(c.name),v:c.incassato}));
   let inn=!inItems.length?`<div class="empty">${EMPTY_ART.chart}Nessuna entrata in questo mese.</div>`:donutHTML(inItems,M.entrate,"Entrate")+`<ul class="rows" style="margin-top:10px">${M.byCatIn.map(c=>expLi(c.name,ciSpan(c.name,`${esc(c.name)}<small>tocca per i movimenti</small>`),`<b class="amt in">+${fmtIT(c.incassato)} €</b>`,"Entrata")).join("")}<li class="tot"><span>Totale entrate</span><b class="amt in">+${fmtIT(M.entrate)} €</b></li></ul>`;
-  h+=sec("in","Entrate per categoria",monthLabel(R.month),inn+`<button class="anpiu" data-t="in">Entrate su più mesi o sull'anno ›</button>`,"secin",{short:"Entrate",ico:"entrata",peek:pv(M.entrate,"in","+")+`<small class="ps">${topCat(inItems,M.entrate,"nessuna entrata")}</small>`});
+  if(inItems.length) hIn=sec("in","Entrate per categoria",monthLabel(R.month),inn+`<button class="anpiu" data-t="in">Entrate su più mesi o sull'anno ›</button>`,"secin",{short:"Entrate",ico:"entrata",peek:pv(M.entrate,"in","+")+`<small class="ps">${topCat(inItems,M.entrate,"nessuna entrata")}</small>`});
   const top=M.byCat.slice(0,9); const rest=M.byCat.slice(9); const items=(rest.length?[...top,{name:"Altre",speso:rest.reduce((a,c)=>a+c.speso,0)}]:top).map(c=>({name:c.name,col:c.name==="Altre"?"#9AA6B5":catColor(c.name),ico:c.name==="Altre"?"altro":catIco(c.name),v:c.speso}));
   let out=!items.length?`<div class="empty">${EMPTY_ART.chart}Nessuna uscita registrata in questo mese.</div>`:donutHTML(items,M.spese,"Uscite")+`<ul class="rows" style="margin-top:10px">${M.byCat.map(c=>expLi(c.name,ciSpan(c.name,`${esc(c.name)}<small>${Math.round(c.speso/M.spese*100)}% delle uscite · tocca per i movimenti</small>`),`<b class="amt out">−${fmtIT(c.speso)} €</b>`,"Spesa")).join("")}<li class="tot"><span>Totale uscite</span><b class="amt out">−${fmtIT(M.spese)} €</b></li></ul>`;
-  h+=sec("out","Uscite per categoria",monthLabel(R.month),out+`<button class="anpiu" data-t="out">Uscite su più mesi o sull'anno ›</button>`,"secout",{short:"Uscite",ico:"uscita",peek:pv(M.spese,"out","−")+`<small class="ps">${topCat(items,M.spese,"nessuna uscita")}</small>`});
+  if(items.length) hh.mese+=sec("out","Uscite per categoria",monthLabel(R.month),out+`<button class="anpiu" data-t="out">Uscite su più mesi o sull'anno ›</button>`,"secout",{short:"Uscite",ico:"uscita",peek:pv(M.spese,"out","−")+`<small class="ps">${topCat(items,M.spese,"nessuna uscita")}</small>`});
   let inv=!M.byCatInv.length?`<div class="empty">${EMPTY_ART.chart}Nessun versamento in questo mese.</div>`:`<ul class="rows">${M.byCatInv.map(c=>expLi(c.name,ciSpan(c.name,`${esc(c.name)}<small>versato, non una spesa · tocca per i movimenti</small>`),`<b class="amt inv">−${fmtIT(c.versato)} €</b>`,"Investimento")).join("")}<li class="tot"><span>Totale investito</span><b class="amt inv">−${fmtIT(M.investiti)} €</b></li></ul>`;
-  h+=sec("inv","Investimenti per categoria",monthLabel(R.month),inv,"",{short:"Investiti",ico:"trend",peek:pv(M.investiti,"inv","−")+`<small class="ps">${topCat(M.byCatInv.map(c=>({...c,v:c.versato})),M.investiti,"nessun versamento")}</small>`});
+  if(M.byCatInv.length) hInv=sec("inv","Investimenti per categoria",monthLabel(R.month),inv,"",{short:"Investiti",ico:"trend",peek:pv(M.investiti,"inv","−")+`<small class="ps">${topCat(M.byCatInv.map(c=>({...c,v:c.versato})),M.investiti,"nessun versamento")}</small>`});
 
+  hh.mese+=hIn+hInv+hCal+sec("anni","Mese per mese",msA.length<3?"ultimi 12 mesi":String(yearNow),`${barsSVG(series)}<div class="lg"><span><i style="background:#2FB27A"></i>Entrate</span><span><i style="background:#E4572E"></i>Uscite</span></div>`,"",{short:"Mese per mese",ico:"grafico",peek:`<b class="pv">${ms.length} mesi</b><small class="ps">entrate e uscite</small>`}); h="";
   // ===== 6. BUDGET =====
   const bOut=D.cats.filter(c=>c.tipo==="Spesa"&&c.budget>0).map(c=>{ const x=M.byCat.find(y=>y.name===c.name); return {...c,speso:x?x.speso:0}; }).sort((a,b)=>b.speso/b.budget-a.speso/a.budget);
   const bIn=D.cats.filter(c=>c.tipo==="Entrata"&&c.budget>0).map(c=>{ const x=M.byCatIn.find(y=>y.name===c.name); return {...c,incassato:x?x.incassato:0}; });
-  let bud=pianoHTML(D,M,curM).replace(/^<div class="card" id="pianoCard"><h3>Piano del mese<small>quanto investire, quanto resta<\/small><\/h3>/,'<div id="pianoCard"><h3 style="margin-top:0">Piano del mese<small>quanto investire, quanto resta</small></h3>');
-  bud+=`<h3 style="margin-top:14px">Budget per categoria<small>${monthLabel(R.month)}</small></h3><div style="margin:0 0 10px"><button class="btn" id="btnBudget" style="margin:0">✎ Modifica budget e obiettivi</button></div>`;
+  const piano=pianoHTML(D,M,curM).replace(/^<div class="card" id="pianoCard"><h3>Piano del mese<small>quanto investire, quanto resta<\/small><\/h3>/,'<div id="pianoCard">').replace(/<\/div>\s*$/,"</div>"); let bud="";
   if(!bOut.length&&!bIn.length) bud+=`<p class="fn">Nessun budget impostato.</p>`;
-  else bud+=`<ul class="rows">${bOut.map(c=>`<li>${ciSpan(c.name,`${esc(c.name)}<small>${fmt0(c.speso)} di ${fmt0(c.budget)} € · ${Math.round(c.speso/c.budget*100)}%${c.speso>c.budget?" · sopra il budget":""}</small><div class="bar"><i class="${c.speso>c.budget?"over":""}" style="width:${Math.min(100,c.speso/c.budget*100)}%"></i></div>`)}<b style="color:${c.speso>c.budget?"var(--warn)":"var(--ink)"}">${fmtIT(Math.max(0,c.budget-c.speso))} €<small style="display:block;text-align:right">${c.speso>c.budget?"sforato":"restano"}</small></b></li>`).join("")}
-    ${bIn.map(c=>`<li>${ciSpan(c.name,`${esc(c.name)}<small>obiettivo ${fmt0(c.budget)} € · ${Math.round(c.incassato/c.budget*100)}%</small><div class="bar"><i class="ok" style="width:${Math.min(100,c.incassato/c.budget*100)}%"></i></div>`)}<b class="amt in">+${fmtIT(c.incassato)} €</b></li>`).join("")}</ul>`;
+  else { const riga=c=>`<li>${ciSpan(c.name,`${esc(c.name)}<small>${fmt0(c.speso)} di ${fmt0(c.budget)} € · ${Math.round(c.speso/c.budget*100)}%${c.speso>c.budget?" · sopra il budget":""}</small><div class="bar"><i class="${c.speso>c.budget?"over":""}" style="width:${Math.min(100,c.speso/c.budget*100)}%"></i></div>`)}<b style="color:${c.speso>c.budget?"var(--warn)":"var(--ink)"}">${fmtIT(Math.max(0,c.budget-c.speso))} €<small style="display:block;text-align:right">${c.speso>c.budget?"sforato":"restano"}</small></b></li>`, usate=bOut.filter(c=>c.speso>.005), ferme=bOut.filter(c=>c.speso<=.005);
+    bud+=`<ul class="rows">${usate.map(riga).join("")}</ul>${ferme.length?`<details class="ferme"><summary>${ferme.length} senza spese questo mese</summary><ul class="rows">${ferme.map(riga).join("")}</ul></details>`:""}${bIn.length?`<h3 style="margin:16px 0 0">Entrate attese</h3><ul class="rows">${bIn.map(c=>`<li>${ciSpan(c.name,`${esc(c.name)}<small>obiettivo ${fmt0(c.budget)} € · ${Math.round(c.incassato/c.budget*100)}%</small><div class="bar"><i class="ok" style="width:${Math.min(100,c.incassato/c.budget*100)}%"></i></div>`)}<b class="amt in">+${fmtIT(c.incassato)} €</b></li>`).join("")}</ul>`:""}`; }
   const bTot=bOut.reduce((a,c)=>a+c.budget,0), bSp=bOut.reduce((a,c)=>a+c.speso,0), bPct=bTot?Math.round(bSp/bTot*100):0, nOver=bOut.filter(c=>c.speso>c.budget).length;
-  h+=sec("budget","Budget e piano","",bud,"",{short:"Budget",ico:"bersaglio",
-    peek:(bTot?`<b class="pv ${bSp>bTot?"down":""}"><span class="cnt" data-v="${bPct}" data-s="%">${bPct}%</span></b><div class="prg"><i class="${bSp>bTot?"over":""}" style="width:${Math.min(100,bPct)}%"></i></div><small class="ps">${fmt0(bSp)} di ${fmt0(bTot)} €${nOver?` · ${nOver} sopra budget`:""}</small>`:`<b class="pv">—</b><small class="ps">nessun budget impostato</small>`)});
-  // tessere di azione: FIRE (apre la scheda) e report PDF
-  const fx=(()=>{ try{ const f=fireDefaults(); const rr=realRate(f.rate,f.infl), target=f.spesa*12/(f.swr/100), y=yearsTo(f.cap,f.pac,rr,target); return {y,target,pct:target>0?Math.min(100,Math.round(f.cap/target*100)):0}; }catch(e){ return null; } })();
-  h+=`<div class="tiles">${fx?`<div class="tile act" id="tileFire" style="--sc:#F0A030"><h4><i>${svgG("fiamma")}</i>FIRE</h4><b class="pv">${fx.y!=null?fx.y.toFixed(1).replace(".",",")+" anni":"oltre 100 anni"}</b><div class="prg"><i style="width:${fx.pct}%"></i></div><small class="ps">${fx.pct}% dell'obiettivo di ${fmt0(fx.target)} €</small></div>`:""}<div class="tile act" id="btnReport" style="--sc:#8E5BD9"><h4><i>${svgG("documento")}</i>Report PDF</h4><b class="pv">Genera</b><small class="ps">patrimonio, spese, trend e FIRE del mese chiuso</small></div><div class="tile act" id="tileRec" style="--sc:#0E9AB0"><h4><i>${svgG("bilancia")}</i>Riconcilia</h4><b class="pv">Estratto conto</b><small class="ps">confronta il PDF della banca con Excel e aggiungi ciò che manca</small></div><div class="tile act wide wrt" id="tileWrapped"><h4><i>${svgG("trofeo")}</i>Wrapped</h4><b class="pv">Il vostro ${today().getFullYear()}</b><small class="ps">dove sono andati i soldi, il mese migliore, i record</small></div></div>`;
+  bud=(bTot?`<div class="budtot"><b class="${bSp>bTot?"amt out":""}">${fmt0(Math.abs(bTot-bSp))} €</b><span>${bSp>bTot?"oltre il budget":"ancora da spendere"} · ${fmt0(bSp)} di ${fmt0(bTot)} €</span><div class="bar"><i class="${bSp>bTot?"over":""}" style="width:${Math.min(100,bPct)}%"></i></div></div>`:"")+bud+`<button class="btn" id="btnBudget" style="width:100%;margin:12px 0 0">${ig("modifica")}Modifica budget</button>`;
+  if(piano) hh.bud+=sec("piano","Piano del mese","quanto investire",piano,"",{short:"Piano",ico:"bilancia",peek:`<b class="pv">Piano</b><small class="ps">quanto investire, quanto resta</small>`});
+  hh.bud=sec("budget","Budget per categoria",monthLabel(R.month),bud,"",{short:"Budget",ico:"bersaglio",
+    peek:(bTot?`<b class="pv ${bSp>bTot?"down":""}"><span class="cnt" data-v="${bPct}" data-s="%">${bPct}%</span></b><div class="prg"><i class="${bSp>bTot?"over":""}" style="width:${Math.min(100,bPct)}%"></i></div><small class="ps">${fmt0(bSp)} di ${fmt0(bTot)} €${nOver?` · ${nOver} sopra budget`:""}</small>`:`<b class="pv">—</b><small class="ps">nessun budget impostato</small>`)})+hh.bud; h="";
+  h=anaHTML(D)+cityHTML()+`<div class="tiles">${[["btnReport","documento","Report PDF","Mese o anno intero","#8E5BD9"],["tileRec","bilancia","Estratto conto","Confronta con Trade","#0E9AB0"],["tileWrapped","stella","Wrapped","Il vostro "+yearNow,"#D6469A"],["tilePrz","trend","Aggiorna valori","ETF, cripto, pensione","#1F6FD0"]].map(([id,i,t,d,c])=>`<button class="tile act tlb" id="${id}" style="--sc:${c}"><h4><i>${svgG(i)}</i></h4><b>${t}</b><small class="ps">${d}</small></button>`).join("")}</div>`;
   // ===== 7. TRASFERTE SIEMENS (in fondo) =====
   if(D.trasferte.righe){ const T=D.trasferte, m=R.month, allR=S.cache.rows, mL=monthLabel(m).toLowerCase();
     // vista del mese scelto in alto: spese, rimborsi e carta Amex Siemens di quel mese; il saldo resta quello di oggi
@@ -4448,7 +4550,7 @@ function renderRp(){
     const esito=T.saldo>0.005?`<li class="tot"><span>Da farsi rimborsare<small>ad oggi, spese non ancora accreditate da Siemens</small></span><b>${fmtIT(T.credito)} €</b></li>`
       :T.eccesso>0.005?`<li class="tot"><span>Rimborsato in più<small>ad oggi, pagamenti oltre le spese registrate</small></span><b class="up">+${fmtIT(T.eccesso)} €</b></li>`
       :`<li class="tot"><span>Tutto rimborsato<small>ad oggi spese e pagamenti si compensano</small></span><b>0,00 €</b></li>`;
-    h+=`<div class="card trcard"><h3 class="trh"><img src="siemens-logo.png" alt="Siemens" onerror="this.replaceWith('Siemens')"><span>Trasferte</span><small class="trm">${monthLabel(m)}</small></h3>
+    h+=`<div class="card trcard" data-sec="trasf"><h3 class="trh"><img src="siemens-logo.png" alt="Siemens" onerror="this.replaceWith('Siemens')"><span>Trasferte</span><small class="trm">${monthLabel(m)}</small></h3>
     <div class="trk"><div><small>Spese</small><b>${speseM>0.005?"−"+fmtIT(speseM):"0,00"} €</b></div><div><small>Rimborsi</small><b class="${rimbM>0.005?"up":""}">${rimbM>0.005?"+"+fmtIT(rimbM):"0,00"} €</b></div><div><small>Su carta</small><b>${Math.abs(cm)>0.005?fmtIT(cm):"0,00"} €</b></div></div>
     ${Math.abs(cm)>0.005?`<p class="trn">${logo(CONTO_TRASFERTE)}Spese di ${mL} sulla Amex Siemens: ${paid?"addebitate":"saranno addebitate"} su Trade il <b>${dateIT(due)}</b>.</p>`:""}
     ${tM.length?`<ul class="rows">${tM.map(r=>`<li><span>${esc(r.desc)}<small>${dateIT(fromISO(r.d))} · ${logo(r.conto)}${esc(lbl(r.conto))}</small></span><b class="${r.imp>0?"up":""}">${r.imp>0?"+":""}${fmtIT(r.imp)} €</b></li>`).join("")}</ul>`:`<p class="trn">Nessuna spesa o rimborso di trasferta a ${mL}.</p>`}
@@ -4457,34 +4559,36 @@ function renderRp(){
     ${T.credito>0.005?`<button class="btn" id="btnRimborso" style="width:100%;margin-top:10px">Registra rimborso di ${fmtIT(T.credito)} €</button>`:""}
     <p style="font-size:12.5px;color:var(--ink-2);margin:8px 0 0">${T.eccesso>0.005?`Hai registrato più pagamenti di quante spese di trasferta. Se uno è un'indennità o altro che non è un rimborso, in Excel cambia la categoria in Stipendio Emi; se invece mancano delle spese, registrale come Trasferte.`:`Non entra nelle spese del mese né nel patrimonio: l'uscita è compensata dal rimborso. L'indennità di trasferta va registrata a parte come Stipendio Emi, perché è reddito e non un rimborso.`}</p></div>`; }
 
-  body.innerHTML=`<div class="ptr ${R.loading?"on":""}"><span><i class="spin"></i>Aggiorno da Excel…</span></div>`+h; body.classList.toggle("quieto",!!R.quiet);
+  hh.str+=h;
+  body.innerHTML=`<div class="ptr ${R.loading?"on":""}"><span><i class="spin"></i>Aggiorno da Excel…</span></div>`+testa+avvisi+hh[TAB]; body.classList.toggle("quieto",!!R.quiet);
   stagger(body,":scope>.card,:scope>.tiles"); if(!R.quiet) animateCounts(body); bindExp(body);
-  const tf=$("tileFire"); if(tf) tf.onclick=()=>goTab("fire");
+  $("rpTabs").onclick=e=>{ const b=e.target.closest("button"); if(!b||b.dataset.t===TAB) return; haptic("nav"); const da=RPT.findIndex(t=>t[0]===TAB), a=RPT.findIndex(t=>t[0]===b.dataset.t); S.rpTab=b.dataset.t; save(); $("sheetRp").scrollTop=0; renderRp(); segDa($("rpTabs"),da,a); swapIn($("rpBody"),a>da?1:-1,".rphead,.ptr"); };
+  body.querySelectorAll(".bntg").forEach(b=>b.onclick=()=>beniToggle(b.dataset.k)); bindCasa();
+  body.querySelectorAll(".kpi>div[data-sec]").forEach(d=>d.onclick=()=>rpSez(d.dataset.sec)); { const v=$("vuotoP"); if(v) v.onclick=()=>$("mPrev").click(); } { const z=$("tilePrz"); if(z) z.onclick=openPrezzi; }
+  { const t=$("trSeg"); if(t) t.onclick=e=>{ const b=e.target.closest("button"); if(!b||b.classList.contains("on")) return; haptic("tick"); S.rpGraf=b.dataset.v; save(); const ks=["patCard","compCard","linesCard"]; t.style.setProperty("--k",ks.indexOf(b.dataset.v)); t.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); const c=t.parentElement.querySelector(".pat"); c.replaceWith(Object.assign(document.createElement("div"),{className:"pat",id:b.dataset.v})); disegnaGraf(D); }; }
   const tw=$("tileWrapped"); if(tw) tw.onclick=openWrapped;
-  const tr=$("tileRec"); if(tr) tr.onclick=openRec; bindLost(); bindMiss(); if($("anaC")) $("anaC").onclick=()=>openAna({tipo:"out",by:"cat",view:"list"}); body.querySelectorAll(".anpiu").forEach(b=>b.onclick=()=>openAna({tipo:b.dataset.t,by:"cat",view:"list"})); if($("cityC")){ if(R.gl3) CITY.mount(); else setTimeout(()=>{ R.gl3=true; if($("cityHost")) CITY.mount(); },900); $("cityC").onclick=()=>{ if(!R.gl3){ R.gl3=true; CITY.mount(); } CITY.open(); }; } if($("rpRec")) $("rpRec").onclick=()=>{ haptic("pop"); openRec(); };
+  const tr=$("tileRec"); if(tr) tr.onclick=openRec; bindLost(); bindMiss(); if($("anaC")) $("anaC").onclick=()=>openAna({tipo:"out",by:"cat",view:"list"}); body.querySelectorAll(".anpiu").forEach(b=>b.onclick=()=>openAna({tipo:b.dataset.t,by:"cat",view:"list"})); if($("cityC")){ if(R.gl3) CITY.mount(); else setTimeout(()=>{ R.gl3=true; if($("cityHost")) CITY.mount(); },900); $("cityC").onclick=()=>{ if(!R.gl3){ R.gl3=true; CITY.mount(); } CITY.open(); }; }
   body.querySelectorAll(".card.sec").forEach(c=>{ const k=c.dataset.sec, hd=c.querySelector(":scope>h3.sh");
     const tog=()=>{ haptic(c.classList.contains("closed")?"pop":"close"); flipLayout(body,()=>{ c.classList.toggle("closed"); S.rpSec=S.rpSec||{}; if(c.classList.contains("closed")) S.rpSec[k]=true; else delete S.rpSec[k]; },c); save(); };
     hd.onclick=e=>{ e.stopPropagation(); tog(); }; c.onclick=()=>{ if(c.classList.contains("closed")) tog(); }; });
-  $("rpToggleAll").onclick=()=>{ haptic(); const cards=[...body.querySelectorAll(".card.sec")]; const close=!cards.every(c=>c.classList.contains("closed")); flipLayout(body,()=>{ S.rpSec={}; cards.forEach(c=>{ c.classList.toggle("closed",close); if(close) S.rpSec[c.dataset.sec]=true; }); $("rpToggleAll").textContent=close?"Espandi tutto":"Comprimi tutto"; }); save(); };
   { const cc=body.querySelector('.card[data-sec="compo"]'); if(cc&&cc.querySelector(".donutwrap")) bindDonut(cc.querySelector(".donutwrap"),compItems,compTot,"Patrimonio",
-      i=>cc.querySelector(`.rows li[data-k="${compItems[i].name==="Liquidità"?"liq":"ass"}"]`));
+      i=>cc.querySelector(`.rows li[data-k="${compItems[i].name==="Liquidità"?"liq":/^(Casa|Orologi)/.test(compItems[i].name)?"-":"ass"}"]`));
     const rowOf=(c,name)=>[...c.querySelectorAll(".rows li.exp")].find(li=>li.dataset.cat===name)||(name==="Altre"?c.querySelector(".rows li.tot"):null);
     const oc=body.querySelector('.card[data-sec="out"]'); if(oc&&oc.querySelector(".donutwrap")) bindDonut(oc.querySelector(".donutwrap"),items,M.spese,"Uscite",i=>rowOf(oc,items[i].name));
     const ic=body.querySelector('.card[data-sec="in"]'); if(ic&&ic.querySelector(".donutwrap")) bindDonut(ic.querySelector(".donutwrap"),inItems,M.entrate,"Entrate",i=>rowOf(ic,inItems[i].name)); }
-  if(D.storico.length>=2){ const pc=$("patCard"); if(pc) pc._bound=false; const oggi=dateISO(today()); const last=D.storico[D.storico.length-1];
-    initPat(last.d<oggi?[...D.storico,{d:oggi,v:D.patrimonio,now:true}]:D.storico); initComp(); initLines(); }
-  body.querySelectorAll(".trmesi li[data-m]").forEach(li=>li.onclick=()=>{ if(li.dataset.m===R.month) return; haptic("tick"); const dir=li.dataset.m<R.month?-1:1; R.month=li.dataset.m; R.monthPicked=li.dataset.m!==dateISO(today()).slice(0,7); renderRp(); swapIn($("rpBody"),dir,".mbar,.ptr"); const c=$("rpBody").querySelector(".trcard"); if(c) c.scrollIntoView({block:"start",behavior:"smooth"}); });
+  disegnaGraf(D);
+  body.querySelectorAll(".trmesi li[data-m]").forEach(li=>li.onclick=()=>{ if(li.dataset.m===R.month) return; haptic("tick"); const dir=li.dataset.m<R.month?-1:1; R.month=li.dataset.m; R.monthPicked=li.dataset.m!==dateISO(today()).slice(0,7); renderRp(); swapIn($("rpBody"),dir,".rphead,.ptr"); const c=$("rpBody").querySelector(".trcard"); if(c) c.scrollIntoView({block:"start",behavior:"smooth"}); });
   bindInsights(body,INS);
   const br=$("btnReport"); if(br) br.onclick=openReport;
   const bri=$("btnRimborso"); if(bri) bri.onclick=()=>{ $("sheetRp").classList.remove("open");
     F.desc="Rimborso nota spese"; $("desc").value=F.desc; F.cat=CAT_TRASFERTE; { const lc=D.trasferte.rimborsi[0]; F.conto=lc&&CONTI.includes(lc.conto)?lc.conto:"Trade"; } F.sign=1; F.amt=fmtIT(D.trasferte.credito);
     render(); toast("Controlla l'importo: l'indennità va registrata a parte come Stipendio Emi"); };
-  $("rpRefresh").onclick=()=>{ haptic(); doRefresh(true); };
+  if($("rpRefresh")) $("rpRefresh").onclick=()=>{ haptic(); doRefresh(true); };
   const bp=$("btnPacOpen"); if(bp) bp.onclick=openPac;
   const bz=$("btnPrezziOpen"); if(bz) bz.onclick=openPrezzi;
   const bb=$("btnBudget"); if(bb) bb.onclick=openBudget;
   bindPiano(body,D,curM); bindCal(body,D); bindBars(body);
-  const goM=(dir,fn)=>{ haptic(); fn(); renderRp(); swapIn($("rpBody"),dir,".mbar,.ptr"); };
+  const goM=(dir,fn)=>{ haptic(); fn(); renderRp(); swapIn($("rpBody"),dir,".rphead,.ptr"); };
   $("mPrev").onclick=()=>goM(-1,()=>{ R.monthPicked=true; R.month=shiftMonth(R.month,-1); });
   $("mNext").onclick=()=>{ if(isCur) return; goM(1,()=>{ R.monthPicked=true; R.month=shiftMonth(R.month,1); }); };
   const mn=$("mNow"); if(mn) mn.onclick=()=>goM(1,()=>{ R.monthPicked=false; });
@@ -4617,7 +4721,7 @@ function buildWrapped(year){
   spese.forEach(r=>{ wdT[fromISO(r.d).getDay()]+=Math.abs(r.imp); });
   for(let d=new Date(+year,0,1), end=fromISO(oggi<`${year}-12-31`?oggi:`${year}-12-31`); d<=end; d.setDate(d.getDate()+1)) wdN[d.getDay()]++;
   const wdAvg=wdT.map((t,i)=>wdN[i]?t/wdN[i]:0), wdMax=wdAvg.indexOf(Math.max(...wdAvg));
-  const growth=D.inizioAnno!=null?D.patrimonio-D.inizioAnno:null;
+  const growth=D.inizioTot!=null?D.totale-D.inizioTot:null;
   const mL=m=>MESI[+m.slice(5,7)-1], cnt=(v,d)=>`<span class="cnt" data-v="${Math.abs(v)}"${d?` data-d="${d}"`:""}>${fmt0(Math.abs(v))}</span>`;
   const it=(k,h)=>`<div class="wi" style="--i:${k}">${h}</div>`;
   const BG={viola:"radial-gradient(circle at 20% 10%,#8A55D6 0%,#3B2A86 45%,#0B0E1A 100%)",blu:"radial-gradient(circle at 80% 15%,#2F6FD6 0%,#13336B 48%,#060B16 100%)",
@@ -4644,7 +4748,7 @@ function buildWrapped(year){
   W.push({bg:BG.viola,html:it(0,`<div class="weye">Il giorno più caro</div>`)+it(1,`<div class="wbig2">Il ${GIORNI[wdMax]}</div><div class="wlead">in media <b>${fmt0(wdAvg[wdMax])}&nbsp;€</b> di spese</div>`)
     +it(2,`<div class="wweek">${ord.map(i=>`<span class="${i===wdMax?"on":""}"><i style="--h:${Math.max(4,wdAvg[i]/wmx*90).toFixed(0)}px"></i><small>${GIORNI[i].slice(0,3)}</small></span>`).join("")}</div>`)});
   if(growth!=null||invest>0) W.push({bg:BG.verde,html:it(0,`<div class="weye">Il patrimonio</div>`)+(growth!=null?it(1,`<div class="wlead">Da gennaio a oggi</div><div class="wnum ${growth>=0?"in":"out"}">${growth>=0?"+":"−"}${cnt(growth)}&nbsp;€</div>`):"")
-    +it(2,`<div class="wlead">Investiti nell'anno</div><div class="wbig2">${fmt0(invest)}&nbsp;€</div>`)+it(3,`<div class="wpill">patrimonio di oggi: <b>${fmt0(D.patrimonio)}&nbsp;€</b></div>`)});
+    +it(2,`<div class="wlead">Investiti nell'anno</div><div class="wbig2">${fmt0(invest)}&nbsp;€</div>`)+it(3,`<div class="wpill">patrimonio di oggi: <b>${fmt0(D.totale)}&nbsp;€</b></div>`)});
   W.push({bg:BG.blu,html:it(0,`<div class="weye">Il vostro ${year} in breve</div>`)+it(1,`<div class="wgrid"><div><small>Entrate</small><b>${fmt0(inn)}&nbsp;€</b></div><div><small>Uscite</small><b>${fmt0(out)}&nbsp;€</b></div><div><small>Risparmio</small><b>${rate}%</b></div><div><small>Movimenti</small><b>${rows.length}</b></div></div>`)
     +it(2,`<div class="wlead" style="margin-top:14px">Grazie per aver tenuto i conti insieme.<br>Al prossimo anno, Famiglia <i>Quinto</i>.</div>`)});
   return W.map(x=>({...x,kind:"w",dur:6500}));
@@ -4734,8 +4838,8 @@ function openBudget(){
   openSheet("sheetBudget");
   $("btnBudgetSave").onclick=()=>{ S.budget=S.budget||{}; let n=0;
     cats.forEach((c,i)=>{ const v=numIT($("bd_"+i).value); if(Math.abs(v-c.budget)<0.005) delete S.budget[c.name]; else { S.budget[c.name]=Math.round(v*100)/100; n++; } });
-    save(); $("sheetBudget").classList.remove("open"); renderRp(); toast(n?`${n} budget personalizzati nell'app`:"Budget uguali a Excel"); };
-  $("btnBudgetReset").onclick=()=>{ S.budget={}; save(); $("sheetBudget").classList.remove("open"); renderRp(); toast("Budget ripristinati da Excel"); };
+    save(); chiudiFoglio("sheetBudget"); renderRp(); toast(n?`${n} budget personalizzati nell'app`:"Budget uguali a Excel"); };
+  $("btnBudgetReset").onclick=()=>{ S.budget={}; save(); chiudiFoglio("sheetBudget"); renderRp(); toast("Budget ripristinati da Excel"); };
 }
 function numIT(v){ const n=parseFloat(String(v||"").trim().replace(/\./g,"").replace(",",".")); return isNaN(n)?0:n; }
 // ---------- aggiorna valori asset ----------
@@ -4898,16 +5002,16 @@ function navHTML(active){
 function paintNav(active){
   const h=$("hdr"); if(!h) return;
   if(!h.dataset.built){ h.innerHTML=`<button class="ic" data-set aria-label="Impostazioni">${NAV_ICONS.set}</button>`+navHTML(active||"main")+
-      `<button class="ic" data-eye aria-label="Nascondi importi">${NAV_ICONS.eye}</button><button class="ic badge" data-log aria-label="Inviati">${NAV_ICONS.log}<span class="n" id="logN" hidden>0</span></button>`;
+      `<button class="ic" data-eye aria-label="Nascondi importi">${NAV_ICONS.eye}</button><button class="ic badge" data-tutto aria-label="Tutte le funzioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${GLYPH.altro}</svg><span class="n" id="logN" hidden>!</span></button>`;
     h.querySelector(".navmini").insertAdjacentHTML("afterbegin",'<i class="ind"></i>');
     h.dataset.built="1";
     h.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goTab(b.dataset.go));
     h.querySelector("[data-set]").onclick=()=>{ haptic("nav"); LUCE.sect("set"); renderSettings(); openSheet("sheetSettings"); setActiveNav("set"); };
-    h.querySelector("[data-log]").onclick=()=>{ haptic("nav"); LUCE.sect("log"); renderLog(); openSheet("sheetLog"); setActiveNav("log"); };
+    h.querySelector("[data-tutto]").onclick=()=>openTutto();
     h.querySelector("[data-eye]").onclick=toggleBlur;
   }
   applyBlur();
-  const n=$("logN"); if(n){ n.hidden=!S.log.length; n.textContent=S.log.length; }
+  const n=$("logN"); if(n) n.hidden=!logMissing().length;
   if(active) setActiveNav(active);
 }
 function setActiveNav(active){
@@ -4921,12 +5025,17 @@ function setActiveNav(active){
     else { ind.style.height=""; ind.style.width=b.offsetWidth+"px"; ind.style.transform=`translateX(${b.offsetLeft}px)`; } };
   place(); requestAnimationFrame(place);
 }
-const SHEETS=["sheetRec","sheetRp","sheetMv","sheetFire","sheetLog","sheetSettings","sheetPac","sheetRep","sheetPrezzi","sheetBudget"];
-function openSheet(id){
+const SHEETS=["sheetRec","sheetRp","sheetMv","sheetFire","sheetLog","sheetSettings","sheetPac","sheetRep","sheetPrezzi","sheetBudget","sheetBeni"];
+function openSheet(id,torna){
   const target=$(id); if(!target) return;
+  if(SUB.has(id)){ const m=["sheetRp","sheetMv","sheetFire"].find(x=>$(x).classList.contains("open")); if(m) DA={id:m,y:$(m).scrollTop}; else if(!SHEETS.some(x=>$(x)&&$(x).classList.contains("open"))) DA=null; } else DA=null;
   SHEETS.forEach(sid=>{ const el=$(sid); if(!el||sid===id) return; if(el.classList.contains("open")){ el.classList.remove("open"); el.classList.add("leaving"); setTimeout(()=>el.classList.remove("leaving"),340); } });
-  target.scrollTop=0; target.classList.add("open");
+  target.scrollTop=torna||0; target.classList.add("open");
 }
+// schermate secondarie: "Chiudi" riporta dove eri, alla stessa altezza
+const SUB=new Set(["sheetRec","sheetLog","sheetSettings","sheetPac","sheetRep","sheetPrezzi","sheetBudget","sheetBeni"]); let DA=null;
+function chiudiFoglio(id){ const d=DA; DA=null; if(SUB.has(id)&&d&&$(d.id)){ openSheet(d.id,d.y); setActiveNav(d.id==="sheetRp"?"rp":d.id==="sheetMv"?"mv":"fire"); if(d.id==="sheetRp"){ quietRp(); $("sheetRp").scrollTop=d.y; } return true; }
+  const el=$(id); if(el) el.classList.remove("open"); if(!SHEETS.some(s=>$(s)&&$(s).classList.contains("open"))){ setActiveNav("main"); setTimeout(()=>codaNext(false),320); } return false; }
 window.addEventListener("resize",()=>{ if($("sheetMv")&&$("sheetMv").classList.contains("open")&&S.cache) renderMvBar(); const on=$("hdr")&&$("hdr").querySelector(".navmini button.on"); if(on) setActiveNav(on.dataset.go); });
 
 // ---------- finiture: splash, feedback aptico, numeri animati, gesti ----------
@@ -5043,9 +5152,65 @@ const EMPTY_ART={
   pw.addEventListener("touchend",e=>{ const t=e.changedTouches[0]; pw.style.transition=""; pw.style.transform=""; if(y0!=null&&t&&t.clientY-y0>70){ haptic("close"); closePad(); } y0=null; },{passive:true}); })();
 
 // ---------- navigazione tra i fogli ----------
+// ================= TUTTO: ogni funzione in un posto solo, con la ricerca =================
+function openSettings(g){ haptic("nav"); LUCE.sect("set"); renderSettings(); openSheet("sheetSettings"); setActiveNav("set"); if(g) setGruppo(g,true); }
+function openLog(){ LUCE.sect("log"); renderLog(); openSheet("sheetLog"); setActiveNav("log"); }
+const conDati=f=>()=>{ if(!S.cache) return toast(S.share?"Apri prima il Riepilogo per leggere Excel":"Manca il collegamento a Excel: aggiungilo in Impostazioni",true); f(); };
+const FUNZ=[
+ ["Ogni giorno",[
+  ["nuovo","Nuova spesa","modifica","#2F6BFF","registra entrata movimento aggiungi",()=>goTab("main")],
+  ["ripeti","Ripeti","scambio","#0E9AB0","ricorrente uguale mutuo netflix",()=>{ goTab("main"); $("ripBtn").click(); }],
+  ["cerca","Cerca","lente","#8A55D6","trova movimento negozio",()=>openSearch("")],
+  ["inviati","Inviati","uscita","#56687D","registrati oggi elenco errore excel reinvia modifica elimina",openLog]]],
+ ["Patrimonio",[
+  ["pat","Patrimonio","banca","#2F6FD6","capitale totale liquidità conti saldo quanto ho",conDati(()=>rpVai("pat"))],
+  ["casa","Casa e orologi","casa","#E4577A","immobile immobiliare mutuo residuo orologio beni valore",conDati(openBeni)],
+  ["prezzi","Aggiorna valori","trend","#1F9E62","prezzi bitcoin etf pensione allianz cripto quotazione",conDati(openPrezzi)],
+  ["pac","Quote da Trade","entrata","#3AA0FF","pac quantità investimenti screenshot",conDati(openPac)],
+  ["graf","Andamento","grafico","#8E5BD9","grafico storico crescita tempo",conDati(()=>rpVai("pat","trend"))],
+  ["fire","FIRE","fiamma","#F0A030","pensione indipendenza proiezione previsione",conDati(()=>goTab("fire"))]]],
+ ["Spese e analisi",[
+  ["mese","Il mese","bilancia","#17A2B8","entrate uscite risparmio mensile riepilogo",conDati(()=>rpVai("mese"))],
+  ["cal","Calendario","calendario","#E25A32","giorni giorno spese calore",conDati(()=>rpVai("mese","cal"))],
+  ["budget","Budget","bersaglio","#F2A93B","limite restano sforato",conDati(()=>rpVai("bud"))],
+  ["budmod","Cambia budget","modifica","#C9930A","modifica obiettivi limite categoria",conDati(openBudget)],
+  ["ana","Per categoria","torta","#D6469A","analisi tipologia aggregato anno uscite entrate confronto",conDati(()=>openAna({tipo:"out",by:"cat",view:"list"}))],
+  ["tre","Anno in 3D","cubo","#5B5BD6","colonne spettacolo",conDati(()=>{ rpVai("str"); setTimeout(()=>{ const c=$("cityC"); if(c) c.click(); },420); })],
+  ["storie","Storie","stella","#EE2A7B","mese racconto",conDati(()=>goTab("stories"))],
+  ["wrap","Wrapped","trofeo","#8B5CF6","anno riassunto",conDati(openWrapped)]]],
+ ["Documenti e controlli",[
+  ["report","Report PDF","documento","#8E5BD9","esporta stampa annuale mensile condividi",conDati(()=>{ rpVai("str"); openReport(); })],
+  ["rec","Estratto conto","bilancia","#0E9AB0","riconcilia trade pdf confronta manca",conDati(openRec)],
+  ["tras","Trasferte","valigetta","#009999","siemens rimborso nota spese amex lavoro",conDati(()=>rpVai("str","trasf"))]]],
+ ["Impostazioni",[
+  ["s_look","Aspetto e foto","cura","#B84FC2","tema scuro chiaro colore sfondo suoni vibrazione",()=>openSettings("look")],
+  ["s_lock","Face ID","scudo","#0B8A4B","blocco sicurezza privacy",()=>openSettings("lock")],
+  ["s_reg","Registrazione","microfono","#E4572E","conto predefinito scontrini chiave claude whatsapp dettatura ricorrenze",()=>openSettings("reg")],
+  ["s_pay","Apple Pay e Siri","carta","#39424F","automazione comandi pagamento",()=>openSettings("pay")],
+  ["s_wdg","Widget","cell","#2F6BFF","home schermata scriptable",()=>openSettings("wdg")],
+  ["s_bak","Backup","scatola","#7C8899","memoria copia importa azzera telefono",()=>openSettings("bak")],
+  ["s_xl","Collegamenti","tag","#1F9E62","excel make relay webhook onedrive",()=>openSettings("xl")]]]];
+const FZ={}; FUNZ.forEach(([g,l])=>l.forEach(f=>FZ[f[0]]={id:f[0],n:f[1],i:f[2],c:f[3],k:norm(f[1]+" "+f[4]),g,f:f[5]}));
+function fzCerca(q){ const t=norm(q).split(/\s+/).filter(x=>x.length>2); return t.length?Object.values(FZ).filter(f=>t.every(x=>f.k.split(" ").some(w=>w.startsWith(x)))).sort((a,b)=>norm(b.n).startsWith(t[0])-norm(a.n).startsWith(t[0])):[]; }
+const fzRiga=f=>`<button class="fzr" data-fz="${f.id}">${gi(f.i,f.c,"sm")}<span><b>${f.n}</b><small>${f.g}</small></span><em>›</em></button>`;
+function fzTap(e){ const b=e.target.closest("[data-fz]"); if(!b) return; haptic("pop"); $("srQ").blur(); $("tuQ").blur(); ["srch","tutto"].forEach(id=>{ const o=$(id); o.classList.remove("open"); o.setAttribute("aria-hidden","true"); }); FZ[b.dataset.fz].f(); }
+function renderTutto(){ const q=$("tuQ").value.trim(), b=$("tuBody"), nm=logMissing().length; b.onclick=fzTap;
+  if(q){ const r=fzCerca(q); b.innerHTML=(r.length?`<div class="fzl">${r.map(fzRiga).join("")}</div>`:q.length>2?`<p class="srhint">Nessuna funzione con questo nome.</p>`:"")+`<button class="btn" id="tuMv" style="width:100%">Cerca “${esc(q)}” nei movimenti</button>`; $("tuMv").onclick=e=>{ e.stopPropagation(); closeTutto(); openSearch(q); }; return; }
+  b.innerHTML=FUNZ.map(([g,l])=>`<h3 class="fzh">${g}</h3><div class="fzg">${l.map(f=>`<button data-fz="${f[0]}" style="--cc:${f[3]}">${gi(f[2],f[3])}<span>${f[1]}</span>${f[0]==="inviati"&&nm?`<em>${nm}</em>`:""}</button>`).join("")}</div>`).join(""); }
+function openTutto(){ const o=$("tutto"); haptic("pop"); $("tuQ").value=""; renderTutto(); $("tuBody").scrollTop=0; o.classList.add("open"); o.setAttribute("aria-hidden","false");
+  if(!reducedMotion()) $("tuBody").querySelectorAll(".fzg button").forEach((b,i)=>b.animate([{opacity:0,transform:"translateY(16px) scale(.9)"},{opacity:1,transform:"none"}],{duration:360,delay:Math.min(i*13,260),easing:EASE,fill:"backwards"})); }
+function closeTutto(){ const o=$("tutto"); if(!o.classList.contains("open")) return; haptic("close"); $("tuQ").blur(); o.classList.remove("open"); o.setAttribute("aria-hidden","true"); }
+$("tuClose").onclick=closeTutto; $("tuQ").oninput=renderTutto; $("tuQ").onkeydown=e=>{ if(e.key==="Enter") e.target.blur(); };
+// Impostazioni in sette gruppi chiusi: si apre solo quello che serve
+const SGR=[["look","Aspetto e foto","cura","#B84FC2","Tema, colori, foto, suoni",["themeSel","famIn","picIn","fxSel"]],["lock","Face ID","scudo","#0B8A4B","Blocca l'app quando la chiudi",["lockOn"]],["reg","Registrazione","microfono","#E4572E","Conto predefinito, scontrini, ricorrenze",["defConto","aiKey","rulesField","wa","*Dettatura"]],["pay","Apple Pay e Siri","carta","#56687D","Registra da solo quando paghi",["codaInfo"]],["wdg","Widget","cell","#2F6BFF","L'app sulla schermata Home",["wdgHide"]],["bak","Backup","scatola","#7C8899","Passa tutto su un altro telefono",["bak"]],["xl","Collegamenti a Excel","tag","#1F9E62","Già a posto: toccali solo se serve",["hook","xlPath","share","pac","dateFmt","imp"]]];
+(()=>{ const sh=$("sheetSettings"), prima=[...sh.querySelectorAll(":scope>.field")]; SGR.forEach(([k,n,i,c,d,ids])=>{ const g=document.createElement("section"); g.className="sgr"; g.dataset.g=k; g.innerHTML=`<button class="sgh" aria-expanded="false">${gi(i,c)}<span><b>${n}</b><small>${d}</small></span><em class="chev">›</em></button><div class="sgb"></div>`; const b=g.lastElementChild;
+    ids.forEach(id=>{ const f=id[0]==="*"?prima.find(x=>{ const l=x.querySelector("label"); return l&&l.textContent.trim()===id.slice(1); }):($(id)&&$(id).closest(".field")); if(f) b.appendChild(f); }); sh.appendChild(g); g.firstElementChild.onclick=()=>{ haptic(g.classList.contains("open")?"close":"pop"); setGruppo(g.classList.contains("open")?null:k); }; });
+  const v=sh.querySelector(":scope>.field"); if(v) sh.appendChild(v); })();
+function setGruppo(k,vai){ document.querySelectorAll("#sheetSettings .sgr").forEach(g=>{ const on=g.dataset.g===k; g.classList.toggle("open",on); g.firstElementChild.setAttribute("aria-expanded",on); }); if(k){ const g=document.querySelector(`#sheetSettings .sgr[data-g="${k}"]`), s=$("sheetSettings"); setTimeout(()=>{ const hd=s.querySelector(".top").getBoundingClientRect().bottom; s.scrollTo({top:s.scrollTop+g.getBoundingClientRect().top-hd-8,behavior:vai||reducedMotion()?"auto":"smooth"}); },vai?30:60); } }
+
 function goTab(t){
   haptic("nav"); navLuce(t); setActiveNav(t);
-  if(t==="main"){ SHEETS.forEach(sid=>{ const el=$(sid); if(el&&el.classList.contains("open")) el.classList.remove("open"); }); paintNav(); setTimeout(()=>codaNext(false),320); return; }
+  if(t==="main"){ DA=null; SHEETS.forEach(sid=>{ const el=$(sid); if(el&&el.classList.contains("open")) el.classList.remove("open"); }); paintNav(); setTimeout(()=>codaNext(false),320); return; }
   if(t==="rp") openRp(); else if(t==="mv") openMv(); else if(t==="stories"){ setActiveNav("main"); openStories(); } else if(t==="fire"){ openSheet("sheetFire"); renderFire(); if(S.share) doRefresh(false); }
   paintNav();
 }
