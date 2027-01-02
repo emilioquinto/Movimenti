@@ -80,7 +80,7 @@ function spese(st,R,w,n,passo){ const P=R.P; if(!P||!P.spese.length){ st.addSpac
 // riga "nome ........ valore", con pallino colorato facoltativo
 function voce(st,w,h,n,v,c,cv){ const x=st.addStack(); x.size=new Size(w,h); x.centerAlignContent(); if(c){ const k=x.addStack(); k.size=new Size(8,8); k.cornerRadius=4; k.backgroundColor=new Color(c); x.addSpacer(6); } T(x,n,Font.mediumSystemFont(12.5),new Color("#FFFFFF",.85),.7); x.addSpacer(4); x.addSpacer(); T(x,v,F13,cv||BIANCO,.7); }
 const segno=v=>CFG.hide?"•••":(v<0?"-":"+")+eu(Math.abs(v)), tinta=v=>new Color(v<0?"#FF8A73":VERDE);
-function crescita(P){ const s=P?P.serie:[]; return s.length>1&&s[0].t?segno(P.cap-s[0].t)+" da "+MESI[+s[0].d.slice(5,7)-1]:""; }
+function crescita(P){ const s=P?P.serie:[]; return s.length>1&&s[0].t?segno(P.cap-s[0].t)+" da "+MESI[+s[0].d.slice(5,7)-1]+(+s[0].d.slice(0,4)===new Date().getFullYear()?"":" "+s[0].d.slice(0,4)):""; }
 function mese(st,P,w,h){ voce(st,w,h,"Entrate",P?eu(P.ent):"–"); voce(st,w,h,"Uscite",P?eu(P.usc):"–"); }
 const Mai=t=>t[0].toUpperCase()+t.slice(1);
 function nuova(st,w,h){ st.size=new Size(w,h); st.cornerRadius=18; st.centerAlignContent(); st.url=vai("nuovo"); const g=new LinearGradient(); g.colors=[new Color("#5B8DFF"),new Color("#6A5BFF")]; g.locations=[0,1]; g.startPoint=new Point(0,0); g.endPoint=new Point(1,1); st.backgroundGradient=g; ic(st,"plus",17); st.addSpacer(7); T(st,"Nuova spesa",Font.boldSystemFont(15)); }
