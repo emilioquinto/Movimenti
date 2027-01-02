@@ -3354,8 +3354,11 @@ function parseWorkbook(wb){
   const assets=[]; for(let r=31;r<=36;r++){ const name=gv("B"+r); if(!name) continue; const qty=gv("C"+r), price=gv("D"+r); const value=(typeof qty==="number"&&typeof price==="number")?qty*price:(typeof price==="number"?price:(+gv("E"+r)||0)); assets.push({name:String(name),qty:typeof qty==="number"?qty:null,price:typeof price==="number"?price:null,value:Math.round(value*100)/100,riga:r}); }
   const assetDate=cellDate(gv("E4"));
   const storico=[]; for(let r=58;r<=200;r++){ const d=cellDate(gv("B"+r)); const v=gv("C"+r); if(!d||typeof v!=="number") { if(r>60&&!gv("B"+r)) break; continue; } storico.push({d,v}); }
+  // dove va la prossima riga dello storico: subito sotto l'ultima, e solo se lì c'è al massimo la nota (che scende di uno)
+  let storLib=null; if(String(gv("C57")||"").trim()==="Patrimonio totale"){ let u=57; while(u<199&&cellDate(gv("B"+(u+1)))&&typeof gv("C"+(u+1))==="number") u++; const r=u+1, nota=gv("B"+r), vuota=a=>{ const v=gv(a); return v==null||v===""; };
+    if(u>=58&&(nota==null||typeof nota==="string")&&["C"+r,"B"+(r+1),"C"+(r+1),"B"+(r+2),"C"+(r+2)].every(vuota)) storLib={r,nota:nota||"",ult:cellDate(gv("B"+u))}; }
   const pm=wb.Props&&wb.Props.ModifiedDate; const fileMod=pm?new Date(pm).getTime():null;
-  return {ts:Date.now(),rows,cats,accounts,assets,assetDate,storico,fileMod,tab,coda,beni};
+  return {ts:Date.now(),rows,cats,accounts,assets,assetDate,storico,storLib,fileMod,tab,coda,beni};
 }
 // Tabelle Excel del file (xl/tables/*.xml): nome, intervallo e titoli delle colonne.
 function xlTables(wb){ const out=[];
@@ -3380,7 +3383,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="147";
+const APP_VER="148";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -3398,7 +3401,7 @@ async function refreshExcel(force){
   await loadXLSX(); const [buf]=await Promise.all([fetchWorkbook(),fetchPrices()]); const data=parseWorkbook(await readWb(buf));
   if(!data.fileMod&&R.relayMod) data.fileMod=R.relayMod;
   const prevRows=R.raw||(S.cache&&S.cache.rows); checkLost(prevRows,data.rows);
-  R.raw=data.rows; data.rows=applyPend(data.rows); S.cache=data; beniPrendi(data.beni); fotoMese(); lastRefresh=Date.now(); save(); render();
+  R.raw=data.rows; data.rows=applyPend(data.rows); S.cache=data; beniPrendi(data.beni); fotoMese(); lastRefresh=Date.now(); save(); fotoInvia(); render();
   if(CQ){ CQ.fresh=true; codaCheck(); }
   renderDay(true);
 }
@@ -3414,6 +3417,17 @@ function mergeStorico(st){
 // La riga scritta in Excel, se c'è, ha sempre la precedenza.
 function fotoMese(){ const t=today(); if(t.getDate()>10||!S.cache) return; const d=dateISO(t).slice(0,8)+"01"; if((S.cache.storico||[]).some(p=>p.d.slice(0,7)===d.slice(0,7))) return;
   const D=calc(); if(!D||!isFinite(D.patrimonio)) return; const dopo=S.cache.rows.filter(r=>r.d>=d&&r.cat!==CAT_TRASFERTE&&D.tipoR(r)!=="Investimento").reduce((a,r)=>a+r.imp,0); S.foto={...(S.foto||{}),[d]:Math.round((D.patrimonio-dopo)*100)/100}; }
+// Scrive in Excel (foglio Patrimonio) la riga del mese se manca, poi controlla che sia arrivata. Un tentativo ogni 6 ore al massimo.
+const FOTO_FMT='#,##0" €";[Red]\\-#,##0" €"';
+async function fotoInvia(){ const C=S.cache, L=C&&C.storLib; if(!S.hook||!S.share||!S.foto||!C) return; const t=today(), cur=dateISO(t).slice(0,7), have=new Set((C.storico||[]).map(p=>p.d.slice(0,7)));
+  const d=Object.keys(S.foto).filter(x=>!have.has(x.slice(0,7))&&(!L||x>L.ult)).sort()[0], X=S.fotoX||{}; if(d&&!L&&X.d!==d){ S.fotoX={d,t:0,n:0}; save(); toast("In Excel, foglio Patrimonio, sotto lo storico è già scritto altro: non aggiungo la riga del mese",true); }
+  if(!d||!L||Date.now()-(X.t||0)<216e5) return;
+  if(d.slice(0,7)===cur&&t.getDate()<4){ const D=calc(); if(!D||!D.livePrices) return; } // nei primi giorni aspetta i prezzi aggiornati
+  const nome=monthLabel(d.slice(0,7)).toLowerCase(), due=!!L.nota, arrivata=()=>((S.cache&&S.cache.storico)||[]).some(p=>p.d.slice(0,7)===d.slice(0,7)); S.fotoX={d,t:Date.now(),n:X.d===d?(X.n||0)+1:1}; save();
+  const corpo={values:[[dateSerial(fromISO(d)),S.foto[d]]],numberFormat:[["mm/yyyy",FOTO_FMT]]}; if(due){ corpo.values.push([L.nota,""]); corpo.numberFormat.push(["General","General"]); }
+  try{ await xlSend("patrimonio","PATCH",xlBase()+`/worksheets/Patrimonio/range(address='B${L.r}:C${L.r+(due?1:0)}')`,JSON.stringify(corpo));
+    for(const w of [5000,12000,25000]){ await new Promise(r=>setTimeout(r,w)); try{ await refreshExcel(true); }catch(e){} if(arrivata()){ toast(`Patrimonio di ${nome} salvato in Excel`); return; } } }catch(e){}
+  if(S.fotoX&&S.fotoX.n>2) toast(`Il patrimonio di ${nome} non è ancora arrivato in Excel: riprovo più tardi`,true); }
 
 // ---------- calcoli (replica delle formule del file) ----------
 function budgetOf(c){ const o=S.budget&&S.budget[c.name]; return (typeof o==="number")?o:c.budget; }
