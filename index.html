@@ -1903,6 +1903,8 @@
   .rp .hero{position:relative} .rp .hero .heye{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:transparent;border:0;padding:0} .heye svg{width:23px;height:23px} .heye:active{transform:scale(.88)} .rp .hero .lbl{padding-right:42px}
   .tuset{flex:0 0 44px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink);background:var(--g-fill,var(--surface));border:1px solid var(--g-brd,var(--hair));padding:0} .tuset svg{width:23px;height:23px}
   .rp #rpBody>#stNew{margin-bottom:12px}
+  .stwho b{white-space:nowrap} @media (max-height:620px){ .stcard.wr{gap:4px} .wr .wbig2{font-size:29px} .wr .wpill{margin-top:3px;padding:5px 12px;font-size:13px} .wr .wmonths{margin-top:10px} .wr .wlead{font-size:14.5px;margin-top:6px!important} .wr .wbig{font-size:52px} .wr .wnum{font-size:42px} }
+  .wr .wyr .wrow strong{flex:0 0 48px;font-size:19px;opacity:.7} .wr .wyr .wrow.on strong{opacity:1} .wr .wyr .wrow span i{height:16px;border-radius:8px;background:rgba(255,255,255,.4)} .wr .wyr .wrow.on span i{background:#8BE0B5} .wr .wyr .wrow span i.neg{background:rgba(255,138,99,.5)} .wr .wyr .wrow.on span i.neg{background:#FF8A63} .wr .wyr .wrow em{flex:0 0 94px}
   #sheetRep>*{flex:none}
   .repcov{position:relative;flex:none;height:150px;border-radius:24px;background:#07111F;overflow:hidden;margin:4px 0 16px;color:#fff}
   .repcov canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -3378,7 +3380,7 @@ async function fetchPrices(){
 }
 let lastRefresh=0;
 // ---------- aggiornamento automatico: se è pubblicata una versione più nuova la carica subito ----------
-const APP_VER="146";
+const APP_VER="147";
 async function checkUpdate(){
   try{ const u=location.href.split("#")[0].split("?")[0]; if(!/^https?:/.test(u)) return;
     const t=await (await fetch(u+"?v="+Date.now(),{cache:"no-store"})).text(); const m=t.match(/const APP_VER="(\d+)"/);
@@ -3396,7 +3398,7 @@ async function refreshExcel(force){
   await loadXLSX(); const [buf]=await Promise.all([fetchWorkbook(),fetchPrices()]); const data=parseWorkbook(await readWb(buf));
   if(!data.fileMod&&R.relayMod) data.fileMod=R.relayMod;
   const prevRows=R.raw||(S.cache&&S.cache.rows); checkLost(prevRows,data.rows);
-  R.raw=data.rows; data.rows=applyPend(data.rows); S.cache=data; beniPrendi(data.beni); lastRefresh=Date.now(); save(); render();
+  R.raw=data.rows; data.rows=applyPend(data.rows); S.cache=data; beniPrendi(data.beni); fotoMese(); lastRefresh=Date.now(); save(); render();
   if(CQ){ CQ.fresh=true; codaCheck(); }
   renderDay(true);
 }
@@ -3405,8 +3407,13 @@ async function refreshExcel(force){
 function mergeStorico(st){
   const out=(st||[]).map(p=>({...p})); const have=new Set(out.map(p=>p.d.slice(0,7)));
   for(const r of STORICO_PRE){ if(have.has(r[0])) continue; out.push({d:r[0]+"-01",v:Math.round((r[1]+r[2]+r[3]+r[4])*100)/100,pre:true}); }
+  for(const d in S.foto||{}){ if(!have.has(d.slice(0,7))) out.push({d,v:S.foto[d]}); }
   return out.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
 }
+// Nei primi 10 giorni del mese salva il patrimonio al giorno 1 (quello di oggi meno i movimenti del mese), poi resta fisso.
+// La riga scritta in Excel, se c'è, ha sempre la precedenza.
+function fotoMese(){ const t=today(); if(t.getDate()>10||!S.cache) return; const d=dateISO(t).slice(0,8)+"01"; if((S.cache.storico||[]).some(p=>p.d.slice(0,7)===d.slice(0,7))) return;
+  const D=calc(); if(!D||!isFinite(D.patrimonio)) return; const dopo=S.cache.rows.filter(r=>r.d>=d&&r.cat!==CAT_TRASFERTE&&D.tipoR(r)!=="Investimento").reduce((a,r)=>a+r.imp,0); S.foto={...(S.foto||{}),[d]:Math.round((D.patrimonio-dopo)*100)/100}; }
 
 // ---------- calcoli (replica delle formule del file) ----------
 function budgetOf(c){ const o=S.budget&&S.budget[c.name]; return (typeof o==="number")?o:c.budget; }
@@ -4542,7 +4549,7 @@ function renderRp(){
   if(piano) hh.bud+=sec("piano","Piano del mese","quanto investire",piano,"",{short:"Piano",ico:"bilancia",peek:`<b class="pv">Piano</b><small class="ps">quanto investire, quanto resta</small>`});
   hh.bud=sec("budget","Budget per categoria",monthLabel(R.month),bud,"",{short:"Budget",ico:"bersaglio",
     peek:(bTot?`<b class="pv ${bSp>bTot?"down":""}"><span class="cnt" data-v="${bPct}" data-s="%">${bPct}%</span></b><div class="prg"><i class="${bSp>bTot?"over":""}" style="width:${Math.min(100,bPct)}%"></i></div><small class="ps">${fmt0(bSp)} di ${fmt0(bTot)} €${nOver?` · ${nOver} sopra budget`:""}</small>`:`<b class="pv">—</b><small class="ps">nessun budget impostato</small>`)})+hh.bud; h="";
-  h=anaHTML(D)+cityHTML()+`<div class="tiles">${[["btnReport","documento","Report PDF","Mese o anno intero","#8E5BD9"],["tileRec","bilancia","Estratto conto","Confronta con Trade","#0E9AB0"],["tileWrapped","stella","Wrapped","Il vostro "+yearNow,"#D6469A"],["tilePrz","trend","Aggiorna valori","ETF, cripto, pensione","#1F6FD0"]].map(([id,i,t,d,c])=>`<button class="tile act tlb" id="${id}" style="--sc:${c}"><h4><i>${svgG(i)}</i></h4><b>${t}</b><small class="ps">${d}</small></button>`).join("")}</div>`;
+  h=anaHTML(D)+cityHTML()+`<div class="tiles">${[["btnReport","documento","Report PDF","Mese o anno intero","#8E5BD9"],["tileRec","bilancia","Estratto conto","Confronta con Trade","#0E9AB0"],["tileWrapped","stella","Wrapped",wAnni().length?"Il vostro "+wAnni()[0].y:"A fine anno","#D6469A"],["tilePrz","trend","Aggiorna valori","ETF, cripto, pensione","#1F6FD0"]].map(([id,i,t,d,c])=>`<button class="tile act tlb" id="${id}" style="--sc:${c}"><h4><i>${svgG(i)}</i></h4><b>${t}</b><small class="ps">${d}</small></button>`).join("")}</div>`;
   // ===== 7. TRASFERTE SIEMENS (in fondo) =====
   if(D.trasferte.righe){ const m=R.month, allR=S.cache.rows, mL=monthLabel(m).toLowerCase();
     // solo il mese scelto in alto: niente cumulati e niente altri mesi
@@ -4564,7 +4571,7 @@ function renderRp(){
   body.querySelectorAll(".bntg").forEach(b=>b.onclick=()=>beniToggle(b.dataset.k)); bindCasa();
   body.querySelectorAll(".kpi>div[data-sec]").forEach(d=>d.onclick=()=>rpSez(d.dataset.sec)); { const v=$("vuotoP"); if(v) v.onclick=()=>$("mPrev").click(); } { const z=$("tilePrz"); if(z) z.onclick=openPrezzi; }
   { const t=$("trSeg"); if(t) t.onclick=e=>{ const b=e.target.closest("button"); if(!b||b.classList.contains("on")) return; haptic("tick"); S.rpGraf=b.dataset.v; save(); const ks=["patCard","compCard","linesCard"]; t.style.setProperty("--k",ks.indexOf(b.dataset.v)); t.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b)); const c=t.parentElement.querySelector(".pat"); c.replaceWith(Object.assign(document.createElement("div"),{className:"pat",id:b.dataset.v})); disegnaGraf(D); }; }
-  const tw=$("tileWrapped"); if(tw) tw.onclick=openWrapped;
+  const tw=$("tileWrapped"); if(tw) tw.onclick=()=>openWrapped();
   const tr=$("tileRec"); if(tr) tr.onclick=openRec; bindLost(); bindMiss(); if($("anaC")) $("anaC").onclick=()=>openAna({tipo:"out",by:"cat",view:"list"}); body.querySelectorAll(".anpiu").forEach(b=>b.onclick=()=>openAna({tipo:b.dataset.t,by:"cat",view:"list"})); if($("cityC")){ if(R.gl3) CITY.mount(); else setTimeout(()=>{ R.gl3=true; if($("cityHost")) CITY.mount(); },900); $("cityC").onclick=()=>{ if(!R.gl3){ R.gl3=true; CITY.mount(); } CITY.open(); }; }
   body.querySelectorAll(".card.sec").forEach(c=>{ const k=c.dataset.sec, hd=c.querySelector(":scope>h3.sh");
     const tog=()=>{ haptic(c.classList.contains("closed")?"pop":"close"); flipLayout(body,()=>{ c.classList.toggle("closed"); S.rpSec=S.rpSec||{}; if(c.classList.contains("closed")) S.rpSec[k]=true; else delete S.rpSec[k]; },c); save(); };
@@ -4694,36 +4701,60 @@ function openStories(mm){
 }
 // ---------- Wrapped: l'anno della famiglia in 9 schermate ----------
 const GIORNI=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
-function wMonths(ms,best,heavy){
+function wMonths(ms,best,heavy,nota){
   const pos=Math.max(0,...ms.map(x=>x.net)), neg=Math.max(0,...ms.map(x=>-x.net)), span=(pos+neg)||1, H=84, base=Math.round(H*neg/span);
   const bars=ms.map((x,k)=>{ const h=Math.max(3,Math.abs(x.net)/span*H), up=x.net>=0, c=x.m===best.m?"b":x.m===heavy.m?"h":"";
     return `<span class="${c}"><i class="${up?"u":"d"}" style="--k:${k};height:${h.toFixed(0)}px;${up?`bottom:${base}px`:`top:${H-base}px`}"></i></span>`; }).join("");
   const lab=ms.map(x=>`<small class="${x.m===best.m?"b":x.m===heavy.m?"h":""}">${MESI_S[+x.m.slice(5,7)-1]}</small>`).join("");
-  return `<div class="wmonths"><div class="wmplot" style="--b:${base}px;height:${H}px">${bars}</div><div class="wmlab">${lab}</div><div class="wnote">risparmio mese per mese</div></div>`;
+  return `<div class="wmonths"><div class="wmplot" style="--b:${base}px;height:${H}px">${bars}</div><div class="wmlab">${lab}</div><div class="wnote">${nota||"risparmio mese per mese"}</div></div>`;
 }
-function buildWrapped(year){
-  const D=calc(); if(!D) return []; const oggi=dateISO(today());
-  const rows=((S.cache&&S.cache.rows)||[]).filter(r=>r.d.startsWith(year)&&r.d<=oggi); if(rows.length<8) return [];
-  const T=r=>D.tipoR(r), abs=a=>a.reduce((x,r)=>x+Math.abs(r.imp),0);
-  const spese=rows.filter(r=>T(r)==="Spesa"), entr=rows.filter(r=>T(r)==="Entrata"), inv=rows.filter(r=>T(r)==="Investimento");
-  const out=abs(spese), inn=abs(entr), invest=abs(inv), risp=inn-out, rate=inn?Math.round(risp/inn*100):0;
-  const byCat={}; spese.forEach(r=>{ byCat[r.cat]=(byCat[r.cat]||0)+Math.abs(r.imp); }); const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
-  const months=[...new Set(rows.map(r=>r.d.slice(0,7)))].sort();
-  const ms=months.map(m=>{ const o=abs(spese.filter(r=>r.d.startsWith(m))), i=abs(entr.filter(r=>r.d.startsWith(m))); return {m,o,i,net:i-o}; });
-  const best=ms.reduce((a,x)=>x.net>a.net?x:a,ms[0]), heavy=ms.reduce((a,x)=>x.o>a.o?x:a,ms[0]);
-  const rec=spese.filter(r=>r.cat!=="Mutuo").sort((a,b)=>a.imp-b.imp)[0];
-  const fr={}; spese.forEach(r=>{ const k=norm(r.desc); const e=fr[k]||(fr[k]={desc:r.desc,cat:r.cat,n:0,t:0}); e.n++; e.t+=Math.abs(r.imp); });
-  const fav=Object.values(fr).sort((a,b)=>b.n-a.n||b.t-a.t)[0];
-  const wdT=[0,0,0,0,0,0,0], wdN=[0,0,0,0,0,0,0];
-  spese.forEach(r=>{ wdT[fromISO(r.d).getDay()]+=Math.abs(r.imp); });
-  for(let d=new Date(+year,0,1), end=fromISO(oggi<`${year}-12-31`?oggi:`${year}-12-31`); d<=end; d.setDate(d.getDate()+1)) wdN[d.getDay()]++;
-  const wdAvg=wdT.map((t,i)=>wdN[i]?t/wdN[i]:0), wdMax=wdAvg.indexOf(Math.max(...wdAvg));
-  const growth=D.inizioTot!=null?D.totale-D.inizioTot:null;
-  const mL=m=>MESI[+m.slice(5,7)-1], cnt=(v,d)=>`<span class="cnt" data-v="${Math.abs(v)}"${d?` data-d="${d}"`:""}>${fmt0(Math.abs(v))}</span>`;
-  const it=(k,h)=>`<div class="wi" style="--i:${k}">${h}</div>`;
-  const BG={viola:"radial-gradient(circle at 20% 10%,#8A55D6 0%,#3B2A86 45%,#0B0E1A 100%)",blu:"radial-gradient(circle at 80% 15%,#2F6FD6 0%,#13336B 48%,#060B16 100%)",
+// Anni interi e finiti, dal più recente. Con i movimenti il racconto è completo; prima c'è solo il patrimonio di inizio mese.
+function wAnni(){ const C=S.cache; if(!C) return []; const cur=today().getFullYear(), mov={}, pre=new Set(STORICO_PRE.map(r=>r[0])), out=[]; C.rows.forEach(r=>{ const y=r.d.slice(0,4); (mov[y]=mov[y]||{n:0,m:new Set()}).n++; mov[y].m.add(r.d.slice(5,7)); });
+  for(let y=cur-1;y>=2000;y--){ const m=mov[y]; if(m&&m.n>=8&&m.m.has("01")) out.push({y:String(y),mov:true}); else if(Array.from({length:12},(_,i)=>`${y}-${pad2(i+1)}`).every(k=>pre.has(k))&&pre.has(`${y+1}-01`)) out.push({y:String(y),mov:false}); } return out; }
+// patrimonio a inizio e fine anno; casa e orologi, se nel totale, entrano solo negli anni con i movimenti (prima manca il mutuo di allora)
+function wPat(D,a){ const at=d=>(D.storico.find(p=>p.d===d)||{}).v, n=+a.y+1, ex=d=>a.mov&&D.beniF?D.beniF(d).extra:0, i=at(a.y+"-01-01"), q=at(n+"-01-01"), f=q!=null?q:a.mov?patFineMese(D,a.y+"-12"):null; if(i==null||f==null) return null; const I=i+ex(a.y+"-01-01"), F=f+ex(n+"-01-01"); return {y:a.y,i:I,f:F,g:F-I}; }
+// gli anni a confronto: sempre senza casa e orologi, così sono paragonabili
+function wConfronto(D,it,bg,year){ const L=wAnni().map(a=>wPat({...D,beniF:null},a)).filter(Boolean); if(L.length<2) return null; const mx=Math.max(1,...L.map(x=>Math.abs(x.g)));
+  return {bg,html:it(0,`<div class="weye">Anno per anno</div>`)+it(1,`<div class="wtitle">Quanto è cambiato il patrimonio</div>`)+`<div class="wlist wyr">${L.map((x,k)=>it(k+2,`<div class="wrow${x.y===year?" on":""}"><strong>${x.y}</strong><span><i class="${x.g<0?"neg":""}" style="--w:${(Math.abs(x.g)/mx*100).toFixed(1)}%"></i></span><em>${x.g>=0?"+":"−"}${fmt0(Math.abs(x.g))}&nbsp;€</em></div>`)).join("")}</div>`+it(6,`<div class="wnote">conti e investimenti${D.beni?", senza casa e orologi":""}</div>`)}; }
+const wIt=(k,x)=>`<div class="wi" style="--i:${k}">${x}</div>`, wCnt=v=>`<span class="cnt" data-v="${Math.abs(v)}">${fmt0(Math.abs(v))}</span>`, wSeg=v=>`${v>=0?"+":"−"}${fmt0(Math.abs(v))}&nbsp;€`;
+const W_BG={viola:"radial-gradient(circle at 20% 10%,#8A55D6 0%,#3B2A86 45%,#0B0E1A 100%)",blu:"radial-gradient(circle at 80% 15%,#2F6FD6 0%,#13336B 48%,#060B16 100%)",
     verde:"radial-gradient(circle at 25% 15%,#1F9E62 0%,#0E5E45 48%,#04110C 100%)",arancio:"radial-gradient(circle at 75% 12%,#E8890C 0%,#8E3B12 50%,#140805 100%)",
     rosa:"radial-gradient(circle at 20% 15%,#D6469A 0%,#6B1F55 48%,#12060E 100%)",teal:"radial-gradient(circle at 70% 10%,#0E9AB0 0%,#0B4F5E 48%,#031014 100%)"};
+function buildWrappedPat(year){
+  const D=calc(); if(!D) return []; const P=wPat(D,{y:year,mov:false}); if(!P) return []; const it=wIt, cnt=wCnt, BG=W_BG, n=String(+year+1), PRE={}; STORICO_PRE.forEach(r=>PRE[r[0]]=r); const A=PRE[year+"-01"], Z=PRE[n+"-01"];
+  const at=d=>(D.storico.find(p=>p.d===d+"-01")||{}).v, ms=[]; for(let k=1;k<=12;k++){ const m=`${year}-${pad2(k)}`, a=at(m), b=at(shiftMonth(m,1)); if(a!=null&&b!=null) ms.push({m,net:b-a}); }
+  const mL=m=>MESI[+m.slice(5,7)-1], best=ms.reduce((a,x)=>x.net>a.net?x:a,ms[0]), heavy=ms.reduce((a,x)=>x.net<a.net?x:a,ms[0]), inv=[A[3]+A[4],Z[3]+Z[4]], W=[];
+  W.push({bg:BG.viola,html:it(0,`<div class="weye">Wrapped</div>`)+it(1,`<div class="wbig">Il vostro<br>${year}</div>`)+it(2,`<div class="wlead">L'anno visto dal patrimonio: i singoli movimenti nell'app partono dal ${((S.cache.rows[0]||{}).d||"").slice(0,4)||n}.</div>`)+it(3,`<div class="wfam"><img class="famav" src="${FAM_SRC}" alt="" onerror="this.remove()"><span>Famiglia <i>Quinto</i></span></div>`)});
+  W.push({bg:P.g>=0?BG.verde:BG.arancio,html:it(0,`<div class="weye">Il patrimonio</div>`)+it(1,`<div class="wlead">Da gennaio a dicembre</div><div class="wnum ${P.g>=0?"in":"out"}">${P.g>=0?"+":"−"}${cnt(P.g)}&nbsp;€</div>`)+it(2,`<div class="wduo"><i style="--w:${(P.i/Math.max(P.i,P.f)*100).toFixed(1)}%;background:rgba(255,255,255,.4)"></i><i style="--w:${(P.f/Math.max(P.i,P.f)*100).toFixed(1)}%;background:#fff"></i></div>`)+it(3,`<div class="wpill">da <b>${fmt0(P.i)}&nbsp;€</b> a <b>${fmt0(P.f)}&nbsp;€</b></div>`)});
+  if(ms.length>1) W.push({bg:BG.teal,html:it(0,`<div class="weye">I vostri mesi</div>`)+it(1,`<div class="wlead">Il mese migliore</div><div class="wbig2">${mL(best.m)}</div><div class="wpill"><b>${wSeg(best.net)}</b></div>`)+it(2,`<div class="wlead" style="margin-top:18px">Il più difficile</div><div class="wbig2">${mL(heavy.m)}</div><div class="wpill"><b>${wSeg(heavy.net)}</b></div>`)+it(3,wMonths(ms,best,heavy,"variazione del patrimonio mese per mese"))});
+  const V=[["Investimenti",Z[4],"trend","#8E5BD9"],["Cripto",Z[3],"cripto","#E8890C"],["Conti",Z[2],"banca","#2F6FD6"],["Contanti",Math.max(0,Z[1]),"scatola","#1F9E62"]].filter(x=>x[1]>.5).sort((a,b)=>b[1]-a[1]), T=V.reduce((a,x)=>a+x[1],0)||1;
+  W.push({bg:BG.blu,html:it(0,`<div class="weye">Dove erano i soldi</div>`)+it(1,`<div class="wtitle">${V[0][0]} in testa, con ${Math.round(V[0][1]/T*100)}% del totale</div>`)+`<div class="wlist">${V.map(([a,v,i,c],k)=>it(k+2,`<div class="wrow">${gi(i,c,"md")}<span><b>${a}</b><i style="--w:${(v/V[0][1]*100).toFixed(1)}%"></i></span><em>${fmt0(v)}&nbsp;€<small>${Math.round(v/T*100)}%</small></em></div>`)).join("")}</div>`+it(7,`<div class="wnote">a fine ${year}</div>`)});
+  W.push({bg:BG.rosa,html:it(0,`<div class="weye">Investimenti e cripto</div>`)+it(1,`<div class="wlead">In un anno</div><div class="wnum ${inv[1]>=inv[0]?"in":"out"}">${inv[1]>=inv[0]?"+":"−"}${cnt(inv[1]-inv[0])}&nbsp;€</div>`)+it(2,`<div class="wpill">da <b>${fmt0(inv[0])}&nbsp;€</b> a <b>${fmt0(inv[1])}&nbsp;€</b></div>`)+it(3,`<div class="wnote">versamenti compresi</div>`)});
+  const C=wConfronto(D,it,BG.viola,year); if(C) W.push(C);
+  W.push({bg:BG.blu,html:it(0,`<div class="weye">Il vostro ${year} in breve</div>`)+it(1,`<div class="wgrid"><div><small>A gennaio</small><b>${fmt0(P.i)}&nbsp;€</b></div><div><small>A fine anno</small><b>${fmt0(P.f)}&nbsp;€</b></div><div><small>Mese migliore</small><b>${mL(best.m)}</b></div><div><small>Variazione</small><b>${P.g>=0?"+":"−"}${Math.abs(P.g/P.i*100).toFixed(1).replace(".",",")}%</b></div></div>`)+it(2,`<div class="wlead" style="margin-top:14px">Con le frecce in alto passate da un anno all'altro.</div>`)});
+  return W.map(x=>({...x,kind:"w",dur:6500})); }
+function buildWrapped(year){
+  const sc=wAnni().find(a=>a.y===year); if(sc&&!sc.mov) return buildWrappedPat(year);
+  const D=calc(); if(!D) return []; const oggi=dateISO(today());
+  const rows=((S.cache&&S.cache.rows)||[]).filter(r=>r.d.startsWith(year)&&r.d<=oggi); if(rows.length<8) return [];
+  const T=r=>D.tipoR(r), usc=a=>a.reduce((x,r)=>x-r.imp,0), ent=a=>a.reduce((x,r)=>x+r.imp,0);
+  const spese=rows.filter(r=>T(r)==="Spesa"), entr=rows.filter(r=>T(r)==="Entrata"), inv=rows.filter(r=>T(r)==="Investimento");
+  const out=usc(spese), inn=ent(entr), invest=usc(inv), risp=inn-out, rate=inn?Math.round(risp/inn*100):0;
+  const byCat={}; spese.forEach(r=>{ byCat[r.cat]=(byCat[r.cat]||0)-r.imp; }); const top=Object.entries(byCat).filter(x=>x[1]>.5).sort((a,b)=>b[1]-a[1]);
+  const months=[...new Set(rows.map(r=>r.d.slice(0,7)))].sort();
+  const ms=months.map(m=>{ const o=usc(spese.filter(r=>r.d.startsWith(m))), i=ent(entr.filter(r=>r.d.startsWith(m))); return {m,o,i,net:i-o}; });
+  const best=ms.reduce((a,x)=>x.net>a.net?x:a,ms[0]), heavy=ms.reduce((a,x)=>x.o>a.o?x:a,ms[0]);
+  const rec=spese.filter(r=>r.cat!=="Mutuo").sort((a,b)=>a.imp-b.imp)[0];
+  const fr={}; spese.filter(r=>r.imp<0).forEach(r=>{ const k=norm(r.desc); const e=fr[k]||(fr[k]={desc:r.desc,cat:r.cat,n:0,t:0}); e.n++; e.t+=Math.abs(r.imp); });
+  const fav=Object.values(fr).sort((a,b)=>b.n-a.n||b.t-a.t)[0];
+  const wdT=[0,0,0,0,0,0,0], wdN=[0,0,0,0,0,0,0];
+  spese.forEach(r=>{ wdT[fromISO(r.d).getDay()]-=r.imp; });
+  for(let d=new Date(+year,0,1), end=fromISO(oggi<`${year}-12-31`?oggi:`${year}-12-31`); d<=end; d.setDate(d.getDate()+1)) wdN[d.getDay()]++;
+  const wdAvg=wdT.map((t,i)=>wdN[i]?t/wdN[i]:0), wdMax=wdAvg.indexOf(Math.max(...wdAvg));
+  const pa=wPat(D,{y:year,mov:true}), growth=pa?pa.g:null;
+  const mL=m=>MESI[+m.slice(5,7)-1], cnt=(v,d)=>`<span class="cnt" data-v="${Math.abs(v)}"${d?` data-d="${d}"`:""}>${fmt0(Math.abs(v))}</span>`;
+  const it=(k,h)=>`<div class="wi" style="--i:${k}">${h}</div>`;
+  const BG=W_BG;
   const W=[];
   W.push({bg:BG.viola,html:it(0,`<div class="weye">Wrapped</div>`)+it(1,`<div class="wbig">Il vostro<br>${year}</div>`)+it(2,`<div class="wlead">${rows.length} movimenti registrati, ${months.length} mesi di vita di famiglia.</div>`)+it(3,`<div class="wfam"><img class="famav" src="${FAM_SRC}" alt="" onerror="this.remove()"><span><i>Emi</i>, <i>Ele</i>, <i>Leo</i> e <i>Grace</i></span></div>`)});
   const mx=Math.max(inn,out,1);
@@ -4744,15 +4775,16 @@ function buildWrapped(year){
   const wmx=Math.max(...wdAvg,1), ord=[1,2,3,4,5,6,0];
   W.push({bg:BG.viola,html:it(0,`<div class="weye">Il giorno più caro</div>`)+it(1,`<div class="wbig2">Il ${GIORNI[wdMax]}</div><div class="wlead">in media <b>${fmt0(wdAvg[wdMax])}&nbsp;€</b> di spese</div>`)
     +it(2,`<div class="wweek">${ord.map(i=>`<span class="${i===wdMax?"on":""}"><i style="--h:${Math.max(4,wdAvg[i]/wmx*90).toFixed(0)}px"></i><small>${GIORNI[i].slice(0,3)}</small></span>`).join("")}</div>`)});
-  if(growth!=null||invest>0) W.push({bg:BG.verde,html:it(0,`<div class="weye">Il patrimonio</div>`)+(growth!=null?it(1,`<div class="wlead">Da gennaio a oggi</div><div class="wnum ${growth>=0?"in":"out"}">${growth>=0?"+":"−"}${cnt(growth)}&nbsp;€</div>`):"")
-    +it(2,`<div class="wlead">Investiti nell'anno</div><div class="wbig2">${fmt0(invest)}&nbsp;€</div>`)+it(3,`<div class="wpill">patrimonio di oggi: <b>${fmt0(D.totale)}&nbsp;€</b></div>`)});
+  if(growth!=null||invest>0) W.push({bg:BG.verde,html:it(0,`<div class="weye">Il patrimonio</div>`)+(growth!=null?it(1,`<div class="wlead">Da gennaio a dicembre</div><div class="wnum ${growth>=0?"in":"out"}">${growth>=0?"+":"−"}${cnt(growth)}&nbsp;€</div>`):"")
+    +it(2,`<div class="wlead">Investiti nell'anno</div><div class="wbig2">${fmt0(invest)}&nbsp;€</div>`)+(pa?it(3,`<div class="wpill">a fine anno: <b>${fmt0(pa.f)}&nbsp;€</b></div>`):"")});
+  { const C=wConfronto(D,it,BG.teal,year); if(C) W.push(C); }
   W.push({bg:BG.blu,html:it(0,`<div class="weye">Il vostro ${year} in breve</div>`)+it(1,`<div class="wgrid"><div><small>Entrate</small><b>${fmt0(inn)}&nbsp;€</b></div><div><small>Uscite</small><b>${fmt0(out)}&nbsp;€</b></div><div><small>Risparmio</small><b>${rate}%</b></div><div><small>Movimenti</small><b>${rows.length}</b></div></div>`)
     +it(2,`<div class="wlead" style="margin-top:14px">Grazie per aver tenuto i conti insieme.<br>Al prossimo anno, Famiglia <i>Quinto</i>.</div>`)});
   return W.map(x=>({...x,kind:"w",dur:6500}));
 }
-function openWrapped(){
+function openWrapped(yy){
   if(!S.cache){ toast(S.share?"Apri il Riepilogo per scaricare i dati":"Manca l'indirizzo del relay in ⚙︎",true); return; }
-  const y=String(today().getFullYear()); ST.list=buildWrapped(y); if(!ST.list.length){ toast("Servono più movimenti per il Wrapped",true); return; }
+  const A=wAnni().map(a=>a.y), y=A.includes(yy)?yy:A[0]; ST.list=y?buildWrapped(y):[]; if(!ST.list.length){ toast("Il Wrapped arriva quando c'è un anno intero",true); return; }
   ST.mese=y; ST.i=0; haptic("pop"); $("stories").classList.add("open","wrp"); document.body.style.overflow="hidden";
   $("stBars").innerHTML=ST.list.map(()=>`<i><b></b></i>`).join(""); showStory(0);
 }
@@ -4767,7 +4799,7 @@ function showStory(i){
   if(i>=ST.list.length){ closeStories(); return; }
   ST.i=i; const s=ST.list[i], el=$("stories");
   if(s.kind==="w"){ stBg(el,s.bg);
-    $("stWho").innerHTML=`<img class="famav" src="${FAM_SRC}" alt="" onerror="this.remove()"><b>Famiglia Quinto</b><span>${ST.mese} · Wrapped</span>`; stNav();
+    $("stWho").innerHTML=`<img class="famav" src="${FAM_SRC}" alt="" onerror="this.remove()"><b>Wrapped ${ST.mese}</b>`; stNav();
     [...$("stBars").children].forEach((b,k)=>{ b.className=k<i?"done":(k===i?"run":""); b.style.setProperty("--dur",(s.dur/1000)+"s");
       if(k===i){ const inner=b.querySelector("b"); inner.style.animation="none"; void inner.offsetWidth; inner.style.animation=""; } });
     const c=$("stCard"); c.className="stcard wr"; c.innerHTML=s.html;
@@ -4810,9 +4842,10 @@ function startStoryTimer(ms){ clearTimeout(ST.timer); ST.t0=Date.now(); ST.left=
 (function(){
   const el=$("stories"); if(!el) return;
   let x0=0,y0=0,t0=0,hold=null,paused=false;
-  el.addEventListener("pointerdown",e=>{ x0=e.clientX; y0=e.clientY; t0=Date.now();
+  let tasto=false;
+  el.addEventListener("pointerdown",e=>{ tasto=!!e.target.closest("button"); if(tasto) return; x0=e.clientX; y0=e.clientY; t0=Date.now();
     hold=setTimeout(()=>{ paused=true; el.classList.add("paused"); clearTimeout(ST.timer); ST.left-=Date.now()-ST.t0; },260); });
-  el.addEventListener("pointerup",e=>{ clearTimeout(hold);
+  el.addEventListener("pointerup",e=>{ clearTimeout(hold); if(tasto){ tasto=false; return; }
     const dx=e.clientX-x0, dy=e.clientY-y0, dt=Date.now()-t0;
     if(paused){ paused=false; el.classList.remove("paused"); startStoryTimer(Math.max(900,ST.left)); return; }
     if(dy<-70&&Math.abs(dy)>Math.abs(dx)){ closeStories(); return; }
@@ -5175,7 +5208,7 @@ const FUNZ=[
   ["ana","Per categoria","torta","#D6469A","analisi tipologia aggregato anno uscite entrate confronto",conDati(()=>openAna({tipo:"out",by:"cat",view:"list"}))],
   ["tre","Anno in 3D","cubo","#5B5BD6","colonne spettacolo",conDati(()=>{ rpVai("str"); setTimeout(()=>{ const c=$("cityC"); if(c) c.click(); },420); })],
   ["storie","Storie","stella","#EE2A7B","mese racconto",conDati(()=>goTab("stories"))],
-  ["wrap","Wrapped","trofeo","#8B5CF6","anno riassunto",conDati(openWrapped)]]],
+  ["wrap","Wrapped","trofeo","#8B5CF6","anno riassunto 2024 2025 2026 anni",conDati(()=>openWrapped())]]],
  ["Documenti e controlli",[
   ["report","Report PDF","documento","#8E5BD9","esporta stampa annuale mensile condividi",conDati(()=>{ rpVai("str"); openReport(); })],
   ["rec","Estratto conto","bilancia","#0E9AB0","riconcilia trade pdf confronta manca",conDati(openRec)],
@@ -5272,7 +5305,7 @@ const loadRep=()=>Promise.all([loadJS(JSPDF_CDN,()=>window.jspdf&&window.jspdf.j
 function repPeriodi(){ const D=calc(); if(!D) return {a:[],m:[]}; const cur=dateISO(today()).slice(0,7), ms=D.months.filter(m=>m<=cur); return {a:[...new Set(ms.map(m=>m.slice(0,4)))].reverse(),m:ms.filter(m=>m<cur).slice(-12).reverse()}; }
 function openReport(){
   const P=repPeriodi(); if(!P.a.length){ toast("Nessun dato da esportare",true); return; }
-  if(!P.a.includes(REP.p)&&!P.m.includes(REP.p)) REP.p=P.a[0];
+  if(!P.a.includes(REP.p)&&!P.m.includes(REP.p)) REP.p=P.a.find(a=>a<String(today().getFullYear()))||P.a[0];
   const y=String(today().getFullYear()), ch=(v,t)=>`<button class="${REP.p===v?"on":""}" data-p="${v}">${t}</button>`;
   $("repYears").innerHTML=P.a.map(a=>ch(a,a===y?a+" finora":a)).join(""); $("repMonths").innerHTML=P.m.map(m=>ch(m,MESI_S[+m.slice(5,7)-1]+" "+m.slice(0,4))).join("")||"<span>Nessun mese chiuso</span>";
   document.querySelectorAll("#repYears button,#repMonths button").forEach(b=>b.onclick=()=>{ if(REP.lav) return; REP.p=b.dataset.p; openReport(); });
@@ -5769,7 +5802,7 @@ const CITY=(()=>{
   // ---------- dati ----------
   const hex=h=>[1,3,5].map(i=>Math.pow(parseInt(h.slice(i,i+2),16)/255,1.35));
   const vivid=h=>{ let c=hex(h); const m=Math.max(...c), l=(c[0]+c[1]+c[2])/3; c=c.map(x=>Math.max(.02,l+(x-l)*1.35)); const k=.95/Math.max(...c); return c.map(x=>x*(.35*1+.65*k)*(m<.35?1.5:1.1)); };
-  function data(){ const cc=S.cache; if(!cc||!cc.rows||!cc.rows.length) return null; const D=calc(); if(!D) return null; const y=Math.max(...cc.rows.map(r=>+r.d.slice(0,4)).filter(n=>n<=today().getFullYear()),0)||today().getFullYear();
+  function data(){ const cc=S.cache; if(!cc||!cc.rows||!cc.rows.length) return null; const D=calc(); if(!D) return null; const y=+annoVista();
     const sig=y+"|"+cc.ts+"|"+cc.rows.length+"|"+Math.round(cc.rows.reduce((a,r)=>a+r.imp*(r.d.charCodeAt(9)+r.cat.length*3),0))+"|"+dateISO(today()); if(G&&G.sig===sig) return G; const by={}; cc.rows.forEach(r=>{ if(r.d.startsWith(y+"-")) (by[r.d]=by[r.d]||[]).push(r); });
     const days=[], oggi=dateISO(today()), cats={}, mt=Array(12).fill(0); let i=0;
     for(let m=0;m<12;m++){ const n=new Date(y,m+1,0).getDate(), lead=(new Date(y,m,1).getDay()+6)%7, bx=(m%3-1)*9, bz=(Math.floor(m/3)-1.5)*8.2;
@@ -5861,6 +5894,7 @@ const CITY=(()=>{
   function refresh(){ if(mode==="full"){ const s=G&&G.sig; if(data()&&G.sig!==s){ cv.dataset.sig=G.sig; G.cur=null; upload(true); chips(); ui(); } } }
   return {mount,open,close,refresh,goMonth,goDay,play,_:{U,C,get G(){return G},get dead(){return dead},get mode(){return mode}}};
 })();
+function annoVista(){ const c=today().getFullYear(), m={}; ((S.cache&&S.cache.rows)||[]).forEach(r=>{ const y=+r.d.slice(0,4); if(y<=c) (m[y]=m[y]||new Set()).add(r.d.slice(5,7)); }); const L=Object.keys(m).map(Number).sort((a,b)=>b-a); return String(L[0]===c&&m[c].size<3&&L[1]===c-1?c-1:L[0]||c); }
 function cityHTML(){ if(!S.cache||!S.cache.rows||!S.cache.rows.length||CITY._.dead) return ""; return `<div class="cityc" id="cityC" role="button" tabindex="0" aria-label="Apri il vostro anno in 3D"><div class="cityh" id="cityHost"></div><div class="cityo"><b>Il vostro anno in 3D</b><small>ogni colonna è un giorno, alta quanto avete speso</small></div><span class="citygo">Apri</span></div>`; }
 // ================= v136 · ANALISI: entrate e uscite per tipologia, conto o descrizione, su uno o più mesi =================
 // Un periodo è una stringa: "2026-10" (mese), "2026" (anno) oppure "2026-03..2026-07" (da–a). Lo usano Analisi e Movimenti.
@@ -5913,7 +5947,7 @@ function renderAna(){ const D=AN.D=calc(); if(!D) return; const T=AN_T[AN.tipo],
 function anVai(it){ const a=AN.a, b=AN.b; haptic("pop"); closeAna(); MV.month=mkPer(a,b); MV.cat=AN.by==="cat"?it.k:""; MV.conto=AN.by==="conto"?it.k:""; MV.q=AN.by==="desc"?it.name:""; $("mvQ").value=MV.q; MV.tipo=AN.by!=="cat"||SIGN_CATS.has(it.k)?(AN.tipo==="in"?"in":"out"):""; MV.vista="giorni"; openMv(); setTimeout(()=>{ if($("sheetMv").classList.contains("open")) renderMvBar(); },420); }
 $("anClose").onclick=closeAna; $("anTipo").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; haptic("light"); AN.tipo=b.dataset.t; AN.open=""; renderAna(); animateCounts($("anBody")); };
 // anteprima nel Riepilogo: uscite dell'anno per tipologia in una barra sola
-function anaHTML(D){ if(!S.cache||!S.cache.rows||!S.cache.rows.length) return ""; AN.D=D; const f=AN.fix; AN.fix=true; const y=(anSpan().hi||"").slice(0,4), g=anGroup(anRows("out",y+"-01",y+"-12"),"cat","out").filter(x=>x.v>0), t=g.reduce((a,x)=>a+x.v,0), i=anRows("in",y+"-01",y+"-12").reduce((a,r)=>a+r.imp,0); AN.fix=f; if(!t) return "";
+function anaHTML(D){ if(!S.cache||!S.cache.rows||!S.cache.rows.length) return ""; AN.D=D; const f=AN.fix; AN.fix=true; const y=annoVista(), g=anGroup(anRows("out",y+"-01",y+"-12"),"cat","out").filter(x=>x.v>0), t=g.reduce((a,x)=>a+x.v,0), i=anRows("in",y+"-01",y+"-12").reduce((a,r)=>a+r.imp,0); AN.fix=f; if(!t) return "";
   return `<button class="anac" id="anaC"><span class="anh1"><b>Entrate e uscite per tipologia</b><em>›</em></span><span class="anh2"><span><small>Uscite ${y}</small><b class="amt">${fmt0(Math.round(t))} €</b></span><span><small>Entrate ${y}</small><b class="amt gin">${fmt0(Math.round(i))} €</b></span></span><span class="anst">${g.map(x=>`<i style="flex:${x.v.toFixed(0)};background:${catColor(x.cat)}"></i>`).join("")}</span><span class="anlg">${g.slice(0,3).map(x=>`<small><i style="background:${catColor(x.cat)}"></i>${esc(x.name)} ${Math.round(x.v/t*100)}%</small>`).join("")}</span></button>`; }
 
 // ---------- Movimenti: vista per giorno, per tipologia o dal più alto ----------
@@ -5949,8 +5983,10 @@ let LOGF="tutti"; function logFiltri(){ const bx=$("logF"); if(!bx) return; cons
 
 // ---------- Storie: scegli il mese ----------
 function stMese(n){ const D=calc(), ms=D?D.months.filter(m=>m<=dateISO(today()).slice(0,7)):[], k=ms.indexOf(ST.mese)+n; if(k<0||k>=ms.length) return; haptic("pop"); openStories(ms[k]); }
-function stNav(){ const D=calc(), ms=D?D.months.filter(m=>m<=dateISO(today()).slice(0,7)):[], k=ms.indexOf(ST.mese), w=$("stories").classList.contains("wrp"); [["stPm",k>0],["stNm",k>=0&&k<ms.length-1]].forEach(([id,ok])=>{ $(id).hidden=w; $(id).disabled=!ok; }); }
-$("stPm").onclick=e=>{ e.stopPropagation(); stMese(-1); }; $("stNm").onclick=e=>{ e.stopPropagation(); stMese(1); };
+function stNav(){ const wr=$("stories").classList.contains("wrp"); $("stPm").setAttribute("aria-label",wr?"Anno prima":"Mese prima"); $("stNm").setAttribute("aria-label",wr?"Anno dopo":"Mese dopo"); if(wr){ const A=wAnni().map(a=>a.y), k=A.indexOf(ST.mese); [["stPm",k<A.length-1],["stNm",k>0]].forEach(([id,ok])=>{ $(id).hidden=A.length<2; $(id).disabled=!ok; }); return; } const D=calc(), ms=D?D.months.filter(m=>m<=dateISO(today()).slice(0,7)):[], k=ms.indexOf(ST.mese), w=$("stories").classList.contains("wrp"); [["stPm",k>0],["stNm",k>=0&&k<ms.length-1]].forEach(([id,ok])=>{ $(id).hidden=w; $(id).disabled=!ok; }); }
+$("stPm").onclick=e=>{ e.stopPropagation(); wAnno(1)||stMese(-1); }; $("stNm").onclick=e=>{ e.stopPropagation(); wAnno(-1)||stMese(1); };
+// nel Wrapped le frecce cambiano anno
+function wAnno(k){ if(!$("stories").classList.contains("wrp")) return false; const A=wAnni().map(a=>a.y), y=A[A.indexOf(ST.mese)+k]; if(y) openWrapped(y); return true; }
 // ================= v137 · LUCE: sfondo vivo in un solo disegno piccolissimo =================
 // Uno shader a bassa risoluzione (ingrandito è già morbido) al posto di quattro sfumature giganti animate.
 // Cambia forma con la sezione, manda un'onda dal punto toccato, si ferma da solo dopo pochi secondi, mentre scorri e sotto i pannelli.
